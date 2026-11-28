@@ -1,4 +1,4 @@
-import type { Floor, Room } from '$lib/models/types';
+import type { Floor, Room } from '#lib/models/types.ts';
 import { planContentBounds } from './planContentBounds';
 
 /** Frame selected content, retaining opening hosts only as geometric references. */

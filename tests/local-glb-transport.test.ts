@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { roomProject } from './fixtures/project';
-import { webToNative } from '$lib/utils/projectPackageBridge';
-import { projectPackageBytes, readProjectPackage } from '$lib/services/projectPackage';
-import { readProject } from '$lib/utils/projectValidation';
-import { readSnapshotStorage, writeSnapshotStorage, type StoredSnapshot } from '$lib/utils/snapshotStorage';
+import { webToNative } from '#lib/utils/projectPackageBridge.ts';
+import { projectPackageBytes, readProjectPackage } from '#lib/services/projectPackage.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { readSnapshotStorage, writeSnapshotStorage, type StoredSnapshot } from '#lib/utils/snapshotStorage.ts';
 
 const name = 'fixture-box.glb', path = `assets/${name}`;
 const source = readFileSync('tests/fixtures/local-model-textured-box.glb');

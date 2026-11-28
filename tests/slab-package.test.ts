@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { nativeToWeb, webToNative, applyNativeEdits, validatePackagePlan } from '$lib/utils/projectPackageBridge';
+import { nativeToWeb, webToNative, applyNativeEdits, validatePackagePlan } from '#lib/utils/projectPackageBridge.ts';
 import { roomProject } from './fixtures/project';
 
 it('carries centimetre slab depths into native metres and back through native edits', () => {

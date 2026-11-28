@@ -1,4 +1,4 @@
-import type { FurnitureItem, PackageMapping, Project } from '$lib/models/types';
+import type { FurnitureItem, PackageMapping, Project } from '#lib/models/types.ts';
 import { furnitureCatalog } from './furnitureCatalog';
 import { importedFurnitureCategory } from './furnitureCategories';
 

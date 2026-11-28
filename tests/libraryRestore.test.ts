@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { IDBObjectStore } from 'fake-indexeddb';
 import { get } from 'svelte/store';
-import { prepareLibraryRestore } from '$lib/services/libraryRestore';
-import { libraryBackup, PROJECTS_STORAGE_KEY } from '$lib/services/localDatabase';
-import { createLocalStore } from '$lib/services/datastore';
-import { currentProject, loadProject, updateProjectName, undoHistoryStore } from '$lib/stores/project';
-import { getSnapshots, restoreSnapshot } from '$lib/stores/versionHistory';
+import { prepareLibraryRestore } from '#lib/services/libraryRestore.ts';
+import { libraryBackup, PROJECTS_STORAGE_KEY } from '#lib/services/localDatabase.ts';
+import { createLocalStore } from '#lib/services/datastore.ts';
+import { currentProject, loadProject, updateProjectName, undoHistoryStore } from '#lib/stores/project.ts';
+import { getSnapshots, restoreSnapshot } from '#lib/stores/versionHistory.ts';
 import { roomProject } from './fixtures/project';
 import { mockStorage, rawRecords, putRaw, failWrites } from './fixtures/indexeddb';
 

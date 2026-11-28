@@ -1,4 +1,4 @@
-import type { Column } from '$lib/models/types';
+import type { Column } from '#lib/models/types.ts';
 
 /** Plan corners also locate the diagonal column marker endpoints. */
 export function columnPlanCorners(column: Column) {

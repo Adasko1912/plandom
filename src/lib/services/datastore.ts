@@ -1,5 +1,5 @@
-import { readProject } from '$lib/utils/projectValidation';
-import type { Project } from '$lib/models/types';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import type { Project } from '#lib/models/types.ts';
 import { withDatabase, transaction, request, records, readRecord, libraryBackup, notifyLibraryChange } from './localDatabase';
 import { requestPersistentStorage } from './storagePersistence';
 export { PROJECTS_STORAGE_KEY, LIBRARY_CHANGE_KEY } from './localDatabase';

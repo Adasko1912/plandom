@@ -1,4 +1,4 @@
-import type { Project, DetailKind } from '$lib/models/types';
+import type { Project, DetailKind } from '#lib/models/types.ts';
 import { validateItemDetails, validateRetainedDetailState } from './itemDetails';
 import { refreshLegacyFurnitureCategories } from './legacyFurnitureCategories';
 import { validateCustomModelDefinitions } from './customModelDefinitions';

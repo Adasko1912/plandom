@@ -1,5 +1,5 @@
-import type { Point } from '$lib/models/types';
-import { addWall, beginUndoGroup, endUndoGroup } from '$lib/stores/project';
+import type { Point } from '#lib/models/types.ts';
+import { addWall, beginUndoGroup, endUndoGroup } from '#lib/stores/project.ts';
 
 export interface RoomPreset {
   id: string;

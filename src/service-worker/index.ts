@@ -1,7 +1,3 @@
-/// <reference types="@sveltejs/kit" />
-/// <reference no-default-lib="true"/>
-/// <reference lib="esnext" />
-/// <reference lib="webworker" />
 /**
  * PlanDom offline support (installable PWA).
  * - Pages, manifest and icons are cached on install, so the app opens offline.
@@ -9,12 +5,17 @@
  * - Textures and models are cached on first use.
  * - Requests to other origins (AI providers, Supabase, manufacturer pages) are never touched.
  */
-import { build, files, prerendered, version } from '$service-worker';
+import { version } from '$app/env';
+import { assets, immutable, prerendered } from '$app/manifest';
+import { self as sw } from '$app/service-worker';
 
-const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE = `plandom-${version}`;
-const SHELL = [...prerendered, ...files.filter(f => /\/(manifest\.webmanifest|favicon\.svg|icons\/[^/]+)$/.test(f))];
-const IMMUTABLE = new Set(build);
+// Manifest paths are relative to the base path, which is also the worker's scope.
+const root = new URL(sw.registration.scope).pathname;
+const absolute = ({ path }: { path: string }) => root + path.replace(/^\//, '');
+const files = assets.map(absolute);
+const SHELL: string[] = [...prerendered.map(absolute), ...files.filter(f => /\/(manifest\.webmanifest|favicon\.svg|icons\/[^/]+)$/.test(f))];
+const IMMUTABLE = new Set(immutable.map(absolute));
 
 sw.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => sw.skipWaiting()));

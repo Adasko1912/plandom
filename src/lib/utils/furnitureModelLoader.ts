@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { createFurnitureModel } from './furnitureModels3d';
 import { getCatalogItem, type FurnitureDef } from './furnitureCatalog';
-import type { FurnitureItem, Project } from '$lib/models/types';
+import type { FurnitureItem, Project } from '#lib/models/types.ts';
 import { getModelFile } from './furnitureModelFiles';
 import { furnitureFinishes } from './furnitureFinishes';
 import { disposeModel, isModelDisposed, loadCatalogModel, releaseWithModel } from './furnitureModelResources';
@@ -84,7 +84,7 @@ function createProjectFurniture(item: FurnitureItem, def: FurnitureDef, project?
   const fallback = createFurnitureModel(item.catalogId, def);
   applyAppearance(fallback, appearance, false); container.add(fallback);
   if (!project) return container;
-  void import('$lib/services/customModelResources').then(async ({ acquireCustomModel }) => {
+  void import('#lib/services/customModelResources.ts').then(async ({ acquireCustomModel }) => {
     if (isModelDisposed(container)) return;
     const lease = acquireCustomModel(project, item.customModelId!);
     releaseWithModel(container, lease.release);

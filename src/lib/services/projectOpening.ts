@@ -1,8 +1,8 @@
 import { get } from 'svelte/store';
-import type { Project } from '$lib/models/types';
-import { currentProject, loadProject } from '$lib/stores/project';
-import { autoSave, markClean, saveError, saveState } from '$lib/stores/saveStatus';
-import { readProject } from '$lib/utils/projectValidation';
+import type { Project } from '#lib/models/types.ts';
+import { currentProject, loadProject } from '#lib/stores/project.ts';
+import { autoSave, markClean, saveError, saveState } from '#lib/stores/saveStatus.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 import { localStore, ProjectConflictError } from './datastore';
 import { prepareToLeave } from './deployment';
 

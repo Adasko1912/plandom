@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBMaterials as validate } from '$lib/utils/localGLBMaterials';
+import { validateLocalGLBMaterials as validate } from '#lib/utils/localGLBMaterials.ts';
 
 function model() {
   const binary = new Uint8Array(24), view = new DataView(binary.buffer);

@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { templateLabels } from '$lib/i18n/templateLabels';
+  import { t } from '#lib/i18n/index.ts';
+  import { templateLabels } from '#lib/i18n/templateLabels.ts';
   import { onDestroy } from 'svelte';
-  import { isRoomPlanJson } from '$lib/utils/roomplanValidation';
-  import { openProject } from '$lib/services/projectOpening';
-  import { isLibraryBackup, LibraryBackupFileError } from '$lib/services/libraryRestore';
-  import ImportError from '$lib/components/ImportError.svelte';
+  import { isRoomPlanJson } from '#lib/utils/roomplanValidation.ts';
+  import { openProject } from '#lib/services/projectOpening.ts';
+  import { isLibraryBackup, LibraryBackupFileError } from '#lib/services/libraryRestore.ts';
+  import ImportError from '#lib/components/ImportError.svelte';
   import { goto } from '$app/navigation';
-  import { base } from '$app/paths';
-  import { createDefaultProject } from '$lib/stores/project';
-  import { houseTemplates } from '$lib/utils/houseTemplates';
-  import { modalDialog, reconcileNativeClose } from '$lib/utils/modalDialog';
+  import { base } from '#lib/utils/basePath.ts';
+  import { createDefaultProject } from '#lib/stores/project.ts';
+  import { houseTemplates } from '#lib/utils/houseTemplates.ts';
+  import { modalDialog, reconcileNativeClose } from '#lib/utils/modalDialog.ts';
 
   const openingLifetime = new AbortController();
   onDestroy(() => openingLifetime.abort());
@@ -67,7 +67,7 @@
         // A library backup holds every project: Restore previews it and adds them as copies.
         if (isLibraryBackup(data)) throw new LibraryBackupFileError();
         return isRoomPlanJson(data)
-          ? (await import('$lib/utils/roomplanImport')).createProjectFromRoomPlan(data, (await import('$lib/utils/interchange')).interchangeProjectName(data, file.name.replace(/\.json$/i, '')))
+          ? (await import('#lib/utils/roomplanImport.ts')).createProjectFromRoomPlan(data, (await import('#lib/utils/interchange.ts')).interchangeProjectName(data, file.name.replace(/\.json$/i, '')))
           : data;
       }, 'import', openingLifetime.signal);
       if (!project) return;

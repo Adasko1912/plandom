@@ -1,8 +1,8 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { renderPrintPage } from '$lib/utils/scaledPrint';
-import { stairPlanBounds } from '$lib/utils/stairPlanGeometry';
-import { getRoomPolygon, resolveRooms, roomLabelPosition } from '$lib/utils/roomDetection';
-import type { Project } from '$lib/models/types';
+import { renderPrintPage } from '#lib/utils/scaledPrint.ts';
+import { stairPlanBounds } from '#lib/utils/stairPlanGeometry.ts';
+import { getRoomPolygon, resolveRooms, roomLabelPosition } from '#lib/utils/roomDetection.ts';
+import type { Project } from '#lib/models/types.ts';
 import { roomProject } from './fixtures/project';
 
 const fit = { pageSize: 'letter', orientation: 'landscape', scale: 'fit' } as const;

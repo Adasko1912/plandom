@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { addWall, createDefaultProject, currentProject } from '$lib/stores/project';
+import { addWall, createDefaultProject, currentProject } from '#lib/stores/project.ts';
 import {
   DEFAULT_WALL_HEIGHT, WALL_PRESET_THICKNESS, defaultProjectSettings, newWallSize, projectSettings,
-} from '$lib/stores/settings';
+} from '#lib/stores/settings.ts';
 
 const walls = () => get(currentProject)!.floors[0].walls;
 
@@ -55,17 +55,17 @@ describe('saved settings from before wall presets', () => {
   it('merge old settings with the new defaults and repair invalid stored values', async () => {
     localStorage.setItem('o3d_settings', JSON.stringify({ units: 'imperial', gridSize: 10 }));
     vi.resetModules();
-    let settings = get((await import('$lib/stores/settings')).projectSettings);
+    let settings = get((await import('#lib/stores/settings.ts')).projectSettings);
     expect(settings).toMatchObject({ units: 'imperial', gridSize: 10, wallPreset: 'exterior', wallHeight: 270 });
 
     localStorage.setItem('o3d_settings', JSON.stringify({ wallPreset: 'glass', wallHeight: 9999 }));
     vi.resetModules();
-    settings = get((await import('$lib/stores/settings')).projectSettings);
+    settings = get((await import('#lib/stores/settings.ts')).projectSettings);
     expect(settings).toMatchObject({ wallPreset: 'exterior', wallHeight: 270 });
 
     localStorage.setItem('o3d_settings', JSON.stringify({ wallPreset: 'partition', wallHeight: 255 }));
     vi.resetModules();
-    settings = get((await import('$lib/stores/settings')).projectSettings);
+    settings = get((await import('#lib/stores/settings.ts')).projectSettings);
     expect(settings).toMatchObject({ wallPreset: 'partition', wallHeight: 255 });
   });
 });

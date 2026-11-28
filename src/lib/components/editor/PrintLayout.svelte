@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { modalDialog } from '$lib/utils/modalDialog';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
   import { tick } from 'svelte';
-  import { currentProject, layerVisibility } from '$lib/stores/project';
-  import { projectSettings } from '$lib/stores/settings';
-  import { renderPrintPage, createPrintPDF } from '$lib/utils/scaledPrint';
-  import { activePrintFloor, type PrintOptions, type calculatePrintLayout } from '$lib/utils/printLayout';
-  import { planContentHidden, planExportVisibility } from '$lib/utils/exportVisibility';
+  import { currentProject, layerVisibility } from '#lib/stores/project.ts';
+  import { projectSettings } from '#lib/stores/settings.ts';
+  import { renderPrintPage, createPrintPDF } from '#lib/utils/scaledPrint.ts';
+  import { activePrintFloor, type PrintOptions, type calculatePrintLayout } from '#lib/utils/printLayout.ts';
+  import { planContentHidden, planExportVisibility } from '#lib/utils/exportVisibility.ts';
 
   let { open = $bindable(false) } = $props();
   let pageSize = $state<PrintOptions['pageSize']>('letter');

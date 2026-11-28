@@ -4,7 +4,7 @@
  * tests compare both implementations on the same fixtures, so keep the
  * semantics (including Python's `or` defaults and round-half-even) intact.
  */
-import { packageJSON, readPackageZip } from '$lib/utils/projectPackageZip';
+import { packageJSON, readPackageZip } from '#lib/utils/projectPackageZip.ts';
 
 export type ObjectMap = Record<string, any>;
 export interface AssetInfo { size: number; head: Uint8Array }

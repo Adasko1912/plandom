@@ -1,6 +1,6 @@
-import type { Project } from '$lib/models/types';
+import type { Project } from '#lib/models/types.ts';
 import { loadCustomModel } from './customModelLoader';
-import { cloneModel } from '$lib/utils/furnitureModelResources';
+import { cloneModel } from '#lib/utils/furnitureModelResources.ts';
 
 type Owner = Awaited<ReturnType<typeof loadCustomModel>>;
 type Entry = { users: number; source?: string; metadata: string; controller: AbortController; owner?: Owner; ready: Promise<Owner> };

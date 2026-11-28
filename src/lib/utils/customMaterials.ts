@@ -1,4 +1,4 @@
-import type { CustomMaterial, CustomMaterialCategory, CustomMaterialPriceUnit, CustomMaterialUse, Project } from '$lib/models/types';
+import type { CustomMaterial, CustomMaterialCategory, CustomMaterialPriceUnit, CustomMaterialUse, Project } from '#lib/models/types.ts';
 import { registerCustomMaterials } from './customMaterialRegistry';
 
 export const MATERIAL_CATEGORIES: CustomMaterialCategory[] = ['panel', 'tile', 'wallpaper', 'paint', 'flooring', 'other'];

@@ -1,6 +1,6 @@
 import { beforeEach, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { addFloor, currentProject, jumpToUndoStep, loadProject, redo, undo, undoHistoryStore, updateFloorElevation, updateFloorSlabThickness } from '$lib/stores/project';
+import { addFloor, currentProject, jumpToUndoStep, loadProject, redo, undo, undoHistoryStore, updateFloorElevation, updateFloorSlabThickness } from '#lib/stores/project.ts';
 import { roomProject } from './fixtures/project';
 
 beforeEach(() => loadProject(roomProject()));

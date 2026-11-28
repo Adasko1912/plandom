@@ -1,4 +1,4 @@
-import type { DetailKind, DetailTarget, ItemDetails, Project } from '$lib/models/types';
+import type { DetailKind, DetailTarget, ItemDetails, Project } from '#lib/models/types.ts';
 import { safePackagePath } from './projectPackageZip';
 
 export const WALL_MATERIALS = ['wood', 'brick', 'stone', 'drywall', 'concrete', 'glass'];

@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { translate } from '$lib/i18n';
-import { exportAsPNG, exportAsSVG, exportPDF } from '$lib/utils/export';
-import { exportDWG, exportDXF } from '$lib/utils/cadExport';
-import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback } from '$lib/stores/exportNotice';
-import { layerVisibility } from '$lib/stores/project';
+import { translate } from '#lib/i18n/index.ts';
+import { exportAsPNG, exportAsSVG, exportPDF } from '#lib/utils/export.ts';
+import { exportDWG, exportDXF } from '#lib/utils/cadExport.ts';
+import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback } from '#lib/stores/exportNotice.ts';
+import { layerVisibility } from '#lib/stores/project.ts';
 import { roomProject } from './fixtures/project';
 
-vi.mock('$lib/utils/export', () => ({ exportAsPNG: vi.fn(), exportAsSVG: vi.fn(), exportPDF: vi.fn() }));
-vi.mock('$lib/utils/cadExport', () => ({ exportDXF: vi.fn(), exportDWG: vi.fn() }));
+vi.mock('#lib/utils/export.ts', () => ({ exportAsPNG: vi.fn(), exportAsSVG: vi.fn(), exportPDF: vi.fn() }));
+vi.mock('#lib/utils/cadExport.ts', () => ({ exportDXF: vi.fn(), exportDWG: vi.fn() }));
 
 const previousLayers = get(layerVisibility);
 beforeEach(() => {

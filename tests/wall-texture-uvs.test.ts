@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three';
-import { buildWallSegments, wallProfileSpans } from '$lib/utils/wallProfiles';
-import { createSlopedBoxGeometry, mapWallUVs, WALL_TEXTURE_TILE_CM } from '$lib/utils/slopedWallGeometry';
-import type { Door, Wall, Window } from '$lib/models/types';
+import { buildWallSegments, wallProfileSpans } from '#lib/utils/wallProfiles.ts';
+import { createSlopedBoxGeometry, mapWallUVs, WALL_TEXTURE_TILE_CM } from '#lib/utils/slopedWallGeometry.ts';
+import type { Door, Wall, Window } from '#lib/models/types.ts';
 
 const door: Door = { id: 'd', wallId: 'a', position: 0.5, width: 90, height: 210, type: 'single', swingDirection: 'left', flipSide: false };
 const window: Window = { id: 'w', wallId: 'a', position: 0.15, width: 60, sillHeight: 90, height: 120, type: 'standard' };

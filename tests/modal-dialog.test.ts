@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { popupOwnsEscape, reconcileNativeClose } from '$lib/utils/modalDialog';
+import { popupOwnsEscape, reconcileNativeClose } from '#lib/utils/modalDialog.ts';
 
 function closed(state: { isConnected: boolean; open: boolean }) {
   const dialog = { ...state, showModal: vi.fn() };

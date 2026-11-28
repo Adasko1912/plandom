@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { textAnnotationBounds, textAnnotationLines } from '$lib/utils/textAnnotationLayout';
+import { textAnnotationBounds, textAnnotationLines } from '#lib/utils/textAnnotationLayout.ts';
 const note={id:'note',x:-100,y:300,text:'First\n\nLast',fontSize:20,color:'#000',rotation:90};
 it('preserves blank lines and centered spacing',()=>{
  expect(textAnnotationLines(note)).toEqual({fontSize:20,lines:[{text:'First',y:-24},{text:'',y:0},{text:'Last',y:24}]});

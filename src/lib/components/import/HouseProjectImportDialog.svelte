@@ -1,17 +1,17 @@
 <script lang="ts">
   import { get } from 'svelte/store';
   import { untrack } from 'svelte';
-  import { t } from '$lib/i18n';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import type { BackgroundImage } from '$lib/models/types';
+  import { t } from '#lib/i18n/index.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import type { BackgroundImage } from '#lib/models/types.ts';
   import {
     addFloor, beginUndoGroup, calibrationMode, calibrationPoints, canvasCamX, canvasCamY, currentProject, endUndoGroup,
     selectedTool, setActiveFloor, setFloorBackgrounds,
-  } from '$lib/stores/project';
+  } from '#lib/stores/project.ts';
   import {
     DRAWING_SCALES, PLAN_FILE_COUNT_LIMIT, PLAN_FILE_LIMIT, cmPerPixelForDrawing, droppedPlanFiles, isMacMetadataFile, openPdfPlan,
     loadDrawingScale, parseDrawingScale, saveDrawingScale, sheetBaseName, sniffPlanFile, suggestFloorTargets, type PdfPlan,
-  } from '$lib/utils/planImport';
+  } from '#lib/utils/planImport.ts';
 
   let { open = $bindable(false) }: { open: boolean } = $props();
 

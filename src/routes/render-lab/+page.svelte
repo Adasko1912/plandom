@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { dev } from '$app/environment';
-  import { base } from '$app/paths';
-  import type { createViewer, LabStatus } from '$lib/renderLab/viewer';
+  import { dev } from '$app/env';
+  import { base } from '#lib/utils/basePath.ts';
+  import type { createViewer, LabStatus } from '#lib/renderLab/viewer.ts';
   let { startupModel = '' }: { startupModel?: string } = $props();
   let host: HTMLDivElement;
   let viewer: Awaited<ReturnType<typeof createViewer>> | undefined;
@@ -27,7 +27,7 @@
     let canceled = false;
     void (async () => {
       try {
-        const module = await import('$lib/renderLab/viewer');
+        const module = await import('#lib/renderLab/viewer.ts');
         if (canceled) return;
         viewer = await module.createViewer(host, s => { status = s; if (s.error) error = s.error; });
         if (canceled) { viewer.dispose(); return; }

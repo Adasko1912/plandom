@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
   import { onMount } from 'svelte';
-  import type { Wall, Door, Window as Win, FurnitureItem, Room } from '$lib/models/types';
+  import type { Wall, Door, Window as Win, FurnitureItem, Room } from '#lib/models/types.ts';
 
   interface Props {
     x: number;

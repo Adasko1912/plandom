@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { Group, Mesh, BoxGeometry, MeshBasicMaterial, Vector3, PerspectiveCamera, Plane, Raycaster } from 'three';
-import { assembleFloorStack } from '$lib/utils/floorStack';
-import { getFloorBelow, orderedFloors, floorElevations } from '$lib/utils/floors';
-import { setFloorCameraPose } from '$lib/utils/floorCamera';
-import { createDefaultFloor, createDefaultProject } from '$lib/stores/project';
+import { assembleFloorStack } from '#lib/utils/floorStack.ts';
+import { getFloorBelow, orderedFloors, floorElevations } from '#lib/utils/floors.ts';
+import { setFloorCameraPose } from '#lib/utils/floorCamera.ts';
+import { createDefaultFloor, createDefaultProject } from '#lib/stores/project.ts';
 
 it.each([0, 1, 2])('keeps all floors at their own elevation with floor %s active', active => {
   const floors = [0, 1, 2].map(createDefaultFloor);

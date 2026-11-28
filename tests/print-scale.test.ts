@@ -1,9 +1,9 @@
 import { expect, it, vi } from 'vitest';
-import { calculatePrintLayout, printBounds, type PrintOptions } from '$lib/utils/printLayout';
-import { createPrintPDF, renderPrintPage } from '$lib/utils/scaledPrint';
+import { calculatePrintLayout, printBounds, type PrintOptions } from '#lib/utils/printLayout.ts';
+import { createPrintPDF, renderPrintPage } from '#lib/utils/scaledPrint.ts';
 import { roomProject } from './fixtures/project';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { placeCustomModel } from '$lib/services/customModels';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { placeCustomModel } from '#lib/services/customModels.ts';
 import { recordingContext } from './fixtures/recording-context';
 
 const options: PrintOptions = { pageSize: 'a4', orientation: 'landscape', scale: 50 };

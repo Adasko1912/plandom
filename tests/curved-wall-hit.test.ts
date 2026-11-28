@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { findWallAt, positionOnWall } from '$lib/utils/hitTesting';
+import type { Wall } from '#lib/models/types.ts';
+import { findWallAt, positionOnWall } from '#lib/utils/hitTesting.ts';
 
 const wall: Wall = { id: 'curve', start: { x: -3000, y: 0 }, end: { x: 3000, y: 0 }, curvePoint: { x: 0, y: 6000 }, thickness: 20, height: 250, color: '#fff' };
 const point = (t: number) => ({ x: -3000 + 6000 * t, y: 12000 * t * (1 - t) });

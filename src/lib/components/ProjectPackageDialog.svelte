@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
   import { onDestroy } from 'svelte';
-  import { modalDialog, reconcileNativeClose } from '$lib/utils/modalDialog';
-  import { prepareProjectPackage } from '$lib/services/projectPackage';
-  import { storageErrorMessage } from '$lib/services/datastore';
+  import { modalDialog, reconcileNativeClose } from '#lib/utils/modalDialog.ts';
+  import { prepareProjectPackage } from '#lib/services/projectPackage.ts';
+  import { storageErrorMessage } from '#lib/services/datastore.ts';
   /** `onimported` receives the library ID of the imported copy, so the editor can open it. */
   let { onclose, onimported }: { onclose: () => void; onimported: (id: string) => Promise<void> } = $props();
   let input = $state<HTMLInputElement>();

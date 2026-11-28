@@ -2,8 +2,8 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { existsSync } from 'node:fs';
-import { furnitureCatalog, getCatalogItem } from '$lib/utils/furnitureCatalog';
-import { getModelFile } from '$lib/utils/furnitureModelFiles';
+import { furnitureCatalog, getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
+import { getModelFile } from '#lib/utils/furnitureModelFiles.ts';
 
 beforeEach(() => vi.resetModules());
 const settle = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -23,7 +23,7 @@ const firstMaterial = (root: THREE.Object3D) => { const mat = firstMesh(root).ma
 it('shares one lazy request while isolating geometry, materials and textures for every consumer', async () => {
   const source = template();
   const load = vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ scene: source.group } as any);
-  const { loadCatalogModel, disposeModel } = await import('$lib/utils/furnitureModelResources');
+  const { loadCatalogModel, disposeModel } = await import('#lib/utils/furnitureModelResources.ts');
   expect(load).not.toHaveBeenCalled();
   const [thumbnail, placed] = await Promise.all([loadCatalogModel('loungeChair'), loadCatalogModel('loungeChair')]);
   expect(load).toHaveBeenCalledTimes(1);
@@ -45,8 +45,8 @@ it('shares one lazy request while isolating geometry, materials and textures for
 });
 
 it('fits off-center nested models to fractional dimensions without changing the cached source', async () => {
-  const { fitFurnitureModel } = await import('$lib/utils/furnitureModelLoader');
-  const { cloneModel } = await import('$lib/utils/furnitureModelResources');
+  const { fitFurnitureModel } = await import('#lib/utils/furnitureModelLoader.ts');
+  const { cloneModel } = await import('#lib/utils/furnitureModelResources.ts');
   const source = template().group, model = cloneModel(source);
   const before = new THREE.Box3().setFromObject(source);
   const def = { ...getCatalogItem('chair')!, width: 87.125, depth: 123.75, height: 95.5 };
@@ -59,7 +59,7 @@ it('fits off-center nested models to fractional dimensions without changing the 
 
 it('retains tint and finish after GLB load without changing another instance or its original materials', async () => {
   const source = template(); vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ scene: source.group } as any);
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   const def = getCatalogItem('chair')!, loaded = vi.fn();
   const tinted = createFurnitureModelWithGLB('chair', { ...def, color: '#00ff00' }, loaded, { color: '#00ff00', material: 'Metal' });
   const original = createFurnitureModelWithGLB('chair', def);
@@ -73,7 +73,7 @@ it('retains tint and finish after GLB load without changing another instance or 
 
 it('keeps ghost and glass opacity through async replacement and for later cached instances', async () => {
   const source = template(); vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ scene: source.group } as any);
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   const ghost = createFurnitureModelWithGLB('chair', getCatalogItem('chair')!, undefined, { ghost: true, material: 'Glass' });
   expect(firstMaterial(ghost).opacity).toBeCloseTo(0.175);
   await settle();
@@ -86,8 +86,8 @@ it('keeps ghost and glass opacity through async replacement and for later cached
 it('cannot revive a disposed scene when a shared model request finishes late', async () => {
   let finish!: (value: any) => void;
   vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockImplementation(() => new Promise(resolve => { finish = resolve; }));
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
-  const { disposeModel } = await import('$lib/utils/furnitureModelResources');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
+  const { disposeModel } = await import('#lib/utils/furnitureModelResources.ts');
   const callback = vi.fn(), model = createFurnitureModelWithGLB('chair', getCatalogItem('chair')!, callback);
   const fallback = model.children[0], dispose = vi.spyOn(firstMesh(fallback).geometry, 'dispose');
   const scene = new THREE.Group(); scene.add(model); disposeModel(scene);
@@ -99,7 +99,7 @@ it('cannot revive a disposed scene when a shared model request finishes late', a
 
 it('keeps a valid fallback when a downloaded model has no usable dimensions', async () => {
   vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockResolvedValue({ scene: new THREE.Group() } as any);
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   const callback = vi.fn(), model = createFurnitureModelWithGLB('chair', getCatalogItem('chair')!, callback);
   const fallback = model.children[0], dispose = vi.spyOn(firstMesh(fallback).geometry, 'dispose');
   await settle(); expect(model.children).toEqual([fallback]); expect(dispose).not.toHaveBeenCalled(); expect(callback).not.toHaveBeenCalled();
@@ -107,7 +107,7 @@ it('keeps a valid fallback when a downloaded model has no usable dimensions', as
 
 it('does not retry failed assets on every scene edit', async () => {
   const load = vi.spyOn(GLTFLoader.prototype, 'loadAsync').mockRejectedValue(new Error('offline'));
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   for (let i = 0; i < 3; i++) { const model = createFurnitureModelWithGLB('chair', getCatalogItem('chair')!); await settle(); expect(model.children).toHaveLength(1); }
   expect(load).toHaveBeenCalledTimes(1);
 });
@@ -116,7 +116,7 @@ it('uses existing shared catalog mappings and a procedural fireplace instead of 
   for (const item of furnitureCatalog) { const file = getModelFile(item.id); if (file) expect(existsSync(`static/models/${file}.glb`), item.id).toBe(true); }
   expect(getModelFile('toString')).toBeNull(); expect(getModelFile('fireplace')).toBeNull();
   const load = vi.spyOn(GLTFLoader.prototype, 'loadAsync');
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   const model = createFurnitureModelWithGLB('fireplace', getCatalogItem('fireplace')!);
   await settle(); expect(load).not.toHaveBeenCalled(); expect(model.children[0].children.length).toBeGreaterThan(1);
 });
@@ -124,7 +124,7 @@ it('uses existing shared catalog mappings and a procedural fireplace instead of 
 
 it.each([false, true])('renders unknown saved furniture with exact world bounds (overrides=%s)', async overrides => {
   const load = vi.spyOn(GLTFLoader.prototype, 'loadAsync');
-  const { createPlacedFurnitureModel } = await import('$lib/utils/furnitureModelLoader');
+  const { createPlacedFurnitureModel } = await import('#lib/utils/furnitureModelLoader.ts');
   const item = { id: 'missing', catalogId: 'unavailable-model', position: { x: 100, y: -200 },
     rotation: 30, scale: { x: -2, y: 0.5, z: 1.5 }, color: '#ff00ff',
     ...(overrides ? { width: 160, depth: 80, height: 90 } : {}) };
@@ -144,7 +144,7 @@ it.each([false, true])('renders unknown saved furniture with exact world bounds 
 });
 
 it('continues omitting explicitly 2D-only catalog symbols from placed 3D furniture', async () => {
-  const { createPlacedFurnitureModel } = await import('$lib/utils/furnitureModelLoader');
+  const { createPlacedFurnitureModel } = await import('#lib/utils/furnitureModelLoader.ts');
   const symbol = furnitureCatalog.find(item => item.symbol)!;
   expect(createPlacedFurnitureModel({ id: 'symbol', catalogId: symbol.id, position: { x: 0, y: 0 }, rotation: 0, scale: { x: 1, y: 1, z: 1 } })).toBeNull();
 });
@@ -156,7 +156,7 @@ it('retries a failed model after a cooldown and shares the recovered source', as
   const load = vi.spyOn(GLTFLoader.prototype, 'loadAsync')
     .mockRejectedValueOnce(new Error('temporary network failure'))
     .mockResolvedValue({ scene: source.group } as any);
-  const { createFurnitureModelWithGLB } = await import('$lib/utils/furnitureModelLoader');
+  const { createFurnitureModelWithGLB } = await import('#lib/utils/furnitureModelLoader.ts');
   const originalLoaded = vi.fn();
   const original = createFurnitureModelWithGLB('chair', getCatalogItem('chair')!, originalLoaded);
   const fallback = original.children[0];

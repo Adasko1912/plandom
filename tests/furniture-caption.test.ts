@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import type { FurnitureItem } from '$lib/models/types';
-import { drawFurnitureItem } from '$lib/utils/canvasRenderer';
-import { furnitureCaptionBounds, furnitureCaptionLayout } from '$lib/utils/furnitureCaption';
+import type { FurnitureItem } from '#lib/models/types.ts';
+import { drawFurnitureItem } from '#lib/utils/canvasRenderer.ts';
+import { furnitureCaptionBounds, furnitureCaptionLayout } from '#lib/utils/furnitureCaption.ts';
 import { recordingContext } from './fixtures/recording-context';
 
 const base: FurnitureItem = { id: 'item', catalogId: 'unknown-model', position: { x: 120, y: -40 }, rotation: 0, scale: { x: 1, y: 1, z: 1 }, width: 90, depth: 60 };

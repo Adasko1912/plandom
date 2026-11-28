@@ -1,9 +1,9 @@
 import { get } from 'svelte/store';
-import { createDefaultProject, loadProject, currentProject, removeElement, undo, duplicateDoor, duplicateWindow, duplicateSelection, pasteSelection } from '$lib/stores/project';
+import { createDefaultProject, loadProject, currentProject, removeElement, undo, duplicateDoor, duplicateWindow, duplicateSelection, pasteSelection } from '#lib/stores/project.ts';
 import { expect, it } from 'vitest';
-import type { Floor, Wall } from '$lib/models/types';
-import { duplicatePlanSelection, pastePlanSelection, shiftedOpeningPosition } from '$lib/utils/duplicateSelection';
-import { pathOpening, wallPathProfile } from '$lib/utils/wallProfiles';
+import type { Floor, Wall } from '#lib/models/types.ts';
+import { duplicatePlanSelection, pastePlanSelection, shiftedOpeningPosition } from '#lib/utils/duplicateSelection.ts';
+import { pathOpening, wallPathProfile } from '#lib/utils/wallProfiles.ts';
 
 it('copies mixed geometry, carried openings and complete groups without aliasing originals', () => {
   const floor = { walls:[{id:'w',start:{x:0,y:0},end:{x:200,y:0},curvePoint:{x:100,y:80}}],

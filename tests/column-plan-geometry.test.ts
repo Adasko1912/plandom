@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { columnPlanBounds, columnPlanCorners } from '$lib/utils/columnPlanGeometry';
-import type { Column } from '$lib/models/types';
+import { columnPlanBounds, columnPlanCorners } from '#lib/utils/columnPlanGeometry.ts';
+import type { Column } from '#lib/models/types.ts';
 const column: Column = { id: 'column', position: { x: 5000, y: -8000 }, shape: 'square', rotation: 45, diameter: 100, height: 300, color: '#cc22cc' };
 it('bounds rotated square columns and preserves the source', () => {
   const before = structuredClone(column), b = columnPlanBounds(column);

@@ -1,4 +1,4 @@
-import type { Annotation } from '$lib/models/types';
+import type { Annotation } from '#lib/models/types.ts';
 export function dimensionPlanGeometry(a: Annotation) {
   const dx=a.x2-a.x1,dy=a.y2-a.y1,length=Math.hypot(dx,dy);
   if(length<1)return null;

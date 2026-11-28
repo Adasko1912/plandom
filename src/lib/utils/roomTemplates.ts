@@ -1,8 +1,8 @@
-import type { Point } from '$lib/models/types';
+import type { Point } from '#lib/models/types.ts';
 import type { RoomPreset } from './roomPresets';
 import { placePreset } from './roomPresets';
-import { WALL_PRESET_THICKNESS } from '$lib/stores/settings';
-import { addFurniture, rotateFurniture, beginUndoGroup, endUndoGroup } from '$lib/stores/project';
+import { WALL_PRESET_THICKNESS } from '#lib/stores/settings.ts';
+import { addFurniture, rotateFurniture, beginUndoGroup, endUndoGroup } from '#lib/stores/project.ts';
 
 export interface FurniturePlacement {
   catalogId: string;

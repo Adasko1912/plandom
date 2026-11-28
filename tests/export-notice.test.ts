@@ -1,17 +1,17 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { translate, type Locale } from '$lib/i18n';
+import { translate, type Locale } from '#lib/i18n/index.ts';
 function notice(language: Locale = 'en') {
  const value = get(exportNotice);
  return value && { title: translate(language, value.title), message: translate(language, value.message) };
 }
-import type { Project } from '$lib/models/types';
-import { exportAsPNG, exportAsSVG, exportPDF } from '$lib/utils/export';
-import { exportDWG, exportDXF } from '$lib/utils/cadExport';
-import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback } from '$lib/stores/exportNotice';
+import type { Project } from '#lib/models/types.ts';
+import { exportAsPNG, exportAsSVG, exportPDF } from '#lib/utils/export.ts';
+import { exportDWG, exportDXF } from '#lib/utils/cadExport.ts';
+import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback } from '#lib/stores/exportNotice.ts';
 import { roomProject } from './fixtures/project';
-vi.mock('$lib/utils/export', () => ({ exportAsPNG: vi.fn(), exportAsSVG: vi.fn(), exportPDF: vi.fn() }));
-vi.mock('$lib/utils/cadExport', () => ({ exportDXF: vi.fn(), exportDWG: vi.fn() }));
+vi.mock('#lib/utils/export.ts', () => ({ exportAsPNG: vi.fn(), exportAsSVG: vi.fn(), exportPDF: vi.fn() }));
+vi.mock('#lib/utils/cadExport.ts', () => ({ exportDXF: vi.fn(), exportDWG: vi.fn() }));
 beforeEach(() => { for (const mock of [exportPDF, exportAsSVG, exportDXF, exportDWG]) vi.mocked(mock).mockReset(); exportNotice.set(null); });
 it('reports an unavailable optional 3D view and clears the notice on a complete export', async () => {
  vi.mocked(exportPDF).mockResolvedValue({omitted3D:true}); await exportPDFWithFeedback(roomProject());

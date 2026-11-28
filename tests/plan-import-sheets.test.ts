@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { guessFloorLevel, isMacMetadataFile, sheetBaseName, sniffPlanFile, suggestFloorTargets } from '$lib/utils/planImport';
+import { guessFloorLevel, isMacMetadataFile, sheetBaseName, sniffPlanFile, suggestFloorTargets } from '#lib/utils/planImport.ts';
 import {
   addFloor, beginUndoGroup, createDefaultProject, currentProject, endUndoGroup, setFloorBackgrounds, undo,
-} from '$lib/stores/project';
-import { undoMessage } from '$lib/i18n/undoMessages';
+} from '#lib/stores/project.ts';
+import { undoMessage } from '#lib/i18n/undoMessages.ts';
 
 const bytes = (...values: number[]) => new Uint8Array([...values, 0, 0, 0, 0, 0, 0, 0, 0]);
 const ascii = (text: string) => new Uint8Array([...text].map(c => c.charCodeAt(0)));

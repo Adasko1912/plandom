@@ -4,7 +4,7 @@ import {
   getWallEndHeight,
   getWallHeightAt,
   type Wall
-} from '$lib/models/types';
+} from '#lib/models/types.ts';
 import {
   addWall,
   updateWall,
@@ -17,9 +17,9 @@ import {
   redo,
   createDefaultProject,
   currentProject
-} from '$lib/stores/project';
+} from '#lib/stores/project.ts';
 import { get } from 'svelte/store';
-import { createSlopedBoxGeometry } from '$lib/utils/slopedWallGeometry';
+import { createSlopedBoxGeometry } from '#lib/utils/slopedWallGeometry.ts';
 
 describe('Variable Height Wall Unit Tests', () => {
 

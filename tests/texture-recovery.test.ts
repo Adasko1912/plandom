@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-vi.mock('$lib/utils/catalogAssetUrl', () => ({ catalogAssetUrl: (path: string) => path }));
-vi.mock('$app/paths', () => ({ base: '' }));
+vi.mock('#lib/utils/catalogAssetUrl.ts', () => ({ catalogAssetUrl: (path: string) => path }));
+vi.mock('$app/paths', () => ({ resolve: (path: string) => `/${path}` }));
 
 class TestImage {
   static requests: TestImage[] = [];
@@ -21,7 +21,7 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 it.each(['wall', 'floor'])('recovers a failed %s texture without repeated per-frame requests', async kind => {
-  const textures = await import('$lib/utils/textureGenerator');
+  const textures = await import('#lib/utils/textureGenerator.ts');
   const draw = () => kind === 'wall'
     ? textures.getWallTextureCanvas('red-brick', '#884422')
     : textures.getFloorTextureCanvas('hardwood');

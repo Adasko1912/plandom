@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { drawStair } from '$lib/utils/canvasRenderer';
-import type { Stair } from '$lib/models/types';
+import { drawStair } from '#lib/utils/canvasRenderer.ts';
+import type { Stair } from '#lib/models/types.ts';
 function render(type: Stair['stairType'], direction: Stair['direction']) {
   let path: number[][] = [];
   const triangles: number[][][] = [], arcs: number[][] = [], labels: string[] = [];

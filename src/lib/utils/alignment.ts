@@ -1,5 +1,5 @@
 import { get } from 'svelte/store';
-import { activeFloor, currentProject, beginUndoGroup, endUndoGroup } from '$lib/stores/project';
+import { activeFloor, currentProject, beginUndoGroup, endUndoGroup } from '#lib/stores/project.ts';
 import { openingAlignmentPosition } from './openingAlignment';
 import { openingPlanBounds } from './openingPlanBounds';
 import { wallPointAt } from './canvasRenderer';
@@ -9,9 +9,9 @@ import { stairPlanBounds } from './stairPlanGeometry';
 import { columnPlanBounds } from './columnPlanGeometry';
 import { entouragePlanBounds } from './entouragePlanBounds';
 import { planContentBounds } from './planContentBounds';
-import { projectSettings } from '$lib/stores/settings';
+import { projectSettings } from '#lib/stores/settings.ts';
 import { entourageAspect } from './canvasRenderer';
-import type { Floor, CustomEntourageDef, Point } from '$lib/models/types';
+import type { Floor, CustomEntourageDef, Point } from '#lib/models/types.ts';
 
 export type AlignmentOp = 'align-left' | 'align-right' | 'align-top' | 'align-bottom'
   | 'align-center-h' | 'align-center-v' | 'distribute-h' | 'distribute-v';

@@ -1,8 +1,8 @@
 import { writable, get } from 'svelte/store';
 import { currentProject, loadProject } from './project';
-import { localStore, storageErrorMessage, ProjectConflictError, PROJECTS_STORAGE_KEY, LIBRARY_CHANGE_KEY } from '$lib/services/datastore';
-import { saveSnapshot } from '$lib/stores/versionHistory';
-import type { Project } from '$lib/models/types';
+import { localStore, storageErrorMessage, ProjectConflictError, PROJECTS_STORAGE_KEY, LIBRARY_CHANGE_KEY } from '#lib/services/datastore.ts';
+import { saveSnapshot } from '#lib/stores/versionHistory.ts';
+import type { Project } from '#lib/models/types.ts';
 
 export type SaveState = 'saved' | 'unsaved' | 'saving';
 

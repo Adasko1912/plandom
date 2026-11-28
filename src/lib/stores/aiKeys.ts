@@ -1,6 +1,6 @@
 /** Browser-only provider settings. Never part of projects, exports, or server requests. */
 import { writable, get } from 'svelte/store';
-import { normalizeBaseUrl, type OpenAIConfig } from '$lib/utils/openaiClient';
+import { normalizeBaseUrl, type OpenAIConfig } from '#lib/utils/openaiClient.ts';
 
 const SETTINGS_KEY = 'o3d_openai_settings';
 const LEGACY_KEYS = ['o3d_openai_key', 'o3d_openai_base_url', 'o3d_openai_model'];

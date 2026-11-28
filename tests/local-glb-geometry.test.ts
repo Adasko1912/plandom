@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBGeometry as validate } from '$lib/utils/localGLBGeometry';
-import { validateLocalGLBAccessors, visitValidatedLocalGLBAccessor } from '$lib/utils/localGLBAccessors';
+import { validateLocalGLBGeometry as validate } from '#lib/utils/localGLBGeometry.ts';
+import { validateLocalGLBAccessors, visitValidatedLocalGLBAccessor } from '#lib/utils/localGLBAccessors.ts';
 
 function triangle() {
   const binary = new Uint8Array(40);

@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 import { wallPointAt } from './canvasRenderer';
 import { positionOnWall } from './hitTesting';
 

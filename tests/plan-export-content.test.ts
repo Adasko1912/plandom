@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { hasPlanExportContent } from '$lib/utils/planExportContent';
-import type { Floor } from '$lib/models/types';
+import { hasPlanExportContent } from '#lib/utils/planExportContent.ts';
+import type { Floor } from '#lib/models/types.ts';
 
 it('requires content that the plan exporters can draw', () => {
   const floor = { walls: [], furniture: [], textAnnotations: [], annotations: [], measurements: [] } as unknown as Floor;

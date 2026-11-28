@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { projectPackageBytes } from '$lib/services/projectPackage';
-import { projectToPreparedRoomPlan } from '$lib/utils/interchange';
-import { readProject } from '$lib/utils/projectValidation';
-import { detectRooms } from '$lib/utils/roomDetection';
-import { mergeRoomPlanFloors } from '$lib/utils/roomplanMerge';
-import { createProjectFromRoomPlan, importRoomPlan, importRoomPlanFloors, validateRoomPlan, DEFAULT_ROOMPLAN_OPTIONS, type RoomPlanImportOptions } from '$lib/utils/roomplanImport';
+import { projectPackageBytes } from '#lib/services/projectPackage.ts';
+import { projectToPreparedRoomPlan } from '#lib/utils/interchange.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { detectRooms } from '#lib/utils/roomDetection.ts';
+import { mergeRoomPlanFloors } from '#lib/utils/roomplanMerge.ts';
+import { createProjectFromRoomPlan, importRoomPlan, importRoomPlanFloors, validateRoomPlan, DEFAULT_ROOMPLAN_OPTIONS, type RoomPlanImportOptions } from '#lib/utils/roomplanImport.ts';
 import { roomProject } from './fixtures/project';
 
 // Bodies the iPhone exporter (openplan3d-ios 09eaa13) builds once its editor has collapsed a wall,

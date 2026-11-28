@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { IDBObjectStore } from 'fake-indexeddb';
-import { createLocalStore } from '$lib/services/datastore';
-import { DATABASE_NAME, PROJECTS_STORAGE_KEY as key, libraryBackup, readRecord, updateRecord } from '$lib/services/localDatabase';
+import { createLocalStore } from '#lib/services/datastore.ts';
+import { DATABASE_NAME, PROJECTS_STORAGE_KEY as key, libraryBackup, readRecord, updateRecord } from '#lib/services/localDatabase.ts';
 import { roomProject } from './fixtures/project';
 import { mockStorage, rawRecords, failWrites } from './fixtures/indexeddb';
 

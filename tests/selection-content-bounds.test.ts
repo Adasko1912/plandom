@@ -1,6 +1,6 @@
 import { expect,it } from 'vitest';
-import { selectionContentBounds } from '$lib/utils/selectionContentBounds';
-import { createDefaultFloor } from '$lib/stores/project';
+import { selectionContentBounds } from '#lib/utils/selectionContentBounds.ts';
+import { createDefaultFloor } from '#lib/stores/project.ts';
 const context={save(){},restore(){},measureText(text:string){return {width:text.length*10};}} as unknown as CanvasRenderingContext2D;
 const options={context,entourageAspect:()=>2};
 it('frames selected scaled/rotated content without background or distant objects',()=>{

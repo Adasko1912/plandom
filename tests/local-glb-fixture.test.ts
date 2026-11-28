@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { readLocalGLB } from '$lib/utils/localGLB';
-import { validateLocalGLBExtensions } from '$lib/utils/localGLBExtensions';
-import { validateLocalGLBMaterials } from '$lib/utils/localGLBMaterials';
-import { validateLocalGLBGeometry } from '$lib/utils/localGLBGeometry';
-import { repackLocalGLBGeometry } from '$lib/utils/localGLBRepack';
+import { readLocalGLB } from '#lib/utils/localGLB.ts';
+import { validateLocalGLBExtensions } from '#lib/utils/localGLBExtensions.ts';
+import { validateLocalGLBMaterials } from '#lib/utils/localGLBMaterials.ts';
+import { validateLocalGLBGeometry } from '#lib/utils/localGLBGeometry.ts';
+import { repackLocalGLBGeometry } from '#lib/utils/localGLBRepack.ts';
 
 it('validates a complete textured model and preserves its embedded image through repacking', () => {
   const source = new Uint8Array(readFileSync('tests/fixtures/local-model-textured-box.glb'));

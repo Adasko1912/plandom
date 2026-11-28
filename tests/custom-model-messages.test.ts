@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { customModelMessages } from '$lib/i18n/customModelMessages';
-import { translate } from '$lib/i18n';
+import { customModelMessages } from '#lib/i18n/customModelMessages.ts';
+import { translate } from '#lib/i18n/index.ts';
 
 it('retains actionable English messages and translates every registered model error', () => {
   for (const [message, key] of Object.entries(customModelMessages)) {
@@ -14,7 +14,7 @@ it('retains actionable English messages and translates every registered model er
 });
 
 it('translates variable schema identifiers literally and preserves unknown errors safely', async () => {
-  const { customModelError } = await import('$lib/i18n/customModelMessages');
+  const { customModelError } = await import('#lib/i18n/customModelMessages.ts');
   for (const name of ['TEXCOORD_9', 'CUSTOM_{name}', 'CUSTOM_<tag>']) {
     const source = `Invalid GLB geometry: Unsupported format for ${name}.`;
     expect(customModelError(source, 'en')).toBe(source);

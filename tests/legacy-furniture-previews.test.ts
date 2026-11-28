@@ -1,11 +1,11 @@
 import { beforeEach, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { createLocalStore, ProjectConflictError } from '$lib/services/datastore';
-import { readProject } from '$lib/utils/projectValidation';
-import { projectPackageBytes, readProjectPackage } from '$lib/services/projectPackage';
-import { packageJSON, readPackageZip } from '$lib/utils/projectPackageZip';
-import { currentProject, loadProject } from '$lib/stores/project';
-import { getSnapshots, restoreSnapshot } from '$lib/stores/versionHistory';
+import { createLocalStore, ProjectConflictError } from '#lib/services/datastore.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { projectPackageBytes, readProjectPackage } from '#lib/services/projectPackage.ts';
+import { packageJSON, readPackageZip } from '#lib/utils/projectPackageZip.ts';
+import { currentProject, loadProject } from '#lib/stores/project.ts';
+import { getSnapshots, restoreSnapshot } from '#lib/stores/versionHistory.ts';
 import { get } from 'svelte/store';
 import { mockStorage, putRaw, rawRecords, failWrites } from './fixtures/indexeddb';
 

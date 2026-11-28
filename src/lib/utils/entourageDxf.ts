@@ -1,6 +1,6 @@
 import Drawing, {type TagsManager} from 'dxf-writer';
 import {SVGPathData} from 'svg-pathdata';
-import type {EntourageItem} from '$lib/models/types';
+import type {EntourageItem} from '#lib/models/types.ts';
 import {getEntourageDef} from './entourageCatalog';
 import {canvasSymbolDxf} from './canvasSymbolDxf';
 

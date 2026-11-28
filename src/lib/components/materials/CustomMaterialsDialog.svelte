@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { t, locale, type TranslationKey } from '$lib/i18n';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { currentProject, removeCustomMaterial, saveCustomMaterial } from '$lib/stores/project';
-  import { materialLibraryRequest } from '$lib/stores/materialLibrary';
-  import type { CustomMaterial, CustomMaterialCategory, CustomMaterialPriceUnit, CustomMaterialUse } from '$lib/models/types';
+  import { t, locale, type TranslationKey } from '#lib/i18n/index.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { currentProject, removeCustomMaterial, saveCustomMaterial } from '#lib/stores/project.ts';
+  import { materialLibraryRequest } from '#lib/stores/materialLibrary.ts';
+  import type { CustomMaterial, CustomMaterialCategory, CustomMaterialPriceUnit, CustomMaterialUse } from '#lib/models/types.ts';
   import {
     CATEGORY_DEFAULT_SIZE, MATERIAL_CATEGORIES, MATERIAL_USES, PRICE_UNITS, MAX_CUSTOM_MATERIALS,
     prepareMaterialPhoto, productHost, safeProductUrl, validateCustomMaterial,
-  } from '$lib/utils/customMaterials';
+  } from '#lib/utils/customMaterials.ts';
 
   const uid = () => (crypto.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`).replace(/-/g, '').slice(0, 16);
 

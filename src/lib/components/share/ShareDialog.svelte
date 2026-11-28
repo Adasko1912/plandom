@@ -1,17 +1,17 @@
 <script lang="ts">
   import { get } from 'svelte/store';
-  import { base } from '$app/paths';
-  import { t, locale, intlLocale, type TranslationKey } from '$lib/i18n';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { currentProject, setActiveFloor } from '$lib/stores/project';
-  import { reviewPins } from '$lib/stores/review';
-  import { cloudConfigured } from '$lib/cloud/config';
-  import { authReady, initAuth, session } from '$lib/cloud/auth';
-  import { cloudErrorMessage } from '$lib/cloud/errors';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t, locale, intlLocale, type TranslationKey } from '#lib/i18n/index.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { currentProject, setActiveFloor } from '#lib/stores/project.ts';
+  import { reviewPins } from '#lib/stores/review.ts';
+  import { cloudConfigured } from '#lib/cloud/config.ts';
+  import { authReady, initAuth, session } from '#lib/cloud/auth.ts';
+  import { cloudErrorMessage } from '#lib/cloud/errors.ts';
   import {
     cloudProject, createShare, deleteComment, listShares, ownerComments, publishProject, revokeShare,
     setCommentResolved, setShareComments, shareUrl, SHARE_LABEL_LIMIT, type DroppedPart, type ShareComment, type ShareLink,
-  } from '$lib/cloud/shares';
+  } from '#lib/cloud/shares.ts';
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 

@@ -1,6 +1,6 @@
 import { get } from 'svelte/store';
-import type { Point, RoomCategory } from '$lib/models/types';
-import { activeFloor, addWall, beginUndoGroup, detectedRoomsStore, endUndoGroup, updateItemDetails, updateRoom } from '$lib/stores/project';
+import type { Point, RoomCategory } from '#lib/models/types.ts';
+import { activeFloor, addWall, beginUndoGroup, detectedRoomsStore, endUndoGroup, updateItemDetails, updateRoom } from '#lib/stores/project.ts';
 import { resolveRoomGeometry } from './roomDetection';
 import { ROOM_TYPES } from './itemDetails';
 

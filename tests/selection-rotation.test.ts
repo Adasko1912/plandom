@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import type { Floor } from '$lib/models/types';
-import { selectionRotation } from '$lib/utils/selectionRotation';
-import { createDefaultProject, loadProject, currentProject, rotateSelection, undo, redo, undoHistoryStore } from '$lib/stores/project';
+import type { Floor } from '#lib/models/types.ts';
+import { selectionRotation } from '#lib/utils/selectionRotation.ts';
+import { createDefaultProject, loadProject, currentProject, rotateSelection, undo, redo, undoHistoryStore } from '#lib/stores/project.ts';
 import { rectangleWalls } from './fixtures/project';
 
 it('rotates a group rigidly around its movable bounds and excludes locked/unselected objects', () => {

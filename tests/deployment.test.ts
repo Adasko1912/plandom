@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { currentProject } from '$lib/stores/project';
-import { autoSave, saveState } from '$lib/stores/saveStatus';
-import { prepareToLeave } from '$lib/services/deployment';
+import { currentProject } from '#lib/stores/project.ts';
+import { autoSave, saveState } from '#lib/stores/saveStatus.ts';
+import { prepareToLeave } from '#lib/services/deployment.ts';
 import { roomProject } from './fixtures/project';
 
-vi.mock('$lib/stores/saveStatus', async () => {
+vi.mock('#lib/stores/saveStatus.ts', async () => {
   const { writable } = await import('svelte/store');
   return { autoSave: vi.fn(), saveState: writable('unsaved') };
 });

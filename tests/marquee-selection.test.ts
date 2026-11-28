@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import type { Door, Floor } from '$lib/models/types';
-import { createDefaultProject } from '$lib/stores/project';
-import { findDoorAt, findWindowAt } from '$lib/utils/hitTesting';
-import { marqueeSelectionIds } from '$lib/utils/marqueeSelection';
+import type { Door, Floor } from '#lib/models/types.ts';
+import { createDefaultProject } from '#lib/stores/project.ts';
+import { findDoorAt, findWindowAt } from '#lib/utils/hitTesting.ts';
+import { marqueeSelectionIds } from '#lib/utils/marqueeSelection.ts';
 import { rectangleWalls } from './fixtures/project';
 import curvedOpenings from './fixtures/curved-openings.openplan.json';
 

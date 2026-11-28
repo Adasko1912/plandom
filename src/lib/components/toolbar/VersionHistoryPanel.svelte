@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { intlLocale, t, locale, translate, type Locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
-  import { modalDialog } from '$lib/utils/modalDialog';
+  import { intlLocale, t, locale, translate, type Locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
   import { onDestroy } from 'svelte';
-  import { snapshotError, downloadSnapshotBackup, snapshotsStore, refreshSnapshots, restoreSnapshot, deleteAllSnapshots, type Snapshot } from '$lib/stores/versionHistory';
-  import { currentProject } from '$lib/stores/project';
+  import { snapshotError, downloadSnapshotBackup, snapshotsStore, refreshSnapshots, restoreSnapshot, deleteAllSnapshots, type Snapshot } from '#lib/stores/versionHistory.ts';
+  import { currentProject } from '#lib/stores/project.ts';
   import { get } from 'svelte/store';
 
   let { open = $bindable(false) } = $props();

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { rectangleWalls, roomProject } from './fixtures/project';
 
 it('records the centerline area convention for the shared native rectangle baseline', () => {

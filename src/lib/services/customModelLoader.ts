@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import type { Project } from '$lib/models/types';
-import { readLocalGLB, LOCAL_GLB_FILE_LIMIT } from '$lib/utils/localGLB';
-import { validateLocalGLBExtensions } from '$lib/utils/localGLBExtensions';
-import { validateLocalGLBMaterials } from '$lib/utils/localGLBMaterials';
-import { repackLocalGLBGeometry } from '$lib/utils/localGLBRepack';
-import { decodeLocalGLBImages } from '$lib/utils/localGLBImages';
+import type { Project } from '#lib/models/types.ts';
+import { readLocalGLB, LOCAL_GLB_FILE_LIMIT } from '#lib/utils/localGLB.ts';
+import { validateLocalGLBExtensions } from '#lib/utils/localGLBExtensions.ts';
+import { validateLocalGLBMaterials } from '#lib/utils/localGLBMaterials.ts';
+import { repackLocalGLBGeometry } from '#lib/utils/localGLBRepack.ts';
+import { decodeLocalGLBImages } from '#lib/utils/localGLBImages.ts';
 import { readCustomModelSource } from './customModelSource';
 
 function canceled(signal?: AbortSignal) {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { TRACING_IMAGE_TYPES, isTracingImageType } from '$lib/utils/tracingImage';
+import { TRACING_IMAGE_TYPES, isTracingImageType } from '#lib/utils/tracingImage.ts';
 
 it('accepts only the formats the tracing-image picker takes and ignores every other clipboard image', () => {
   expect(TRACING_IMAGE_TYPES).toEqual(['image/png', 'image/jpeg', 'image/gif', 'image/webp']);

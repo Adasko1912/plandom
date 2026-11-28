@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { cadText, escapeXml } from '$lib/utils/exportText';
+import { cadText, escapeXml } from '#lib/utils/exportText.ts';
 
 it('escapes SVG markup and drops only the characters XML 1.0 cannot carry', () => {
   expect(escapeXml(`A&B <"c"> 'd'`)).toBe('A&amp;B &lt;&quot;c&quot;&gt; &apos;d&apos;');

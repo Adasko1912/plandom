@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import { translate } from '$lib/i18n';
-import { interchangeFileName, projectToPreparedRoomPlan, sortedJson } from '$lib/utils/interchange';
-import { SIBLING_PLANNERS, TransferLinkError, decodeTransferPayload, siblingImportUrl } from '$lib/utils/transferLink';
-import { USER_GUIDE_URL, downloadInterchangeJson, exportNotice, openInSiblingPlanner, type PlannerTab } from '$lib/stores/exportNotice';
+import { translate } from '#lib/i18n/index.ts';
+import { interchangeFileName, projectToPreparedRoomPlan, sortedJson } from '#lib/utils/interchange.ts';
+import { SIBLING_PLANNERS, TransferLinkError, decodeTransferPayload, siblingImportUrl } from '#lib/utils/transferLink.ts';
+import { USER_GUIDE_URL, downloadInterchangeJson, exportNotice, openInSiblingPlanner, type PlannerTab } from '#lib/stores/exportNotice.ts';
 import { roomProject } from './fixtures/project';
 
-vi.mock('$lib/utils/export', () => ({ exportAsPNG: vi.fn(), exportPDF: vi.fn() }));
+vi.mock('#lib/utils/export.ts', () => ({ exportAsPNG: vi.fn(), exportPDF: vi.fn() }));
 // The real codec by default; single tests reject to exercise each failure branch.
-vi.mock('$lib/utils/transferLink', async importOriginal => {
-  const actual = await importOriginal<typeof import('$lib/utils/transferLink')>();
+vi.mock('#lib/utils/transferLink.ts', async importOriginal => {
+  const actual = await importOriginal<typeof import('#lib/utils/transferLink.ts')>();
   return { ...actual, siblingImportUrl: vi.fn(actual.siblingImportUrl) };
 });
 
@@ -108,7 +108,7 @@ describe('user guide link', () => {
     expect(USER_GUIDE_URL).toBe('https://github.com/laanlabs/openPlan3D/blob/main/docs/user-guide.md');
     const source = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     for (const file of ['src/lib/components/toolbar/TopBar.svelte', 'src/routes/editor/+page.svelte']) {
-      expect(source(file), file).toMatch(/USER_GUIDE_URL[^\n]*from '\$lib\/stores\/exportNotice'/);
+      expect(source(file), file).toMatch(/USER_GUIDE_URL[^\n]*from '#lib\/stores\/exportNotice\.ts'/);
     }
     expect(source('src/routes/+page.svelte')).toContain(`const USER_GUIDE_URL = '${USER_GUIDE_URL}'`);
     for (const file of ['src/lib/components/toolbar/TopBar.svelte', 'src/routes/editor/+page.svelte', 'src/routes/+page.svelte']) {

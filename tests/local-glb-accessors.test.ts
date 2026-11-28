@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBAccessors as validate } from '$lib/utils/localGLBAccessors';
+import { validateLocalGLBAccessors as validate } from '#lib/utils/localGLBAccessors.ts';
 
 function model() {
   return { document: {

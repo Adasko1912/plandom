@@ -1,6 +1,6 @@
-import type { Point, Wall, FurnitureItem } from '$lib/models/types';
-import { getFurnitureSize, type FurnitureDef } from '$lib/utils/furnitureCatalog';
-import { WALL_SNAP_DIST } from '$lib/utils/canvasInteraction';
+import type { Point, Wall, FurnitureItem } from '#lib/models/types.ts';
+import { getFurnitureSize, type FurnitureDef } from '#lib/utils/furnitureCatalog.ts';
+import { WALL_SNAP_DIST } from '#lib/utils/canvasInteraction.ts';
 
 /** Keep the back edge flush with a straight wall, using the placed item's real footprint. */
 export function snapFurnitureToWalls(

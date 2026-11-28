@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
-import {furnitureSvg} from '$lib/utils/furnitureSvg';
-import {furnitureCatalog} from '$lib/utils/furnitureCatalog';
+import {furnitureSvg} from '#lib/utils/furnitureSvg.ts';
+import {furnitureCatalog} from '#lib/utils/furnitureCatalog.ts';
 it('supports every catalog symbol without raster images or invalid coordinates',()=>{
  for(const item of furnitureCatalog){const svg=furnitureSvg(item.id,item.width,item.depth,item.color);expect(svg.length).toBeGreaterThan(0);expect(svg).not.toMatch(/NaN|Infinity|<image|undefined/);}
 });

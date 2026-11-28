@@ -1,4 +1,4 @@
-import type { Wall, Point } from '$lib/models/types';
+import type { Wall, Point } from '#lib/models/types.ts';
 import { wallPathProfile } from './wallProfiles';
 
 /** Clip physical opening width along the viewer's path, then place the rigid

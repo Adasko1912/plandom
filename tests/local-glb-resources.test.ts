@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBResources } from '$lib/utils/localGLBResources';
+import { validateLocalGLBResources } from '#lib/utils/localGLBResources.ts';
 
 function png(width = 16, height = 8) {
   const bytes = new Uint8Array(24), view = new DataView(bytes.buffer);

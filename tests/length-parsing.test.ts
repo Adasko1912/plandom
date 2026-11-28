@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { parseLengthInput, formatLengthPrecise } from '$lib/stores/settings';
+import { parseLengthInput, formatLengthPrecise } from '#lib/stores/settings.ts';
 
 it.each([
   ['12"', 30.48], ["5'6\"", 167.64], [' 2.5 m ', 250],

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { openingDropTarget } from '$lib/utils/openingDrop';
+import type { Wall } from '#lib/models/types.ts';
+import { openingDropTarget } from '#lib/utils/openingDrop.ts';
 
 const wall: Wall = { id: 'curve', start: { x: -300, y: 0 }, end: { x: 300, y: 0 }, curvePoint: { x: 0, y: 600 }, thickness: 20, height: 250, color: '#fff' };
 it.each([.05, .137, .237, .5, .683, .95])('projects onto the quadratic at parameter %s without a sampling grid', t => {

@@ -1,5 +1,5 @@
 import { ExtrudeGeometry, Shape, Path } from 'three';
-import type { Point } from '$lib/models/types';
+import type { Point } from '#lib/models/types.ts';
 
 /** A preview slab under the room's existing centreline polygon, in centimetres.
  * Its top is at floor elevation zero; thickness extends downwards. The caller

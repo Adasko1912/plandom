@@ -1,4 +1,4 @@
-import type { Floor, Project } from '$lib/models/types';
+import type { Floor, Project } from '#lib/models/types.ts';
 
 /** What the 3D orbit camera was last fitted to: a project, its active floor and the all-floors view. */
 export interface FramingContext {

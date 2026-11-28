@@ -1,4 +1,4 @@
-import type { Point } from '$lib/models/types';
+import type { Point } from '#lib/models/types.ts';
 
 /** Keep a valid centroid; otherwise choose an interior scanline midpoint with
  * the greatest boundary clearance. Rings may have either winding. */

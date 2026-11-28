@@ -1,31 +1,31 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
-  import { modalDialog, hasOpenModal } from '$lib/utils/modalDialog';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
+  import { modalDialog, hasOpenModal } from '#lib/utils/modalDialog.ts';
   import { onMount, tick } from 'svelte';
   import { get } from 'svelte/store';
-  import { base } from '$app/paths';
-  import { replaceState } from '$app/navigation';
+  import { base } from '#lib/utils/basePath.ts';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { reportLoadingFailure } from '$lib/services/deployment';
-  import { currentProject, viewMode, selectedElementId, selectedRoomId, createDefaultProject, loadProject, selectedTool, placingFurnitureId, elevationWallId, elevationPickMode } from '$lib/stores/project';
-  import { USER_GUIDE_URL } from '$lib/stores/exportNotice';
-  import { localStore, storageErrorMessage, downloadLibraryBackup } from '$lib/services/datastore';
-  import { autoSave, markClean, saveState } from '$lib/stores/saveStatus';
-  import TopBar from '$lib/components/toolbar/TopBar.svelte';
-  import BuildPanel from '$lib/components/sidebar/BuildPanel.svelte';
-  import PropertiesPanel from '$lib/components/sidebar/PropertiesPanel.svelte';
-  import CustomMaterialsDialog from '$lib/components/materials/CustomMaterialsDialog.svelte';
-  import LayersPanel from '$lib/components/sidebar/LayersPanel.svelte';
+  import { reportLoadingFailure } from '#lib/services/deployment.ts';
+  import { currentProject, viewMode, selectedElementId, selectedRoomId, createDefaultProject, loadProject, selectedTool, placingFurnitureId, elevationWallId, elevationPickMode } from '#lib/stores/project.ts';
+  import { USER_GUIDE_URL } from '#lib/stores/exportNotice.ts';
+  import { localStore, storageErrorMessage, downloadLibraryBackup } from '#lib/services/datastore.ts';
+  import { autoSave, markClean, saveState } from '#lib/stores/saveStatus.ts';
+  import TopBar from '#lib/components/toolbar/TopBar.svelte';
+  import BuildPanel from '#lib/components/sidebar/BuildPanel.svelte';
+  import PropertiesPanel from '#lib/components/sidebar/PropertiesPanel.svelte';
+  import CustomMaterialsDialog from '#lib/components/materials/CustomMaterialsDialog.svelte';
+  import LayersPanel from '#lib/components/sidebar/LayersPanel.svelte';
 
   let showLayers = $state(false);
-  import FloorPlanCanvas from '$lib/components/editor/FloorPlanCanvas.svelte';
-  import AlignmentToolbar from '$lib/components/editor/AlignmentToolbar.svelte';
-  import UndoHistoryPanel from '$lib/components/editor/UndoHistoryPanel.svelte';
-  import CommandPalette from '$lib/components/editor/CommandPalette.svelte';
-  import ElevationView from '$lib/components/editor/ElevationView.svelte';
-  import PrintLayout from '$lib/components/editor/PrintLayout.svelte';
-  import OnboardingTooltip from '$lib/components/OnboardingTooltip.svelte';
+  import FloorPlanCanvas from '#lib/components/editor/FloorPlanCanvas.svelte';
+  import AlignmentToolbar from '#lib/components/editor/AlignmentToolbar.svelte';
+  import UndoHistoryPanel from '#lib/components/editor/UndoHistoryPanel.svelte';
+  import CommandPalette from '#lib/components/editor/CommandPalette.svelte';
+  import ElevationView from '#lib/components/editor/ElevationView.svelte';
+  import PrintLayout from '#lib/components/editor/PrintLayout.svelte';
+  import OnboardingTooltip from '#lib/components/OnboardingTooltip.svelte';
 
   let commandPaletteOpen = $state(false);
   let printOpen = $state(false);
@@ -34,7 +34,7 @@
   let ThreeViewer: any = $state(null);
   $effect(() => {
     if (mode === '3d' && !ThreeViewer) {
-      import('$lib/components/viewer3d/ThreeViewer.svelte').then(m => { ThreeViewer = m.default; }).catch(() => {
+      import('#lib/components/viewer3d/ThreeViewer.svelte').then(m => { ThreeViewer = m.default; }).catch(() => {
         viewMode.set('2d');
         reportLoadingFailure();
       });
@@ -101,13 +101,13 @@
           const p = createDefaultProject();
           loadProject(p);
           await autoSave();
-          replaceState(`${base}/editor?id=${p.id}`, page.state);
+          void goto(`${base}/editor?id=${p.id}`, { state: page.state, shallow: true, replace: true });
         }
       } else {
         const p = createDefaultProject();
         loadProject(p);
         await autoSave();
-        replaceState(`${base}/editor?id=${p.id}`, page.state);
+        void goto(`${base}/editor?id=${p.id}`, { state: page.state, shallow: true, replace: true });
       }
       ready = true;
     } catch (error) {
@@ -124,7 +124,7 @@
       const url = new URL(window.location.href);
       if (url.searchParams.get('id') === project.id) return;
       url.searchParams.set('id', project.id);
-      replaceState(url, page.state);
+      void goto(url, { state: page.state, shallow: true, replace: true });
     });
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
       if (get(saveState) !== 'saved') {

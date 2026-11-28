@@ -1,4 +1,4 @@
-import type { Floor } from '$lib/models/types';
+import type { Floor } from '#lib/models/types.ts';
 
 /** Content currently drawn by all four plan exporters (PNG, PDF, SVG and DXF). */
 export function hasPlanExportContent(floor: Floor): boolean {

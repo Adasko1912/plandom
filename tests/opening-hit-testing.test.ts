@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { findDoorAt, findWindowAt } from '$lib/utils/hitTesting';
-import { wallPointAt, wallTangentAt } from '$lib/utils/canvasRenderer';
-import type { Wall, Door, Window as Win } from '$lib/models/types';
+import { findDoorAt, findWindowAt } from '#lib/utils/hitTesting.ts';
+import { wallPointAt, wallTangentAt } from '#lib/utils/canvasRenderer.ts';
+import type { Wall, Door, Window as Win } from '#lib/models/types.ts';
 
 const wall = { id: 'wall', start: { x: 0, y: 0 }, end: { x: 600, y: 0 }, thickness: 20, height: 250 } as Wall;
 const door = { id: 'door', wallId: 'wall', position: 0.5, width: 300, type: 'opening' } as Door;

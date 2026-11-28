@@ -1,4 +1,4 @@
-import type { Project, Floor, Wall, Door, Window, FurnitureItem, Stair, Room, RoomCategory, Point } from '$lib/models/types';
+import type { Project, Floor, Wall, Door, Window, FurnitureItem, Stair, Room, RoomCategory, Point } from '#lib/models/types.ts';
 import { resolveRoomGeometry } from './roomDetection';
 import { pointInPolygon } from './hitTesting';
 import type { HouseTemplate } from './houseTemplates';

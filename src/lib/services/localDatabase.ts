@@ -1,4 +1,4 @@
-import { readProject } from '$lib/utils/projectValidation';
+import { readProject } from '#lib/utils/projectValidation.ts';
 
 export const DATABASE_NAME = 'openplan3d-local';
 export const PROJECTS_STORAGE_KEY = 'floorplan_projects';

@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {get} from 'svelte/store';
-import {createDefaultProject,loadProject,currentProject,moveWallGeometryDuringDrag,moveWallEndpoint,addWall,beginUndoGroup,endUndoGroup,undo,redo} from '$lib/stores/project';
-import type {Point} from '$lib/models/types';
+import {createDefaultProject,loadProject,currentProject,moveWallGeometryDuringDrag,moveWallEndpoint,addWall,beginUndoGroup,endUndoGroup,undo,redo} from '#lib/stores/project.ts';
+import type {Point} from '#lib/models/types.ts';
 
 it('moves a curved wall atomically without adding height fields and groups drag history',()=>{
   const project=createDefaultProject();project.floors[0].walls=[{id:'curve',start:{x:0,y:0},end:{x:200,y:0},curvePoint:{x:100,y:120},height:250,thickness:20,color:'#123456'}];

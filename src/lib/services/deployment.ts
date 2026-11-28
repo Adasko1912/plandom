@@ -1,7 +1,7 @@
 import { get, writable } from 'svelte/store';
-import type { TranslationKey } from '$lib/i18n';
-import { autoSave, saveState } from '$lib/stores/saveStatus';
-import { currentProject } from '$lib/stores/project';
+import type { TranslationKey } from '#lib/i18n/index.ts';
+import { autoSave, saveState } from '#lib/stores/saveStatus.ts';
+import { currentProject } from '#lib/stores/project.ts';
 
 export const loadingFailure = writable<TranslationKey | null>(null);
 

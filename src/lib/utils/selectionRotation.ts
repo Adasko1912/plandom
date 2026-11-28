@@ -1,4 +1,4 @@
-import type { Floor, CustomEntourageDef, Point } from '$lib/models/types';
+import type { Floor, CustomEntourageDef, Point } from '#lib/models/types.ts';
 import { multiSelectionBounds } from './multiSelectionBounds';
 import { dimensionPlanGeometry } from './dimensionPlanGeometry';
 import { connectedWallEndpoints } from './wallEditing';

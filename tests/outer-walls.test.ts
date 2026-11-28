@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { detectOuterWalls, getOuterWalls } from '$lib/utils/outerWalls';
-import { createProjectFromRoomPlan, DEFAULT_ROOMPLAN_OPTIONS } from '$lib/utils/roomplanImport';
-import { detectRooms } from '$lib/utils/roomDetection';
-import type { Wall, Point } from '$lib/models/types';
+import { detectOuterWalls, getOuterWalls } from '#lib/utils/outerWalls.ts';
+import { createProjectFromRoomPlan, DEFAULT_ROOMPLAN_OPTIONS } from '#lib/utils/roomplanImport.ts';
+import { detectRooms } from '#lib/utils/roomDetection.ts';
+import type { Wall, Point } from '#lib/models/types.ts';
 
 function wall(id: string, start: Point, end: Point): Wall {
   return { id, start, end, thickness: 20, height: 280, color: '#ffffff' };

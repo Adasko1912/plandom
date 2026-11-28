@@ -1,5 +1,5 @@
-import type { Project, DetailKind, PackageMapping } from '$lib/models/types';
-import { createDefaultFloor, createDefaultProject } from '$lib/stores/project';
+import type { Project, DetailKind, PackageMapping } from '#lib/models/types.ts';
+import { createDefaultFloor, createDefaultProject } from '#lib/stores/project.ts';
 import { readProject } from './projectValidation';
 import { detectRooms, getRoomPolygon, roomCentroid } from './roomDetection';
 import { getFurnitureSize } from './furnitureCatalog';
@@ -8,7 +8,7 @@ import { packageError, safePackagePath } from './projectPackageZip';
 import { nativeItemDetails, withNativeDetails } from './itemDetails';
 
 type ObjectMap = Record<string, any>;
-export type { PackageMapping } from '$lib/models/types';
+export type { PackageMapping } from '#lib/models/types.ts';
 const kinds = ['walls', 'openings', 'furniture', 'rooms', 'notes', 'levels'];
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const packageId = () => crypto.randomUUID();

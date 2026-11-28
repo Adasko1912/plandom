@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { wallPlanBounds } from '$lib/utils/wallPlanGeometry';
-import type { Wall } from '$lib/models/types';
+import { wallPlanBounds } from '#lib/utils/wallPlanGeometry.ts';
+import type { Wall } from '#lib/models/types.ts';
 const wall: Wall = { id: 'curve', start: { x: 0, y: 0 }, end: { x: 400, y: 300 }, curvePoint: { x: 800, y: -600 }, thickness: 200, height: 280, color: '#fff' };
 it('bounds exact asymmetric quadratic extrema and wall thickness without using the control hull', () => {
  const before = JSON.stringify(wall), b = wallPlanBounds(wall);

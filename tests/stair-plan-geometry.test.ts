@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import { stairLocalBounds, stairPlanBounds } from '$lib/utils/stairPlanGeometry';
-import { findStairAt } from '$lib/utils/hitTesting';
-import { drawStair } from '$lib/utils/canvasRenderer';
-import type { Stair } from '$lib/models/types';
+import { stairLocalBounds, stairPlanBounds } from '#lib/utils/stairPlanGeometry.ts';
+import { findStairAt } from '#lib/utils/hitTesting.ts';
+import { drawStair } from '#lib/utils/canvasRenderer.ts';
+import type { Stair } from '#lib/models/types.ts';
 const stair: Stair = { id: 's', position: { x: 1000, y: 2000 }, rotation: 0, width: 100, depth: 300, stairType: 'l-shaped', riserCount: 14, direction: 'up' };
 it('includes and selects the rotated outer L arm, excluding empty corners', () => {
   const s = { ...stair, rotation: 90 };

@@ -9,9 +9,9 @@
  * Used to seed a new storey with the footprint below it, and to tint the
  * floor-below ghost so the envelope reads apart from the partitions.
  */
-import { getWallHeightAt } from '$lib/models/types';
-import type { Wall, Point } from '$lib/models/types';
-import { detectRooms, getRoomPolygon } from '$lib/utils/roomDetection';
+import { getWallHeightAt } from '#lib/models/types.ts';
+import type { Wall, Point } from '#lib/models/types.ts';
+import { detectRooms, getRoomPolygon } from '#lib/utils/roomDetection.ts';
 
 /**
  * How far to each side of the centreline we probe, in cm.

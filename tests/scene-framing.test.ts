@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { activeFloor, addFloor, addFurniture, currentProject, loadProject, redo, setActiveFloor, undo, updateWall } from '$lib/stores/project';
-import { projectSettings } from '$lib/stores/settings';
-import { framingContext, shouldFrameScene, type FramingContext } from '$lib/utils/sceneFraming';
+import { activeFloor, addFloor, addFurniture, currentProject, loadProject, redo, setActiveFloor, undo, updateWall } from '#lib/stores/project.ts';
+import { projectSettings } from '#lib/stores/settings.ts';
+import { framingContext, shouldFrameScene, type FramingContext } from '#lib/utils/sceneFraming.ts';
 import { benchmarkProject } from './fixtures/render-benchmark';
 
 const home: FramingContext = { projectId: 'home', floorId: 'ground', stacked: false };

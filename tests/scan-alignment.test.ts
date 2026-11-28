@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import type { Door, Floor, Point, Wall } from '$lib/models/types';
-import { connectedWallGroup, doorJoin } from '$lib/utils/scanAlignment';
-import { createDefaultFloor, currentProject, doorJoinMode, joinScanDoors, loadProject, redo, selectedElementId, selectedElementIds, undo, undoHistoryStore } from '$lib/stores/project';
+import type { Door, Floor, Point, Wall } from '#lib/models/types.ts';
+import { connectedWallGroup, doorJoin } from '#lib/utils/scanAlignment.ts';
+import { createDefaultFloor, currentProject, doorJoinMode, joinScanDoors, loadProject, redo, selectedElementId, selectedElementIds, undo, undoHistoryStore } from '#lib/stores/project.ts';
 import { rectangleWalls, roomProject } from './fixtures/project';
 
 // Issue #103: a room scanned on its own snaps onto the plan at the door it shares with another room.

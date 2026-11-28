@@ -1,7 +1,7 @@
-import type { FurnitureItem, Project } from '$lib/models/types';
+import type { FurnitureItem, Project } from '#lib/models/types.ts';
 import type { Locale } from './index';
-import { getCatalogItem } from '$lib/utils/furnitureCatalog';
-import { marketPolishNames, marketPortugueseNames } from '$lib/utils/furnitureCatalogMarket';
+import { getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
+import { marketPolishNames, marketPortugueseNames } from '#lib/utils/furnitureCatalogMarket.ts';
 
 // Display names only: catalog IDs and saved project data remain unchanged.
 export const portugueseFurnitureNames: Readonly<Record<string, string>> = {

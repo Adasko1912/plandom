@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 import { projectOntoWall } from './wallProjection';
 
 /** Keep the existing 5% endpoint margin and 100cm radius for opening drops. */

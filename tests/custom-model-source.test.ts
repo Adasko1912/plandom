@@ -2,9 +2,9 @@ import { createHash, webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { roomProject } from './fixtures/project';
-import { webToNative } from '$lib/utils/projectPackageBridge';
-import { readCustomModelSource } from '$lib/services/customModelSource';
-import { loadCustomModel } from '$lib/services/customModelLoader';
+import { webToNative } from '#lib/utils/projectPackageBridge.ts';
+import { readCustomModelSource } from '#lib/services/customModelSource.ts';
+import { loadCustomModel } from '#lib/services/customModelLoader.ts';
 
 const original = readFileSync('tests/fixtures/local-model-textured-box.glb');
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');

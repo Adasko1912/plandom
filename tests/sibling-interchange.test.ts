@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import type { Project } from '$lib/models/types';
-import { getCatalogItem, getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { projectToPreparedRoomPlan } from '$lib/utils/interchange';
-import { readProject } from '$lib/utils/projectValidation';
-import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '$lib/utils/roomplanImport';
+import type { Project } from '#lib/models/types.ts';
+import { getCatalogItem, getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { projectToPreparedRoomPlan } from '#lib/utils/interchange.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '#lib/utils/roomplanImport.ts';
 
 // Copied unchanged from the sibling repositories; see tests/fixtures/siblings/README.md.
 const fixtures: [string, 'openkitchen3d' | 'openlandscape3d' | 'opencatio3d'][] = [

@@ -1,10 +1,10 @@
-import { photoHeader } from '$lib/utils/rasterHeader';
-export { photoHeader } from '$lib/utils/rasterHeader';
-import type { DetailTarget, Project, Room } from '$lib/models/types';
-import { detailItem, itemDetails } from '$lib/utils/itemDetails';
-import { nativeAssetNames, webToNative } from '$lib/utils/projectPackageBridge';
-import { readProject } from '$lib/utils/projectValidation';
-import { writeSnapshotStorage, type StoredSnapshot } from '$lib/utils/snapshotStorage';
+import { photoHeader } from '#lib/utils/rasterHeader.ts';
+export { photoHeader } from '#lib/utils/rasterHeader.ts';
+import type { DetailTarget, Project, Room } from '#lib/models/types.ts';
+import { detailItem, itemDetails } from '#lib/utils/itemDetails.ts';
+import { nativeAssetNames, webToNative } from '#lib/utils/projectPackageBridge.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { writeSnapshotStorage, type StoredSnapshot } from '#lib/utils/snapshotStorage.ts';
 
 export const PHOTO_FILE_LIMIT = 8 * 1024 * 1024;
 export const PHOTO_STORED_LIMIT = 512 * 1024;

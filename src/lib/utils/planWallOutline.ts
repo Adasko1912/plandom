@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 import { planWallSpans } from './planOpening';
 
 /** Continuous CAD outlines with butt ends and bounded miter joins. Openings

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { BoxGeometry, BufferGeometry, Float32BufferAttribute, Group, Mesh, SkinnedMesh, Vector3 } from 'three';
-import { portableRenderScene, portableRenderSceneJSON } from '$lib/utils/portableRenderScene';
-import { createSlopedBoxGeometry } from '$lib/utils/slopedWallGeometry';
-import { buildWallSegments } from '$lib/utils/wallProfiles';
+import { portableRenderScene, portableRenderSceneJSON } from '#lib/utils/portableRenderScene.ts';
+import { createSlopedBoxGeometry } from '#lib/utils/slopedWallGeometry.ts';
+import { buildWallSegments } from '#lib/utils/wallProfiles.ts';
 
 describe('portable Blender scene', () => {
   it('freezes nested centimetre transforms in metres without modifying geometry', () => {

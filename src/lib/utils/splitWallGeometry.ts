@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 /** Exact subdivision of a straight segment or quadratic Bézier path. */
 export function splitWallGeometry(wall: Wall, t: number) {

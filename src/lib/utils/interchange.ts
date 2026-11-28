@@ -35,15 +35,15 @@
  * `lat`/`lon`/`headingDeg`/`photoFile`, and `ios.geoOrigin` is dropped. Room anchors are interior
  * points, never the dragged label position, so names stay with their rooms on re-import.
  */
-import type { Door, Project, Window } from '$lib/models/types';
-import { INTERCHANGE_BLOCK_KEYS, getWallEndHeight, getWallStartHeight, validWallHeight } from '$lib/models/types';
+import type { Door, Project, Window } from '#lib/models/types.ts';
+import { INTERCHANGE_BLOCK_KEYS, getWallEndHeight, getWallStartHeight, validWallHeight } from '#lib/models/types.ts';
 import { getFurnitureSize } from './furnitureCatalog';
 import { exportedFurnitureCategory } from './furnitureCategories';
 import { getRoomPolygon, resolveRooms } from './roomDetection';
 import { roomHoles, roomInteriorPoint } from './roomNesting';
 
 export { INTERCHANGE_BLOCK_KEYS };
-export type { InterchangeState } from '$lib/models/types';
+export type { InterchangeState } from '#lib/models/types.ts';
 
 type Json = Record<string, unknown>;
 

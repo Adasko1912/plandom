@@ -1,12 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { base } from '$app/paths';
-  import { t, locale, intlLocale } from '$lib/i18n';
-  import CloudPage from '$lib/components/share/CloudPage.svelte';
-  import { cloudConfigured } from '$lib/cloud/config';
-  import { authReady, initAuth, isAdmin, session } from '$lib/cloud/auth';
-  import { adminOverview, type AdminOverview } from '$lib/cloud/admin';
-  import { cloudErrorMessage } from '$lib/cloud/errors';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t, locale, intlLocale } from '#lib/i18n/index.ts';
+  import CloudPage from '#lib/components/share/CloudPage.svelte';
+  import { cloudConfigured } from '#lib/cloud/config.ts';
+  import { authReady, initAuth, isAdmin, session } from '#lib/cloud/auth.ts';
+  import { adminOverview, type AdminOverview } from '#lib/cloud/admin.ts';
+  import { cloudErrorMessage } from '#lib/cloud/errors.ts';
 
   const configured = cloudConfigured();
   let overview = $state<AdminOverview | null>(null);

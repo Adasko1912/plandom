@@ -1,9 +1,9 @@
 import {expect,it} from 'vitest';
-import type {FurnitureItem} from '$lib/models/types';
-import type {CanvasState} from '$lib/utils/canvasInteraction';
-import {drawFurnitureItem} from '$lib/utils/canvasRenderer';
-import {findFurnitureAt,findHandleAt} from '$lib/utils/hitTesting';
-import {getFurnitureSize} from '$lib/utils/furnitureCatalog';
+import type {FurnitureItem} from '#lib/models/types.ts';
+import type {CanvasState} from '#lib/utils/canvasInteraction.ts';
+import {drawFurnitureItem} from '#lib/utils/canvasRenderer.ts';
+import {findFurnitureAt,findHandleAt} from '#lib/utils/hitTesting.ts';
+import {getFurnitureSize} from '#lib/utils/furnitureCatalog.ts';
 
 const item: FurnitureItem={id:'missing',catalogId:'missing-custom-model',position:{x:100,y:200},width:160,depth:80,rotation:30,scale:{x:-1.5,y:.75,z:1},color:'#123456'};
 it('renders an unknown item and its selection outline without changing saved data',()=>{

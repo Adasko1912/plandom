@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import * as THREE from 'three';
-import { applyWallXray, XRAY_OPACITY } from '$lib/utils/wallXray';
+import { applyWallXray, XRAY_OPACITY } from '#lib/utils/wallXray.ts';
 
 const state = (m: THREE.Material) => ({ transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite });
 const flagged = <T extends THREE.Object3D>(object: T) => { object.userData.xray = true; return object; };

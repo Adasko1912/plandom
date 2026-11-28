@@ -1,4 +1,4 @@
-import type { Project, Floor, Wall, Door, Window, FurnitureItem } from '$lib/models/types';
+import type { Project, Floor, Wall, Door, Window, FurnitureItem } from '#lib/models/types.ts';
 import { polishHouseTemplates } from './polishTemplates';
 
 function uid(): string {

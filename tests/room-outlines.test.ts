@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
-import type { Point, Room, Wall } from '$lib/models/types';
-import { getRoomPolygon, resolveRoomGeometry, resolveRooms } from '$lib/utils/roomDetection';
-import { roomHoles } from '$lib/utils/roomNesting';
-import { pointInPolygon } from '$lib/utils/hitTesting';
-import { createRoomSlabGeometry } from '$lib/utils/roomSlabGeometry';
+import type { Point, Room, Wall } from '#lib/models/types.ts';
+import { getRoomPolygon, resolveRoomGeometry, resolveRooms } from '#lib/utils/roomDetection.ts';
+import { roomHoles } from '#lib/utils/roomNesting.ts';
+import { pointInPolygon } from '#lib/utils/hitTesting.ts';
+import { createRoomSlabGeometry } from '#lib/utils/roomSlabGeometry.ts';
 
 type XY = [number, number];
 const at = ([x, y]: XY): Point => ({ x, y });

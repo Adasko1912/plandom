@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { projectPackageBytes, readProjectPackage } from '$lib/services/projectPackage';
-import { readPackageZip, writePackageZip, jsonBytes, packageJSON } from '$lib/utils/projectPackageZip';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { interiorRoomArea } from '$lib/utils/interiorArea';
+import { projectPackageBytes, readProjectPackage } from '#lib/services/projectPackage.ts';
+import { readPackageZip, writePackageZip, jsonBytes, packageJSON } from '#lib/utils/projectPackageZip.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { interiorRoomArea } from '#lib/utils/interiorArea.ts';
 import { roomProject } from './fixtures/project';
 
 // Paired with native ProjectPackageTests.testExportedPlanCarriesFreshDerivedStatistics.

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { sceneSignature } from '$lib/utils/sceneSignature';
+import { sceneSignature } from '#lib/utils/sceneSignature.ts';
 import { benchmarkProject } from './fixtures/render-benchmark';
-import type { Project } from '$lib/models/types';
+import type { Project } from '#lib/models/types.ts';
 
 const signature = (project: Project, stacked = false) => sceneSignature(project, project.floors[0], stacked, 'metric');
 

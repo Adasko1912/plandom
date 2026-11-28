@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
   import { onDestroy } from 'svelte';
-  import { hasOpenModal, popupOwnsEscape } from '$lib/utils/modalDialog';
-  import { isEditingField } from '$lib/utils/shortcuts';
+  import { hasOpenModal, popupOwnsEscape } from '#lib/utils/modalDialog.ts';
+  import { isEditingField } from '#lib/utils/shortcuts.ts';
   /**
    * ElevationView — integrated face-on view + editor for a single wall.
    * Fills the canvas area (replaces the plan canvas while active — sidebars stay).
@@ -16,11 +16,11 @@
    * empty wall selects the wall itself. A slim header bar cycles through walls.
    * Escape (or the TopBar Plan/Elevation toggle) returns to the plan view.
    */
-  import { activeFloor, elevationWallId, selectedElementId, selectedElementIds, selectedRoomId, updateDoor, updateWindow, beginUndoGroup, endUndoGroup } from '$lib/stores/project';
-  import { projectSettings, formatLength } from '$lib/stores/settings';
-  import type { Door, Window as Win } from '$lib/models/types';
-  import { openingOnWall } from '$lib/utils/wallProfiles';
-  import { getWallStartHeight, getWallEndHeight, getWallHeightAt } from '$lib/models/types';
+  import { activeFloor, elevationWallId, selectedElementId, selectedElementIds, selectedRoomId, updateDoor, updateWindow, beginUndoGroup, endUndoGroup } from '#lib/stores/project.ts';
+  import { projectSettings, formatLength } from '#lib/stores/settings.ts';
+  import type { Door, Window as Win } from '#lib/models/types.ts';
+  import { openingOnWall } from '#lib/utils/wallProfiles.ts';
+  import { getWallStartHeight, getWallEndHeight, getWallHeightAt } from '#lib/models/types.ts';
 
   const DEFAULT_WALL_HEIGHT = 240; // cm — fallback when a wall has no height
   const DEFAULT_DOOR_HEIGHT = 210; // cm

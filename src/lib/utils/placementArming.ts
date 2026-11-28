@@ -1,5 +1,5 @@
 import { get } from 'svelte/store';
-import { placingColumn, placingColumnShape, placingEntourageId, placingFurnitureId, placingStair, selectedTool } from '$lib/stores/project';
+import { placingColumn, placingColumnShape, placingEntourageId, placingFurnitureId, placingStair, selectedTool } from '#lib/stores/project.ts';
 
 /**
  * Stairs and columns are one-shot modes of the select tool, armed from the Build panel: at most one

@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as THREE from 'three';
   import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-  import type { PreparedCustomModel } from '$lib/services/customModelImport';
-  import { t } from '$lib/i18n';
+  import type { PreparedCustomModel } from '#lib/services/customModelImport.ts';
+  import { t } from '#lib/i18n/index.ts';
   let { model }: { model: PreparedCustomModel } = $props();
   let host = $state<HTMLDivElement>();
   let failed = $state(false);

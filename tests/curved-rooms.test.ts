@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { detectRooms, getRoomPolygon, resolveRooms } from '$lib/utils/roomDetection';
-import { createRoomSlabGeometry } from '$lib/utils/roomSlabGeometry';
+import type { Wall } from '#lib/models/types.ts';
+import { detectRooms, getRoomPolygon, resolveRooms } from '#lib/utils/roomDetection.ts';
+import { createRoomSlabGeometry } from '#lib/utils/roomSlabGeometry.ts';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 
 const line = (id: string, x: number, y: number, x2: number, y2: number): Wall => ({ id,

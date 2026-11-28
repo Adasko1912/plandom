@@ -1,6 +1,6 @@
 import { translate, type Locale, type TranslationKey } from './index';
-import type { Door, Window, Column } from '$lib/models/types';
-import { getCatalogItem } from '$lib/utils/furnitureCatalog';
+import type { Door, Window, Column } from '#lib/models/types.ts';
+import { getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
 import { furnitureName } from './furnitureNames';
 
 const keys: Extract<TranslationKey, `undoAction.${string}`>[] = [

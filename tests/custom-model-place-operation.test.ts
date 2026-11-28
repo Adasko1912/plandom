@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { roomProject } from './fixtures/project';
-import { placeCustomModel, removeCustomModel } from '$lib/services/customModels';
+import { placeCustomModel, removeCustomModel } from '#lib/services/customModels.ts';
 
 it('places an independently editable model reference and prevents definition removal while in use', () => {
   const project = roomProject();

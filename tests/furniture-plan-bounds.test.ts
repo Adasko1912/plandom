@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { FurnitureItem } from '$lib/models/types';
-import { furniturePlanBounds } from '$lib/utils/furniturePlanBounds';
+import type { FurnitureItem } from '#lib/models/types.ts';
+import { furniturePlanBounds } from '#lib/utils/furniturePlanBounds.ts';
 const item: FurnitureItem={id:'item',catalogId:'unknown',position:{x:-600,y:800},rotation:45,width:800,depth:300,scale:{x:1,y:1,z:1}};
 it('contains all transformed stroke corners without changing the source',()=>{
  const before=JSON.stringify(item);

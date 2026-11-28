@@ -1,7 +1,7 @@
 import { mockStorage, rawRecords, failWrites } from './fixtures/indexeddb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { localStore } from '$lib/services/datastore';
-import { createDefaultProject } from '$lib/stores/project';
+import { localStore } from '#lib/services/datastore.ts';
+import { createDefaultProject } from '#lib/stores/project.ts';
 
 const key = 'floorplan_projects';
 let data: Map<string, string>;

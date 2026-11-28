@@ -3,11 +3,11 @@ import { createHash, webcrypto } from 'node:crypto';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { roomProject } from './fixtures/project';
-import { webToNative } from '$lib/utils/projectPackageBridge';
-import { acquireCustomModel } from '$lib/services/customModelResources';
-import { disposeModel, releaseWithModel } from '$lib/utils/furnitureModelResources';
-import { createPlacedFurnitureModel } from '$lib/utils/furnitureModelLoader';
-import { sceneSignature } from '$lib/utils/sceneSignature';
+import { webToNative } from '#lib/utils/projectPackageBridge.ts';
+import { acquireCustomModel } from '#lib/services/customModelResources.ts';
+import { disposeModel, releaseWithModel } from '#lib/utils/furnitureModelResources.ts';
+import { createPlacedFurnitureModel } from '#lib/utils/furnitureModelLoader.ts';
+import { sceneSignature } from '#lib/utils/sceneSignature.ts';
 
 const bytes = readFileSync('tests/fixtures/local-model-textured-box.glb');
 const sha256 = createHash('sha256').update(bytes).digest('hex');

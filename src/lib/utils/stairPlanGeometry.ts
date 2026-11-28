@@ -1,4 +1,4 @@
-import type { Stair } from '$lib/models/types';
+import type { Stair } from '#lib/models/types.ts';
 
 type Rect = { x: number; y: number; width: number; height: number };
 /** Local filled regions drawn by the stair renderer. Spiral uses its circle. */

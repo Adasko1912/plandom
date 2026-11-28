@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Mesh, Points } from 'three';
-import { repackLocalGLBGeometry } from '$lib/utils/localGLBRepack';
-import { readLocalGLB } from '$lib/utils/localGLB';
+import { repackLocalGLBGeometry } from '#lib/utils/localGLBRepack.ts';
+import { readLocalGLB } from '#lib/utils/localGLB.ts';
 
 function model() {
   const binary = new Uint8Array(44), view = new DataView(binary.buffer);

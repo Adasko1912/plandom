@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 export type WallEndpoint = 'start' | 'end';
 export const WALL_JOIN_TOLERANCE = 2; // cm; same joined-corner rule as pointer dragging

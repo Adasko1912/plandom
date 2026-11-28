@@ -1,6 +1,6 @@
 import { wallEdgeInsets } from './canvasRenderer';
 import { wallPlanDimension } from './wallPlanGeometry';
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 /** Wall length label for plan exports, following the editor's "Measure walls"
  * setting (issue #106). Edge mode shortens a straight wall by the half-thickness

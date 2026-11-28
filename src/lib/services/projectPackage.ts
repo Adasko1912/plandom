@@ -1,11 +1,11 @@
-import type { Project } from '$lib/models/types';
-import { readProject } from '$lib/utils/projectValidation';
-import { PACKAGE_LIMIT, jsonBytes, packageJSON, packageError, readPackageZip, writePackageZip, safePackagePath, crc32 } from '$lib/utils/projectPackageZip';
-import { applyNativeEdits, nativeAssetNames, nativeToWeb, validatePackageMapping, validatePackagePlan, webToNative, type PackageMapping } from '$lib/utils/projectPackageBridge';
-import { planStatistics } from '$lib/utils/planStatistics';
+import type { Project } from '#lib/models/types.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { PACKAGE_LIMIT, jsonBytes, packageJSON, packageError, readPackageZip, writePackageZip, safePackagePath, crc32 } from '#lib/utils/projectPackageZip.ts';
+import { applyNativeEdits, nativeAssetNames, nativeToWeb, validatePackageMapping, validatePackagePlan, webToNative, type PackageMapping } from '#lib/utils/projectPackageBridge.ts';
+import { planStatistics } from '#lib/utils/planStatistics.ts';
 import { prepareLibraryRestore } from './libraryRestore';
-import type { DetailKind } from '$lib/models/types';
-import { upgradeLegacyFurnitureCategories } from '$lib/utils/legacyFurnitureCategories';
+import type { DetailKind } from '#lib/models/types.ts';
+import { upgradeLegacyFurnitureCategories } from '#lib/utils/legacyFurnitureCategories.ts';
 
 type PackageState = { version: 1; furnitureCategoriesVersion?: 1; native: Record<string, any>; mapping: PackageMapping; assets: Record<string, string> };
 const docs = ['manifest.json', 'plan.json', 'web.json', 'baseline.json', 'mapping.json'];

@@ -1,6 +1,6 @@
 import { beforeEach, vi } from 'vitest';
 import { IDBFactory, IDBObjectStore } from 'fake-indexeddb';
-import { withDatabase, transaction, request, records, type StoreName } from '$lib/services/localDatabase';
+import { withDatabase, transaction, request, records, type StoreName } from '#lib/services/localDatabase.ts';
 
 beforeEach(() => { vi.stubGlobal('indexedDB', new IDBFactory()); });
 

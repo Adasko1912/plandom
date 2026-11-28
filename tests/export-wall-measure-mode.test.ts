@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { exportAsSVG, exportAsPNG, exportPDF } from '$lib/utils/export';
-import { exportDXF } from '$lib/utils/cadExport';
-import { projectSettings, type ProjectSettings } from '$lib/stores/settings';
-import { wallDimensionLabel } from '$lib/utils/wallDimensionLabel';
-import { wallPlanDimension } from '$lib/utils/wallPlanGeometry';
-import type { Project, Wall } from '$lib/models/types';
+import { exportAsSVG, exportAsPNG, exportPDF } from '#lib/utils/export.ts';
+import { exportDXF } from '#lib/utils/cadExport.ts';
+import { projectSettings, type ProjectSettings } from '#lib/stores/settings.ts';
+import { wallDimensionLabel } from '#lib/utils/wallDimensionLabel.ts';
+import { wallPlanDimension } from '#lib/utils/wallPlanGeometry.ts';
+import type { Project, Wall } from '#lib/models/types.ts';
 import { rectangleWalls, roomProject } from './fixtures/project';
 
 // Same export harness as tests/exports.test.ts: jsPDF is mocked, the plan is

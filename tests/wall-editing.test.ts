@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { loadProject, currentProject, activeFloor, resizeWallLength, updateWall, updateDoor, updateWindow, undo, redo, undoHistoryStore } from '$lib/stores/project';
-import { planWallResize, wallLength, connectedWallEndpoints } from '$lib/utils/wallEditing';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { loadProject, currentProject, activeFloor, resizeWallLength, updateWall, updateDoor, updateWindow, undo, redo, undoHistoryStore } from '#lib/stores/project.ts';
+import { planWallResize, wallLength, connectedWallEndpoints } from '#lib/utils/wallEditing.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { roomProject } from './fixtures/project';
-import type { Wall } from '$lib/models/types';
+import type { Wall } from '#lib/models/types.ts';
 
 beforeEach(() => {
   const project = roomProject(), floor = project.floors[0];

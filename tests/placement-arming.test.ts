@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { placingColumn, placingColumnShape, placingEntourageId, placingFurnitureId, placingStair, selectedTool } from '$lib/stores/project';
-import { toggleColumnPlacement, toggleStairPlacement } from '$lib/utils/placementArming';
+import { placingColumn, placingColumnShape, placingEntourageId, placingFurnitureId, placingStair, selectedTool } from '#lib/stores/project.ts';
+import { toggleColumnPlacement, toggleStairPlacement } from '#lib/utils/placementArming.ts';
 
 const arming = () => ({ tool: get(selectedTool), stair: get(placingStair), column: get(placingColumn), shape: get(placingColumnShape), furniture: get(placingFurnitureId), entourage: get(placingEntourageId) });
 

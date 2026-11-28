@@ -1,11 +1,11 @@
 import { writable } from 'svelte/store';
-import type { Locale, TranslationKey } from '$lib/i18n';
-import type { Project } from '$lib/models/types';
-import { exportAsPNG, exportAsSVG, exportPDF } from '$lib/utils/export';
-import { exportDWG, exportDXF } from '$lib/utils/cadExport';
-import { interchangeFileName, projectToPreparedRoomPlan, sortedJson } from '$lib/utils/interchange';
-import { TransferLinkError, siblingImportUrl, type SiblingPlannerId } from '$lib/utils/transferLink';
-import { planContentHidden } from '$lib/utils/exportVisibility';
+import type { Locale, TranslationKey } from '#lib/i18n/index.ts';
+import type { Project } from '#lib/models/types.ts';
+import { exportAsPNG, exportAsSVG, exportPDF } from '#lib/utils/export.ts';
+import { exportDWG, exportDXF } from '#lib/utils/cadExport.ts';
+import { interchangeFileName, projectToPreparedRoomPlan, sortedJson } from '#lib/utils/interchange.ts';
+import { TransferLinkError, siblingImportUrl, type SiblingPlannerId } from '#lib/utils/transferLink.ts';
+import { planContentHidden } from '#lib/utils/exportVisibility.ts';
 import { currentPlanExportVisibility } from './planVisibility';
 
 /** The published user guide, linked from the editor, its shortcuts dialog and the library. */

@@ -1,5 +1,5 @@
 import { wallPathProfile } from './wallProfiles';
-import type { Wall } from '$lib/models/types';
+import type { Wall } from '#lib/models/types.ts';
 
 /** Exact quadratic centreline extrema, expanded for a round-capped wall stroke. */
 export function wallPlanBounds(wall: Wall) {

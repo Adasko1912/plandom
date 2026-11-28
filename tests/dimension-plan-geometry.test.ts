@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { dimensionPlanGeometry } from '$lib/utils/dimensionPlanGeometry';
+import { dimensionPlanGeometry } from '#lib/utils/dimensionPlanGeometry.ts';
 it('preserves zero and signed offsets without changing the annotation',()=>{
  const note={id:'a',x1:-300,y1:-200,x2:100,y2:-200,offset:0},before=JSON.stringify(note);
  expect(dimensionPlanGeometry(note)?.start).toEqual({x:-300,y:-200});
@@ -9,7 +9,7 @@ it('preserves zero and signed offsets without changing the annotation',()=>{
  expect(dimensionPlanGeometry({...note,x2:-300})).toBeNull();
 });
 it.each([1,2])('draws zero-offset annotations and bounded gaps at zoom %s',async zoom=>{
- const {drawAnnotation}=await import('$lib/utils/canvasRenderer');
+ const {drawAnnotation}=await import('#lib/utils/canvasRenderer.ts');
  const calls: {name:string,args:unknown[]}[]=[];
  const ctx=new Proxy({measureText:()=>({width:1000})},{get:(target,key)=>target[key as keyof typeof target]??((...args:unknown[])=>calls.push({name:String(key),args}))}) as unknown as CanvasRenderingContext2D;
  drawAnnotation({ctx,width:0,height:0,zoom,camX:0,camY:0},{id:'dim',x1:0,y1:0,x2:100,y2:0,offset:0,label:'Long label'},false,{units:'metric'} as never);
@@ -19,7 +19,7 @@ it.each([1,2])('draws zero-offset annotations and bounded gaps at zoom %s',async
 });
 
 it('hit tests a zero-offset callout at its displayed position',async()=>{
- const {hitTestAnnotation}=await import('$lib/utils/hitTesting');
+ const {hitTestAnnotation}=await import('#lib/utils/hitTesting.ts');
  const {roomProject}=await import('./fixtures/project');
  const floor=roomProject().floors[0];floor.annotations=[{id:'zero',x1:0,y1:0,x2:100,y2:0,offset:0}];
  expect(hitTestAnnotation({x:50,y:0},floor,1)).toBe('zero');

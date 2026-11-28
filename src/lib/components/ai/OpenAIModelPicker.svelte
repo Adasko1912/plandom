@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
   import { onDestroy } from 'svelte';
-  import { fetchOpenAIModels, DEFAULT_OPENAI_MODEL, OPENAI_MODEL_SUGGESTIONS, type OpenAIConfig } from '$lib/utils/openaiClient';
+  import { fetchOpenAIModels, DEFAULT_OPENAI_MODEL, OPENAI_MODEL_SUGGESTIONS, type OpenAIConfig } from '#lib/utils/openaiClient.ts';
 
   let { config, model = $bindable(''), id, disabled = false, onchange = () => {} }: {
     config: OpenAIConfig; model?: string; id: string; disabled?: boolean; onchange?: () => void;

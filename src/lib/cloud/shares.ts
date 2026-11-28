@@ -1,6 +1,6 @@
-import { base } from '$app/paths';
-import type { Project } from '$lib/models/types';
-import { readProject } from '$lib/utils/projectValidation';
+import { base } from '#lib/utils/basePath.ts';
+import type { Project } from '#lib/models/types.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 import { getClient } from './client';
 import { requireSession } from './auth';
 import { CloudError } from './errors';

@@ -1,4 +1,4 @@
-import type { Floor, Point } from '$lib/models/types';
+import type { Floor, Point } from '#lib/models/types.ts';
 import { wallPointAt } from './canvasRenderer';
 
 export interface MarqueeRect { minX: number; maxX: number; minY: number; maxY: number }

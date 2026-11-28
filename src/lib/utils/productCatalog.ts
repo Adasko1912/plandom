@@ -1,7 +1,7 @@
 // A private product list that the user loads from their own computer. It is never bundled with
 // the app or uploaded: shops' data must not end up on the public site.
 import { writable } from 'svelte/store';
-import type { Point } from '$lib/models/types';
+import type { Point } from '#lib/models/types.ts';
 
 export const PRODUCT_KINDS = [
   'imported_object', 'sofa', 'loveseat', 'corner_medium', 'corner_u', 'chair', 'wardrobe', 'dresser', 'bookshelf',

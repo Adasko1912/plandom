@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { itemDetailMessages } from '$lib/i18n/itemDetailMessages';
-  import { t } from '$lib/i18n';
-  import { itemDetailLabels } from '$lib/i18n/itemDetailLabels';
+  import { itemDetailMessages } from '#lib/i18n/itemDetailMessages.ts';
+  import { t } from '#lib/i18n/index.ts';
+  import { itemDetailLabels } from '#lib/i18n/itemDetailLabels.ts';
   import { onDestroy } from 'svelte';
   import { get } from 'svelte/store';
-  import type { DetailTarget, ItemDetails } from '$lib/models/types';
-  import { currentProject, detectedRoomsStore, updateItemDetails, commitItemDetails } from '$lib/stores/project';
-  import { projectSettings } from '$lib/stores/settings';
-  import { getSnapshots } from '$lib/stores/versionHistory';
-  import { itemDetails, ROOM_TYPES, WALL_MATERIALS } from '$lib/utils/itemDetails';
-  import { attachItemPhoto, checkPhotoStorage, deleteUnusedPhoto, downloadPhoto, photoPreview, prepareItemPhoto, usedPhotoNames } from '$lib/services/itemPhotos';
+  import type { DetailTarget, ItemDetails } from '#lib/models/types.ts';
+  import { currentProject, detectedRoomsStore, updateItemDetails, commitItemDetails } from '#lib/stores/project.ts';
+  import { projectSettings } from '#lib/stores/settings.ts';
+  import { getSnapshots } from '#lib/stores/versionHistory.ts';
+  import { itemDetails, ROOM_TYPES, WALL_MATERIALS } from '#lib/utils/itemDetails.ts';
+  import { attachItemPhoto, checkPhotoStorage, deleteUnusedPhoto, downloadPhoto, photoPreview, prepareItemPhoto, usedPhotoNames } from '#lib/services/itemPhotos.ts';
 
   let { target }: { target: DetailTarget } = $props();
   let details = $derived($currentProject ? itemDetails($currentProject, target) : {});

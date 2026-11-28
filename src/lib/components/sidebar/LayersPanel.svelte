@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { furnitureName, customModelName } from '$lib/i18n/furnitureNames';
-  import { entourageLabels } from '$lib/i18n/entourageLabels';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { furnitureName, customModelName } from '#lib/i18n/furnitureNames.ts';
+  import { entourageLabels } from '#lib/i18n/entourageLabels.ts';
   import { onDestroy } from 'svelte';
-  import { currentProject, activeFloor, selectedElementId, selectedElementIds, selectedRoomId, detectedRoomsStore, layerVisibility } from '$lib/stores/project';
-  import { getCatalogItem } from '$lib/utils/furnitureCatalog';
-  import { getEntourageDef } from '$lib/utils/entourageCatalog';
-  import type { Floor } from '$lib/models/types';
+  import { currentProject, activeFloor, selectedElementId, selectedElementIds, selectedRoomId, detectedRoomsStore, layerVisibility } from '#lib/stores/project.ts';
+  import { getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
+  import { getEntourageDef } from '#lib/utils/entourageCatalog.ts';
+  import type { Floor } from '#lib/models/types.ts';
 
   let floor: Floor | null = $state(null);
   onDestroy(activeFloor.subscribe(f => { floor = f; }));

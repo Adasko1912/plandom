@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import type { Project } from '$lib/models/types';
-import { localStore, ProjectConflictError } from '$lib/services/datastore';
-import { createDefaultProject, currentProject, updateProjectName } from '$lib/stores/project';
-import { autoSave, initAutoSave, lastSavedAt, manualSave, markClean, saveError, saveState, saveConflict, saveCurrentAsCopy, savingCopy } from '$lib/stores/saveStatus';
+import type { Project } from '#lib/models/types.ts';
+import { localStore, ProjectConflictError } from '#lib/services/datastore.ts';
+import { createDefaultProject, currentProject, updateProjectName } from '#lib/stores/project.ts';
+import { autoSave, initAutoSave, lastSavedAt, manualSave, markClean, saveError, saveState, saveConflict, saveCurrentAsCopy, savingCopy } from '#lib/stores/saveStatus.ts';
 
-vi.mock('$lib/stores/versionHistory', () => ({ saveSnapshot: vi.fn() }));
+vi.mock('#lib/stores/versionHistory.ts', () => ({ saveSnapshot: vi.fn() }));
 let stop: () => void;
 
 beforeEach(() => {

@@ -1,6 +1,6 @@
 import { drawEntourageDxf } from './entourageDxf';
-import type { Locale } from '$lib/i18n';
-import { furnitureName, customModelName } from '$lib/i18n/furnitureNames';
+import type { Locale } from '#lib/i18n/index.ts';
+import { furnitureName, customModelName } from '#lib/i18n/furnitureNames.ts';
 import { getEntourageDef } from './entourageCatalog';
 import { canvasSymbolDxf } from './canvasSymbolDxf';
 import { drawStair } from './canvasRenderer';
@@ -15,12 +15,12 @@ import { planWallOutlines } from './planWallOutline';
 import Drawing from 'dxf-writer';
 import { drawFurnitureDxf } from './furnitureDxf';
 import { wallDimensionLabel } from './wallDimensionLabel';
-import type { Project } from '$lib/models/types';
-import { getCatalogItem, getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { resolveRooms, getRoomPolygon, roomLabelPosition } from '$lib/utils/roomDetection';
+import type { Project } from '#lib/models/types.ts';
+import { getCatalogItem, getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { resolveRooms, getRoomPolygon, roomLabelPosition } from '#lib/utils/roomDetection.ts';
 import { roomHoles } from './roomNesting';
-import { projectSettings, formatArea, formatLength } from '$lib/stores/settings';
-import { currentPlanExportVisibility } from '$lib/stores/planVisibility';
+import { projectSettings, formatArea, formatLength } from '#lib/stores/settings.ts';
+import { currentPlanExportVisibility } from '#lib/stores/planVisibility.ts';
 import { visibleActiveFloor, type PlanExportVisibility } from './exportVisibility';
 import { get } from 'svelte/store';
 

@@ -1,4 +1,4 @@
-import type { Wall, Door, Window as PlanWindow } from '$lib/models/types';
+import type { Wall, Door, Window as PlanWindow } from '#lib/models/types.ts';
 import { openingPlanBounds } from './openingPlanBounds';
 
 /** Fit a rendered edge/center along its host, including changing curved-wall tangents. */

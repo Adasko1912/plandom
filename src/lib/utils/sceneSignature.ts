@@ -1,5 +1,5 @@
-import type { Floor, Project } from '$lib/models/types';
-import type { ProjectSettings } from '$lib/stores/settings';
+import type { Floor, Project } from '#lib/models/types.ts';
+import type { ProjectSettings } from '#lib/stores/settings.ts';
 
 function renderedFloor(floor: Floor) {
   // These fields belong to the 2D canvas. In particular, never walk embedded

@@ -1,4 +1,4 @@
-import type { Floor, Project } from '$lib/models/types';
+import type { Floor, Project } from '#lib/models/types.ts';
 
 export const DEFAULT_FLOOR_SPACING = 300;
 

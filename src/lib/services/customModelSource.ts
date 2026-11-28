@@ -1,6 +1,6 @@
-import type { Project } from '$lib/models/types';
-import { validateCustomModelDefinitions } from '$lib/utils/customModelDefinitions';
-import { readLocalGLB } from '$lib/utils/localGLB';
+import type { Project } from '#lib/models/types.ts';
+import { validateCustomModelDefinitions } from '#lib/utils/customModelDefinitions.ts';
+import { readLocalGLB } from '#lib/utils/localGLB.ts';
 
 function checkCanceled(signal?: AbortSignal) {
   if (signal?.aborted) throw new DOMException('Model import was canceled.', 'AbortError');

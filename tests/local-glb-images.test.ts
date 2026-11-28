@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { decodeLocalGLBImages as decode } from '$lib/utils/localGLBImages';
+import { decodeLocalGLBImages as decode } from '#lib/utils/localGLBImages.ts';
 
 function model(count = 1) {
   const binary = new Uint8Array(24), view = new DataView(binary.buffer);

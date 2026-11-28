@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { exportNotice } from '$lib/stores/exportNotice';
+  import { t } from '#lib/i18n/index.ts';
+  import { exportNotice } from '#lib/stores/exportNotice.ts';
 </script>
 
 {#if $exportNotice}

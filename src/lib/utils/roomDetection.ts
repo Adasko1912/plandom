@@ -1,4 +1,4 @@
-import type { Wall, Point, Room, Floor } from '$lib/models/types';
+import type { Wall, Point, Room, Floor } from '#lib/models/types.ts';
 import { wallPathSpans } from './wallProfiles';
 import { roomHoles, roomInteriorPoint } from './roomNesting';
 

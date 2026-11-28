@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { detectRooms, getRoomPolygon, resolveRooms } from '$lib/utils/roomDetection';
+import type { Wall } from '#lib/models/types.ts';
+import { detectRooms, getRoomPolygon, resolveRooms } from '#lib/utils/roomDetection.ts';
 const wall = (id: string, x: number, y: number, xx: number, yy: number): Wall => ({ id,
   start: { x, y }, end: { x: xx, y: yy }, thickness: 20, height: 280, color: '#fff' });
 const perimeter = [wall('top', 0, 0, 600, 0), wall('right', 600, 0, 600, 400),

@@ -1,4 +1,4 @@
-import type { CustomEntourageDef } from '$lib/models/types';
+import type { CustomEntourageDef } from '#lib/models/types.ts';
 
 const cache=new Map<string,{source:string;image:HTMLImageElement}>();
 export function getEntourageImage(def:CustomEntourageDef,onLoad?:()=>void):HTMLImageElement {

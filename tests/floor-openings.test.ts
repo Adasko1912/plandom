@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
 import { roomProject } from './fixtures/project';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { readProject } from '$lib/utils/projectValidation';
-import { currentProject, detectedRoomsStore, loadProject, updateRoom, undo, redo } from '$lib/stores/project';
-import { webToNative, nativeToWeb, applyNativeEdits, validatePackagePlan } from '$lib/utils/projectPackageBridge';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { currentProject, detectedRoomsStore, loadProject, updateRoom, undo, redo } from '#lib/stores/project.ts';
+import { webToNative, nativeToWeb, applyNativeEdits, validatePackagePlan } from '#lib/utils/projectPackageBridge.ts';
 
 it('saves a detected floor opening with one undo and restores its usable area', () => {
   const project=roomProject();loadProject(project);

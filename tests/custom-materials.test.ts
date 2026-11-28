@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import type { CustomMaterial } from '$lib/models/types';
-import { addWall, createDefaultProject, currentProject, removeCustomMaterial, saveCustomMaterial, undo } from '$lib/stores/project';
-import { averageColor, materialQuantity, productHost, safeProductUrl, supportsUse, validateCustomMaterial } from '$lib/utils/customMaterials';
-import { customMaterialKey, onCustomMaterialChange, registeredCustomMaterial } from '$lib/utils/customMaterialRegistry';
-import { getMaterial } from '$lib/utils/materials';
-import { readProject } from '$lib/utils/projectValidation';
+import type { CustomMaterial } from '#lib/models/types.ts';
+import { addWall, createDefaultProject, currentProject, removeCustomMaterial, saveCustomMaterial, undo } from '#lib/stores/project.ts';
+import { averageColor, materialQuantity, productHost, safeProductUrl, supportsUse, validateCustomMaterial } from '#lib/utils/customMaterials.ts';
+import { customMaterialKey, onCustomMaterialChange, registeredCustomMaterial } from '#lib/utils/customMaterialRegistry.ts';
+import { getMaterial } from '#lib/utils/materials.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 
 const carbon = (over: Partial<CustomMaterial> = {}): CustomMaterial => ({
   id: 'carbon1', name: 'Płyta węglowa grafit', manufacturer: 'Producent', productUrl: 'https://sklep.example.pl/plyta-weglowa',
