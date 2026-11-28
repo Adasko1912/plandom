@@ -61,6 +61,90 @@ test('a PDF house design is placed at its drawing scale', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+/** One A3 landscape sheet whose rectangle is 100 × 50 mm of paper. */
+function sheetPdf(title: string): Buffer {
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3' });
+  doc.rect(50, 50, 100, 50);
+  doc.text(title, 50, 40);
+  return Buffer.from(doc.output('arraybuffer'));
+}
+
+test('several PDF sheets go under their own floors in one step, and the scale is remembered', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/editor');
+  await page.getByRole('button', { name: /^House design \(PDF or drawing\)/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Add a house design' });
+  await dialog.locator('input[type=file]').setInputFiles([
+    { name: 'A-01 Elewacje.pdf', mimeType: 'application/pdf', buffer: sheetPdf('Elewacje') },
+    { name: 'A-03 Rzut poddasza.pdf', mimeType: 'application/pdf', buffer: sheetPdf('Rzut poddasza 1:50') },
+    { name: 'A-02 Rzut parteru.pdf', mimeType: 'application/pdf', buffer: sheetPdf('Rzut parteru 1:50') },
+    // A phone picker may drop the type; a macOS copy leaves a "._" twin that is not a drawing.
+    { name: 'A-04 Przekroj', mimeType: '', buffer: sheetPdf('Przekroj') },
+    { name: '._A-02 Rzut parteru.pdf', mimeType: 'application/pdf', buffer: Buffer.from([0, 5, 22, 7, 0, 2, 0, 0]) },
+  ]);
+  const rows = dialog.getByRole('list', { name: 'Sheets' }).getByRole('listitem');
+  await expect(rows).toHaveCount(4, { timeout: 30_000 });
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  const floorOf = (name: string) => rows.filter({ hasText: name }).getByRole('combobox', { name: /^Floor/ });
+  // Sheets to be placed are listed first.
+  await expect(rows.first()).toContainText('A-03 Rzut poddasza.pdf');
+  await expect(floorOf('A-03 Rzut poddasza.pdf')).toHaveValue('new');
+  await expect(floorOf('A-01 Elewacje.pdf')).toHaveValue('skip');
+  await expect(floorOf('A-04 Przekroj')).toHaveValue('skip');
+  await expect(floorOf('A-02 Rzut parteru.pdf').locator('option:checked')).toHaveText('Ground Floor');
+  await expect(rows.getByRole('img', { name: 'Preview of the chosen page' })).toHaveCount(4, { timeout: 30_000 });
+
+  // Two sheets on one floor are refused until one is moved.
+  await floorOf('A-01 Elewacje.pdf').selectOption({ label: 'Ground Floor' });
+  await expect(dialog.getByRole('alert')).toHaveText('Two sheets are set for the same floor: Ground Floor.');
+  await expect(dialog.getByRole('button', { name: 'Place under the plan' })).toBeDisabled();
+  await rows.filter({ hasText: 'A-01 Elewacje.pdf' }).getByRole('button', { name: 'Remove A-01 Elewacje.pdf' }).click();
+  await expect(rows).toHaveCount(3);
+
+  await dialog.getByRole('radio', { name: '1:50' }).check();
+  await dialog.getByRole('button', { name: 'Place under the plan' }).click();
+  await expect(dialog).toHaveCount(0, { timeout: 30_000 });
+
+  const saved = await exportJSON(page);
+  expect(saved.floors.map((floor: { name: string }) => floor.name)).toEqual(['Ground Floor', 'A-03 Rzut poddasza']);
+  for (const floor of saved.floors) {
+    expect(floor.backgroundImage.dataUrl).toMatch(/^data:image\/(png|jpeg);base64,/);
+    const width = await page.evaluate(async url => { const i = new Image(); i.src = url; await i.decode(); return i.naturalWidth; }, floor.backgroundImage.dataUrl);
+    // 420 mm of A3 paper at 1:50 is 21 m.
+    expect(width * floor.backgroundImage.scale).toBeCloseTo(2100, -1);
+  }
+  // The ground floor stays in view, since it was active and got a sheet.
+  expect(saved.activeFloorId).toBe(saved.floors[0].id);
+
+  // One undo takes back the new floor and both sheets.
+  await page.keyboard.press('Control+z');
+  const undone = await exportJSON(page);
+  expect(undone.floors).toHaveLength(1);
+  expect(undone.floors[0].backgroundImage).toBeUndefined();
+
+  // The next design opens with the scale used last.
+  await page.getByRole('button', { name: /^House design \(PDF or drawing\)/ }).click();
+  await dialog.locator('input[type=file]').setInputFiles({ name: 'rzut.pdf', mimeType: 'application/pdf', buffer: sheetPdf('Rzut') });
+  await expect(dialog.getByRole('radio', { name: '1:50' })).toBeChecked({ timeout: 30_000 });
+  expect(errors).toEqual([]);
+});
+
+test('PDF files dropped on the plan open the import with those files', async ({ page }) => {
+  await page.goto('/editor');
+  const canvas = page.locator('canvas[aria-label]').first();
+  const transfer = await page.evaluateHandle(bytes => {
+    const data = new DataTransfer();
+    data.items.add(new File([new Uint8Array(bytes)], 'Rzut parteru.pdf', { type: 'application/pdf' }));
+    return data;
+  }, [...sheetPdf('Rzut parteru')]);
+  await canvas.dispatchEvent('dragover', { dataTransfer: transfer });
+  await canvas.dispatchEvent('drop', { dataTransfer: transfer });
+  const dialog = page.getByRole('dialog', { name: 'Add a house design' });
+  await expect(dialog.getByRole('list', { name: 'Sheets' }).getByRole('listitem')).toHaveCount(1, { timeout: 30_000 });
+  await expect(dialog.getByRole('img', { name: 'Preview of the chosen page' })).toBeVisible({ timeout: 30_000 });
+});
+
 test('a picture of the plan is calibrated by two clicks', async ({ page }) => {
   await page.goto('/editor');
   await page.getByRole('button', { name: /^House design \(PDF or drawing\)/ }).click();

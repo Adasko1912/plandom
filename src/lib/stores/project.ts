@@ -540,6 +540,18 @@ export function setBackgroundImage(bg: BackgroundImage | undefined) {
   });
 }
 
+/** Puts tracing sheets under several floors at once, as one undo step. */
+export function setFloorBackgrounds(entries: { floorId: string; background: BackgroundImage }[]) {
+  const p = get(currentProject);
+  if (!p) return;
+  const floors = entries.map(entry => ({ floor: p.floors.find(f => f.id === entry.floorId), background: entry.background }));
+  if (!floors.length || floors.some(entry => !entry.floor)) return;
+  snapshot('Placed house design');
+  for (const { floor, background } of floors) floor!.backgroundImage = background;
+  p.updatedAt = new Date();
+  currentProject.set({ ...p });
+}
+
 export function updateBackgroundImage(updates: Partial<BackgroundImage>) {
   mutate((f) => {
     if (f.backgroundImage) Object.assign(f.backgroundImage, updates);
