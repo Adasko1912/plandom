@@ -57,6 +57,7 @@ const keys: Extract<TranslationKey, `undoAction.${string}`>[] = [
   'undoAction.unlock',
   'undoAction.renameProject',
   'undoAction.describeProject',
+  'undoAction.placeHouseDesign',
 ];
 const messages = new Map(keys.map(key => [translate('en', key), key]));
 

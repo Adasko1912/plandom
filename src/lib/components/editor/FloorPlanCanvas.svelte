@@ -3,6 +3,7 @@
   import { connectedWallGroup } from '$lib/utils/scanAlignment';
   import { furnitureName, customModelName } from '$lib/i18n/furnitureNames';
   import { multiSelectionBounds } from '$lib/utils/multiSelectionBounds';
+  import { droppedPlanFiles } from '$lib/utils/planImport';
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { removeRoom, reorderFurniture } from '$lib/stores/project';
@@ -3589,6 +3590,12 @@
 
   function onDragOver(e: DragEvent) {
     if ($reviewMode) return;
+    // Without this the browser would open a dropped PDF itself and leave the editor.
+    if (e.dataTransfer?.types.includes('Files')) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      return;
+    }
     if (e.dataTransfer?.types.includes('application/o3d-type')) {
       e.preventDefault();
       if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
@@ -3609,6 +3616,8 @@
     e.preventDefault();
     if ($reviewMode) return;
     dragPreview = null;
+    const files = [...(e.dataTransfer?.files ?? [])];
+    if (files.length) { droppedPlanFiles.set(files); return; }
     const itemType = e.dataTransfer?.getData('application/o3d-type');
     const itemId = e.dataTransfer?.getData('application/o3d-id');
     if (!itemType || !itemId) return;
