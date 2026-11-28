@@ -1,4 +1,4 @@
-import type { Project } from '$lib/models/types';
+import type { Project } from '#lib/models/types.ts';
 
 /** Keep recovery available without loading export/rendering chunks after an update. */
 export function downloadProjectJSON(project: Project) {

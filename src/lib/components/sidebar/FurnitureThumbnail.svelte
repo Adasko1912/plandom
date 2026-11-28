@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getModelFile } from '$lib/utils/furnitureModelFiles';
+  import { getModelFile } from '#lib/utils/furnitureModelFiles.ts';
 
   let { catalogId, name, color }: { catalogId: string; name: string; color: string } = $props();
   let element: HTMLDivElement;
@@ -17,7 +17,7 @@
       if (!file) return;
       try {
         // Three.js and model bytes are needed only for visible catalog previews.
-        const { generateThumbnail } = await import('$lib/utils/furnitureThumbnails');
+        const { generateThumbnail } = await import('#lib/utils/furnitureThumbnails.ts');
         if (disposed) return;
         const result = await generateThumbnail(file);
         if (!disposed) src = result;

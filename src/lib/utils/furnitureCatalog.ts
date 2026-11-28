@@ -1,4 +1,4 @@
-import type { FurnitureItem } from '$lib/models/types';
+import type { FurnitureItem } from '#lib/models/types.ts';
 import { marketFurniture } from './furnitureCatalogMarket.ts';
 
 export interface FurnitureDef {

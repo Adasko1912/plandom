@@ -29,7 +29,9 @@ function isAllowed(expression) {
 
 // Fixed command string, no user input.
 const listing = execSync('npm ls --omit=dev --all --parseable', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const paths = listing.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(1); // first line is the root project
+const paths = listing.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(1) // first line is the root project
+  // SvelteKit 3 writes generated types to node_modules/$app; it is not an installed package.
+  .filter((path) => !/[\\/]node_modules[\\/]\$app$/.test(path));
 
 const rejected = [];
 for (const path of paths) {

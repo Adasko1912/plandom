@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { beginUndoGroup, createDefaultProject, currentProject, endUndoGroup, loadProject, moveWallGeometryDuringDrag, undo, undoHistoryStore } from '$lib/stores/project';
-import { resolveRoomGeometry } from '$lib/utils/roomDetection';
-import { translatedWallGeometry, wallGeometryOf } from '$lib/utils/wallTranslation';
+import { beginUndoGroup, createDefaultProject, currentProject, endUndoGroup, loadProject, moveWallGeometryDuringDrag, undo, undoHistoryStore } from '#lib/stores/project.ts';
+import { resolveRoomGeometry } from '#lib/utils/roomDetection.ts';
+import { translatedWallGeometry, wallGeometryOf } from '#lib/utils/wallTranslation.ts';
 import { rectangleWalls } from './fixtures/project';
 
 /** The regression plan with its top wall bowed outward into a bay. */

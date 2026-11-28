@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { handoffScope, loadPackage, reviewPhotos, summarizePackage } from '$lib/skills';
+import { handoffScope, loadPackage, reviewPhotos, summarizePackage } from '#lib/skills/index.ts';
 
 // Reference outputs come from the Python skill scripts in openplan3d-ios/tooling/skills,
 // run on these same fixtures. Regenerate them there when either side changes on purpose.

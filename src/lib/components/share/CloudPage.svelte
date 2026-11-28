@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { base } from '$app/paths';
-  import { t } from '$lib/i18n';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t } from '#lib/i18n/index.ts';
 
   let { title, wide = false, children }: { title: string; wide?: boolean; children: Snippet } = $props();
 </script>

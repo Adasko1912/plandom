@@ -1,10 +1,10 @@
 import { wallTextureFiles, floorTextureFiles } from './textureFiles';
-import { catalogAssetUrl } from '$lib/utils/catalogAssetUrl';
+import { catalogAssetUrl } from '#lib/utils/catalogAssetUrl.ts';
 /**
  * High-quality texture generator for walls and floors.
  * Uses real photo textures from ambientCG (CC0) with procedural fallback.
  */
-import { base } from '$app/paths';
+import { base } from '#lib/utils/basePath.ts';
 import { isCustomMaterialKey, onCustomMaterialChange, registeredCustomMaterial } from './customMaterialRegistry';
 
 const cache = new Map<string, HTMLCanvasElement>();

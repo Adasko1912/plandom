@@ -5,12 +5,12 @@ import { roomHoles } from './roomNesting';
  * All functions are pure — they take data and return results.
  * Extracted from FloorPlanCanvas.svelte.
  */
-import type { Point, Wall, Door, Window as Win, FurnitureItem, Stair, Column, Floor, Measurement, Annotation, TextAnnotation, EntourageItem } from '$lib/models/types';
-import type { Room } from '$lib/models/types';
-import { getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { getRoomPolygon, roomLabelPosition } from '$lib/utils/roomDetection';
-import { wallPointAt, wallTangentAt } from '$lib/utils/canvasRenderer';
-import type { HandleType } from '$lib/utils/canvasInteraction';
+import type { Point, Wall, Door, Window as Win, FurnitureItem, Stair, Column, Floor, Measurement, Annotation, TextAnnotation, EntourageItem } from '#lib/models/types.ts';
+import type { Room } from '#lib/models/types.ts';
+import { getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { getRoomPolygon, roomLabelPosition } from '#lib/utils/roomDetection.ts';
+import { wallPointAt, wallTangentAt } from '#lib/utils/canvasRenderer.ts';
+import type { HandleType } from '#lib/utils/canvasInteraction.ts';
 import { projectOntoWall } from './wallProjection';
 
 export function pointInPolygon(p: Point, poly: Point[]): boolean {

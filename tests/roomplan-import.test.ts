@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
 import JSZip from 'jszip';
-import { createProjectFromRoomPlan, extractRoomJsonFromZip, importRoomPlanFloors, isRoomPlanJson, roomPlanImportOptions } from '$lib/utils/roomplanImport';
-import { currentProject, loadProject } from '$lib/stores/project';
-import { drawDoorOnWall } from '$lib/utils/canvasRenderer';
+import { createProjectFromRoomPlan, extractRoomJsonFromZip, importRoomPlanFloors, isRoomPlanJson, roomPlanImportOptions } from '#lib/utils/roomplanImport.ts';
+import { currentProject, loadProject } from '#lib/stores/project.ts';
+import { drawDoorOnWall } from '#lib/utils/canvasRenderer.ts';
 import { roomProject } from './fixtures/project';
 
 // Identical fixtures are asserted against the real Swift exporter in FloorPlanTests.

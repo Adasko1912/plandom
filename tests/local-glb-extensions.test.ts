@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBExtensions as validate } from '$lib/utils/localGLBExtensions';
+import { validateLocalGLBExtensions as validate } from '#lib/utils/localGLBExtensions.ts';
 
 it('accepts core GLB and explicitly declared unlit materials without mutation', () => {
   expect(validate({})).toEqual({ used: [], required: [], present: [] });

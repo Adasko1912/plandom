@@ -1,4 +1,4 @@
-import type { CustomEntourageDef, Floor, FurnitureItem, Point, Project } from '$lib/models/types';
+import type { CustomEntourageDef, Floor, FurnitureItem, Point, Project } from '#lib/models/types.ts';
 import { furnitureCaptionBounds } from './furnitureCaption';
 import { getFurnitureSize } from './furnitureCatalog';
 import { wallPointAt, entourageAspect } from './canvasRenderer';

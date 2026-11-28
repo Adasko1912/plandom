@@ -2,20 +2,20 @@ import { mockStorage, rawRecords } from './fixtures/indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import type { Project } from '$lib/models/types';
-import { isLibraryBackup, LibraryBackupFileError, prepareLibraryRestore } from '$lib/services/libraryRestore';
-import { libraryBackup } from '$lib/services/localDatabase';
-import { createLocalStore, localStore } from '$lib/services/datastore';
-import { openProject } from '$lib/services/projectOpening';
-import { prepareProjectPackage } from '$lib/services/projectPackage';
-import { currentProject, loadProject } from '$lib/stores/project';
-import { initAutoSave, markClean, saveState } from '$lib/stores/saveStatus';
-import { isRoomPlanJson } from '$lib/utils/roomplanValidation';
-import { readProject } from '$lib/utils/projectValidation';
-import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
+import type { Project } from '#lib/models/types.ts';
+import { isLibraryBackup, LibraryBackupFileError, prepareLibraryRestore } from '#lib/services/libraryRestore.ts';
+import { libraryBackup } from '#lib/services/localDatabase.ts';
+import { createLocalStore, localStore } from '#lib/services/datastore.ts';
+import { openProject } from '#lib/services/projectOpening.ts';
+import { prepareProjectPackage } from '#lib/services/projectPackage.ts';
+import { currentProject, loadProject } from '#lib/stores/project.ts';
+import { initAutoSave, markClean, saveState } from '#lib/stores/saveStatus.ts';
+import { isRoomPlanJson } from '#lib/utils/roomplanValidation.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
 import { roomProject } from './fixtures/project';
 
-vi.mock('$lib/stores/versionHistory', () => ({ saveSnapshot: vi.fn() }));
+vi.mock('#lib/stores/versionHistory.ts', () => ({ saveSnapshot: vi.fn() }));
 
 // Both files were written by the release that was live on 2026-09-29 (d68cadf): a two-floor plan
 // drawn from scratch (walls, a door, an opening, a sliding door, windows, named rooms, text

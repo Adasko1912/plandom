@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { base } from '$app/paths';
-  import { t } from '$lib/i18n';
-  import CloudPage from '$lib/components/share/CloudPage.svelte';
-  import { cloudConfigured } from '$lib/cloud/config';
-  import { initAuth, MIN_PASSWORD_LENGTH, requestPasswordReset, session, signIn, signUp } from '$lib/cloud/auth';
-  import { cloudErrorMessage } from '$lib/cloud/errors';
-  import { safeNext } from '$lib/cloud/navigation';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t } from '#lib/i18n/index.ts';
+  import CloudPage from '#lib/components/share/CloudPage.svelte';
+  import { cloudConfigured } from '#lib/cloud/config.ts';
+  import { initAuth, MIN_PASSWORD_LENGTH, requestPasswordReset, session, signIn, signUp } from '#lib/cloud/auth.ts';
+  import { cloudErrorMessage } from '#lib/cloud/errors.ts';
+  import { safeNext } from '#lib/cloud/navigation.ts';
 
   const configured = cloudConfigured();
   let mode = $state<'signin' | 'signup' | 'reset'>('signin');

@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { createDrawScheduler } from '$lib/utils/drawScheduler';
+import { createDrawScheduler } from '#lib/utils/drawScheduler.ts';
 
 function frames() {
   const queue = new Map<number, FrameRequestCallback>();

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { multiSelectionBounds } from '$lib/utils/multiSelectionBounds';
-import type { Floor } from '$lib/models/types';
+import { multiSelectionBounds } from '#lib/utils/multiSelectionBounds.ts';
+import type { Floor } from '#lib/models/types.ts';
 it('encloses selected extents and ignores distant unselected objects', () => {
   const floor = { walls: [], doors: [], windows: [], furniture: [{ id:'ignored',position:{x:1e6,y:1e6},width:100,depth:100,rotation:0 }],
     stairs: [{ id:'stair',position:{x:0,y:0},width:100,depth:600,rotation:0,stairType:'l-shaped' }],

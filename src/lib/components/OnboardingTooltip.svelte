@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { getActiveTip, dismissTip } from '$lib/stores/onboarding.svelte';
+  import { t } from '#lib/i18n/index.ts';
+  import { getActiveTip, dismissTip } from '#lib/stores/onboarding.svelte.ts';
 
   let tip = $derived(getActiveTip());
   let visible = $state(false);

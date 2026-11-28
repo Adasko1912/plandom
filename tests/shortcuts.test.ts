@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
 import { activateMeasurementTool, selectedTool, placingFurnitureId, placingStair, placingColumn,
-  placingEntourageId, calibrationMode, elevationPickMode, panMode, canvasZoom, canvasMinimumZoom } from '$lib/stores/project';
-import { handleGlobalShortcut } from '$lib/utils/shortcuts';
-import { manualSave } from '$lib/stores/saveStatus';
+  placingEntourageId, calibrationMode, elevationPickMode, panMode, canvasZoom, canvasMinimumZoom } from '#lib/stores/project.ts';
+import { handleGlobalShortcut } from '#lib/utils/shortcuts.ts';
+import { manualSave } from '#lib/stores/saveStatus.ts';
 
-vi.mock('$lib/stores/saveStatus', () => ({ manualSave: vi.fn().mockResolvedValue(true) }));
+vi.mock('#lib/stores/saveStatus.ts', () => ({ manualSave: vi.fn().mockResolvedValue(true) }));
 function keyEvent(key: string, extra = {}) {
   return { key, preventDefault: vi.fn(), target: { tagName: 'CANVAS' }, ...extra } as unknown as KeyboardEvent;
 }

@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
-import {canvasSymbolSvg} from '$lib/utils/canvasSymbolSvg';
-import {drawStair} from '$lib/utils/canvasRenderer';
+import {canvasSymbolSvg} from '#lib/utils/canvasSymbolSvg.ts';
+import {drawStair} from '#lib/utils/canvasRenderer.ts';
 it('restores styles and transforms between symbol drawing groups',()=>{
  const svg=canvasSymbolSvg(ctx=>{ctx.fillStyle='red';ctx.save();ctx.translate(10,20);ctx.rotate(Math.PI/2);ctx.fillStyle='blue';ctx.fillRect(0,0,10,20);ctx.restore();ctx.fillRect(0,0,5,5);});
  expect(svg).toContain('translate(10,20) rotate(90)');expect(svg).toContain('fill="blue"');

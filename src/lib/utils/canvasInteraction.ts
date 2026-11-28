@@ -2,7 +2,7 @@
  * Canvas interaction utilities: coordinate conversion, snap logic, and shared types.
  * Extracted from FloorPlanCanvas.svelte.
  */
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 /** Shared canvas state passed to rendering / hit-test functions */
 export interface CanvasState {

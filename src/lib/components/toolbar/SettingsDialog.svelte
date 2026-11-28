@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { enableAIRender, enableAISettings } from '$lib/features';
+  import { enableAIRender, enableAISettings } from '#lib/features.ts';
   import { onDestroy } from 'svelte';
-  import { locale, t, type Locale, type TranslationKey } from '$lib/i18n';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { defaultProjectSettings, projectSettings, validWallHeightSetting, MIN_WALL_HEIGHT, MAX_WALL_HEIGHT } from '$lib/stores/settings';
-  import type { ProjectSettings } from '$lib/stores/settings';
-  import { currentProject, updateProjectDescription, updateProjectName } from '$lib/stores/project';
-  import type { Project } from '$lib/models/types';
-  import { themePreference, type ThemePreference } from '$lib/stores/theme';
-  import { getGeminiKey, setGeminiKey } from '$lib/stores/aiKeys';
-  import OpenAISettings from '$lib/components/ai/OpenAISettings.svelte';
+  import { locale, t, type Locale, type TranslationKey } from '#lib/i18n/index.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { defaultProjectSettings, projectSettings, validWallHeightSetting, MIN_WALL_HEIGHT, MAX_WALL_HEIGHT } from '#lib/stores/settings.ts';
+  import type { ProjectSettings } from '#lib/stores/settings.ts';
+  import { currentProject, updateProjectDescription, updateProjectName } from '#lib/stores/project.ts';
+  import type { Project } from '#lib/models/types.ts';
+  import { themePreference, type ThemePreference } from '#lib/stores/theme.ts';
+  import { getGeminiKey, setGeminiKey } from '#lib/stores/aiKeys.ts';
+  import OpenAISettings from '#lib/components/ai/OpenAISettings.svelte';
   import FloorElevations from './FloorElevations.svelte';
 
   let { open = $bindable(false) }: { open: boolean } = $props();

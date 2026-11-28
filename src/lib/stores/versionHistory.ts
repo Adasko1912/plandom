@@ -1,10 +1,10 @@
 import { writable, get } from 'svelte/store';
 import { currentProject, loadProject } from './project';
-import { readProject } from '$lib/utils/projectValidation';
-import type { Project } from '$lib/models/types';
-import { readRecord, updateRecord } from '$lib/services/localDatabase';
-import { storageErrorMessage } from '$lib/services/datastore';
-import { readSnapshotStorage, writeSnapshotStorage } from '$lib/utils/snapshotStorage';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import type { Project } from '#lib/models/types.ts';
+import { readRecord, updateRecord } from '#lib/services/localDatabase.ts';
+import { storageErrorMessage } from '#lib/services/datastore.ts';
+import { readSnapshotStorage, writeSnapshotStorage } from '#lib/utils/snapshotStorage.ts';
 
 export interface Snapshot {
   timestamp: number;

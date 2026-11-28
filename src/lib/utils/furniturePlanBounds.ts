@@ -1,4 +1,4 @@
-import type { FurnitureItem } from '$lib/models/types';
+import type { FurnitureItem } from '#lib/models/types.ts';
 import { getFurnitureSize } from './furnitureCatalog';
 
 /** Bounds of the rectangular plan symbol, including its 0.5 cm outline. */

@@ -1,5 +1,5 @@
 import {afterEach,expect,it,vi} from 'vitest';
-import {getEntourageImage,prepareEntourageImage} from '$lib/utils/entourageImages';
+import {getEntourageImage,prepareEntourageImage} from '#lib/utils/entourageImages.ts';
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
 it.each(['load','error','timeout'])('settles pending entourage image %s without leaking timers',async mode=>{
  vi.useFakeTimers();let image:EventTarget & {complete:boolean;naturalWidth:number};

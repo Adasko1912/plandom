@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readProject } from '$lib/utils/projectValidation';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '$lib/utils/roomplanImport';
-import { getCatalogItem } from '$lib/utils/furnitureCatalog';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '#lib/utils/roomplanImport.ts';
+import { getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
 
 // The skill teaches agents to author plan files; its examples and catalog table must track the code.
 const dir = 'docs/skills/openplan3d-plan-authoring';

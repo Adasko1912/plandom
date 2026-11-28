@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { selectedElementIds, activeFloor } from '$lib/stores/project';
-  import { alignElements, alignmentItems, type AlignmentOp } from '$lib/utils/alignment';
+  import { t } from '#lib/i18n/index.ts';
+  import { selectedElementIds, activeFloor } from '#lib/stores/project.ts';
+  import { alignElements, alignmentItems, type AlignmentOp } from '#lib/utils/alignment.ts';
 
   const multiCount = $derived($selectedElementIds.size);
   const supported = $derived($activeFloor ? alignmentItems($activeFloor,$selectedElementIds) : []);

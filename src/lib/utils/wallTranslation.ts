@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 export type WallGeometry = Pick<Wall, 'start' | 'end' | 'curvePoint'>;
 

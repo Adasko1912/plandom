@@ -1,4 +1,4 @@
-import { getWallStartHeight, getWallEndHeight, type Wall, type Door, type Window, type Point } from '$lib/models/types';
+import { getWallStartHeight, getWallEndHeight, type Wall, type Door, type Window, type Point } from '#lib/models/types.ts';
 
 export interface WallOpening { left: number; right: number; bottom: number; top: number }
 export interface WallSegment { width: number; bottomY: number; topYLeft: number; topYRight: number; offsetX: number }

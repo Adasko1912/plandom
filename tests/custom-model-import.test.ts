@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { webcrypto } from 'node:crypto';
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
-import { prepareCustomModel, attachCustomModel } from '$lib/services/customModelImport';
-import { readCustomModelSource } from '$lib/services/customModelSource';
+import { prepareCustomModel, attachCustomModel } from '#lib/services/customModelImport.ts';
+import { readCustomModelSource } from '#lib/services/customModelSource.ts';
 import { roomProject } from './fixtures/project';
 
 const bytes = readFileSync('tests/fixtures/local-model-textured-box.glb');

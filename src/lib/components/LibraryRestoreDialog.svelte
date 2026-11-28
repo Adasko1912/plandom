@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
   import { onDestroy, onMount } from 'svelte';
-  import { modalDialog, reconcileNativeClose } from '$lib/utils/modalDialog';
-  import { prepareLibraryRestore, type LibraryRestorePreview, type RestoreResult } from '$lib/services/libraryRestore';
-  import { storageErrorMessage } from '$lib/services/datastore';
+  import { modalDialog, reconcileNativeClose } from '#lib/utils/modalDialog.ts';
+  import { prepareLibraryRestore, type LibraryRestorePreview, type RestoreResult } from '#lib/services/libraryRestore.ts';
+  import { storageErrorMessage } from '#lib/services/datastore.ts';
 
   /** `file` is a backup already chosen elsewhere (Import a Plan, Import JSON); it is previewed on open. */
   let { onclose, onrestored, file = null }: { onclose: () => void; onrestored: () => Promise<void>; file?: File | null } = $props();

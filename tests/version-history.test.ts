@@ -1,8 +1,8 @@
 import { mockStorage, rawRecords, putRaw, failWrites } from './fixtures/indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { currentProject, loadProject, updateWall, undo, redo, undoHistoryStore } from '$lib/stores/project';
-import { getSnapshots, saveSnapshot, restoreSnapshot, refreshSnapshots, snapshotError, snapshotsStore, initVersionHistory, stopVersionHistory } from '$lib/stores/versionHistory';
+import { currentProject, loadProject, updateWall, undo, redo, undoHistoryStore } from '#lib/stores/project.ts';
+import { getSnapshots, saveSnapshot, restoreSnapshot, refreshSnapshots, snapshotError, snapshotsStore, initVersionHistory, stopVersionHistory } from '#lib/stores/versionHistory.ts';
 import { roomProject } from './fixtures/project';
 
 let data: Map<string, string>;

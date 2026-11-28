@@ -7,7 +7,7 @@
  * into place. Everything here is pure; the project store commits a merge as
  * one undo step.
  */
-import type { Floor, InterchangeState, Point, Project } from '$lib/models/types';
+import type { Floor, InterchangeState, Point, Project } from '#lib/models/types.ts';
 import { orderedFloors } from './floors';
 import { wallPlanBounds } from './wallPlanGeometry';
 import { furniturePlanBounds } from './furniturePlanBounds';

@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
-import { roomHoles } from '$lib/utils/roomNesting';
-import { createRoomSlabGeometry } from '$lib/utils/roomSlabGeometry';
-import { detectRooms, resolveRoomGeometry, resolveRooms, roomLabelPosition } from '$lib/utils/roomDetection';
-import type { Wall } from '$lib/models/types';
-import { findRoomAt, findRoomLabelAt, pointInPolygon } from '$lib/utils/hitTesting';
+import { roomHoles } from '#lib/utils/roomNesting.ts';
+import { createRoomSlabGeometry } from '#lib/utils/roomSlabGeometry.ts';
+import { detectRooms, resolveRoomGeometry, resolveRooms, roomLabelPosition } from '#lib/utils/roomDetection.ts';
+import type { Wall } from '#lib/models/types.ts';
+import { findRoomAt, findRoomLabelAt, pointInPolygon } from '#lib/utils/hitTesting.ts';
 const box = (a:number,b:number,c:number,d:number) => [{x:a,y:b},{x:c,y:b},{x:c,y:d},{x:a,y:d}];
 const wallsFor = (rings: ReturnType<typeof box>[]): Wall[] => rings.flatMap((ring,ri) =>
   ring.map((start,i)=>({id:`${ri}-${i}`,start,end:ring[(i+1)%ring.length],thickness:20,height:280,color:'#fff'})));

@@ -1,5 +1,5 @@
-import type { Project } from '$lib/models/types';
-import { readProject } from '$lib/utils/projectValidation';
+import type { Project } from '#lib/models/types.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 import { deleteUnusedPhoto, usedPhotoNames } from './itemPhotos';
 
 /** Remove an unused model definition and its otherwise unreferenced source.

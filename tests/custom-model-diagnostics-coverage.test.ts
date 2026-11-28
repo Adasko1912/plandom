@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { expect, it } from 'vitest';
-import { customModelMessages } from '$lib/i18n/customModelMessages';
+import { customModelMessages } from '#lib/i18n/customModelMessages.ts';
 
 it('covers every fixed diagnostic emitted by the controlled GLB and custom-model pipeline', () => {
   const files = ['localGLB', 'localGLBResources', 'localGLBScene', 'localGLBAccessors', 'localGLBGeometry',

@@ -1,7 +1,7 @@
 import {expect,it,vi} from 'vitest';
 import Drawing from 'dxf-writer';
-import {canvasSymbolDxf,type SplineDrawing} from '$lib/utils/canvasSymbolDxf';
-import {drawStair} from '$lib/utils/canvasRenderer';
+import {canvasSymbolDxf,type SplineDrawing} from '#lib/utils/canvasSymbolDxf.ts';
+import {drawStair} from '#lib/utils/canvasRenderer.ts';
 it('restores CAD transforms and text orientation after a saved group',()=>{
  const drawing=new Drawing(),line=vi.spyOn(drawing,'drawLine'),text=vi.spyOn(drawing,'drawText');
  canvasSymbolDxf(drawing,ctx=>{ctx.save();ctx.translate(100,200);ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(10,0);ctx.stroke();ctx.fillText('turned',0,0);ctx.restore();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(10,0);ctx.stroke();ctx.fillText('plain',0,0);});

@@ -1,18 +1,18 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
-  import { base } from '$app/paths';
-  import { t, locale, intlLocale } from '$lib/i18n';
-  import type { Point } from '$lib/models/types';
-  import { currentProject, loadProject, setActiveFloor, viewMode, selectedElementId, selectedRoomId } from '$lib/stores/project';
-  import { reviewMode, reviewPins, type ReviewPin } from '$lib/stores/review';
-  import { orderedFloors } from '$lib/utils/floors';
-  import { cloudConfigured } from '$lib/cloud/config';
-  import { cloudErrorMessage } from '$lib/cloud/errors';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t, locale, intlLocale } from '#lib/i18n/index.ts';
+  import type { Point } from '#lib/models/types.ts';
+  import { currentProject, loadProject, setActiveFloor, viewMode, selectedElementId, selectedRoomId } from '#lib/stores/project.ts';
+  import { reviewMode, reviewPins, type ReviewPin } from '#lib/stores/review.ts';
+  import { orderedFloors } from '#lib/utils/floors.ts';
+  import { cloudConfigured } from '#lib/cloud/config.ts';
+  import { cloudErrorMessage } from '#lib/cloud/errors.ts';
   import {
     addSharedComment, COMMENT_AUTHOR_LIMIT, COMMENT_BODY_LIMIT, loadSharedProject, sharedComments, tokenFromHash, validComment,
     type ShareComment, type SharedProject,
-  } from '$lib/cloud/shares';
-  import FloorPlanCanvas from '$lib/components/editor/FloorPlanCanvas.svelte';
+  } from '#lib/cloud/shares.ts';
+  import FloorPlanCanvas from '#lib/components/editor/FloorPlanCanvas.svelte';
 
   const NAME_KEY = 'plandom-reviewer-name';
   const configured = cloudConfigured();
@@ -35,7 +35,7 @@
   let ThreeViewer: any = $state(null);
   $effect(() => {
     if (mode === '3d' && !ThreeViewer) {
-      import('$lib/components/viewer3d/ThreeViewer.svelte').then(m => { ThreeViewer = m.default; }).catch(() => { mode = '2d'; });
+      import('#lib/components/viewer3d/ThreeViewer.svelte').then(m => { ThreeViewer = m.default; }).catch(() => { mode = '2d'; });
     }
   });
   $effect(() => {

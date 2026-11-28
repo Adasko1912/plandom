@@ -1,34 +1,34 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
   let { onToggleLayers, layersOpen = false, onToggleHistory, historyOpen = false }: { onToggleLayers?: () => void; layersOpen?: boolean; onToggleHistory?: (trigger: HTMLButtonElement) => void; historyOpen?: boolean } = $props();
-  import { captureMain3DPNG } from '$lib/utils/captureMain3D';
-  import ExportNotice from '$lib/components/ExportNotice.svelte';
-  import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback as exportPDF, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback, downloadInterchangeJson, openInSiblingPlanner, USER_GUIDE_URL } from '$lib/stores/exportNotice';
-  import { SIBLING_PLANNERS, type SiblingPlannerId } from '$lib/utils/transferLink';
-  import { interchangeProjectName } from '$lib/utils/interchange';
-  import { modalDialog, hasOpenModal } from '$lib/utils/modalDialog';
-  import { focusInlineEditor } from '$lib/utils/inlineEditorFocus';
-  import { openProject, openStoredProject } from '$lib/services/projectOpening';
-  import { saveConflict, savingCopy, saveCurrentAsCopy } from '$lib/stores/saveStatus';
-  import ImportError from '$lib/components/ImportError.svelte';
-  import ProjectPackageDialog from '$lib/components/ProjectPackageDialog.svelte';
-  import LibraryRestoreDialog from '$lib/components/LibraryRestoreDialog.svelte';
-  import { isLibraryBackup, LibraryBackupFileError } from '$lib/services/libraryRestore';
+  import { captureMain3DPNG } from '#lib/utils/captureMain3D.ts';
+  import ExportNotice from '#lib/components/ExportNotice.svelte';
+  import { exportNotice, exportPNGWithFeedback, exportPDFWithFeedback as exportPDF, exportSVGWithFeedback, exportDXFWithFeedback, exportDWGWithFeedback, downloadInterchangeJson, openInSiblingPlanner, USER_GUIDE_URL } from '#lib/stores/exportNotice.ts';
+  import { SIBLING_PLANNERS, type SiblingPlannerId } from '#lib/utils/transferLink.ts';
+  import { interchangeProjectName } from '#lib/utils/interchange.ts';
+  import { modalDialog, hasOpenModal } from '#lib/utils/modalDialog.ts';
+  import { focusInlineEditor } from '#lib/utils/inlineEditorFocus.ts';
+  import { openProject, openStoredProject } from '#lib/services/projectOpening.ts';
+  import { saveConflict, savingCopy, saveCurrentAsCopy } from '#lib/stores/saveStatus.ts';
+  import ImportError from '#lib/components/ImportError.svelte';
+  import ProjectPackageDialog from '#lib/components/ProjectPackageDialog.svelte';
+  import LibraryRestoreDialog from '#lib/components/LibraryRestoreDialog.svelte';
+  import { isLibraryBackup, LibraryBackupFileError } from '#lib/services/libraryRestore.ts';
   import { onMount, onDestroy } from 'svelte';
-  import { base } from '$app/paths';
-  import { orderedFloors } from '$lib/utils/floors';
-  import type { FloorSeed } from '$lib/stores/project';
-  import { currentProject, viewMode, undo, redo, addFloor, removeFloor, setActiveFloor, updateProjectName, createDefaultProject, snapEnabled, canvasZoom, canvasMinimumZoom, panMode, showFurnitureStore, layerVisibility, activeFloor, selectedElementId, elevationWallId, elevationPickMode } from '$lib/stores/project';
+  import { base } from '#lib/utils/basePath.ts';
+  import { orderedFloors } from '#lib/utils/floors.ts';
+  import type { FloorSeed } from '#lib/stores/project.ts';
+  import { currentProject, viewMode, undo, redo, addFloor, removeFloor, setActiveFloor, updateProjectName, createDefaultProject, snapEnabled, canvasZoom, canvasMinimumZoom, panMode, showFurnitureStore, layerVisibility, activeFloor, selectedElementId, elevationWallId, elevationPickMode } from '#lib/stores/project.ts';
   import { get } from 'svelte/store';
-  import type { Floor } from '$lib/models/types';
-  import { exportAsJSON } from '$lib/utils/export';
-  import { createProjectFromRoomPlan, extractRoomJsonFromZip, isRoomPlanJson } from '$lib/utils/roomplanImport';
+  import type { Floor } from '#lib/models/types.ts';
+  import { exportAsJSON } from '#lib/utils/export.ts';
+  import { createProjectFromRoomPlan, extractRoomJsonFromZip, isRoomPlanJson } from '#lib/utils/roomplanImport.ts';
   import SettingsDialog from './SettingsDialog.svelte';
-  import ShareDialog from '$lib/components/share/ShareDialog.svelte';
-  import AreaSummaryPanel from '$lib/components/sidebar/AreaSummaryPanel.svelte';
-  import { saveState, saveError, lastSavedAt, manualSave, autoSave, initAutoSave } from '$lib/stores/saveStatus';
-  import { initVersionHistory, stopVersionHistory, snapshotOnAction } from '$lib/stores/versionHistory';
+  import ShareDialog from '#lib/components/share/ShareDialog.svelte';
+  import AreaSummaryPanel from '#lib/components/sidebar/AreaSummaryPanel.svelte';
+  import { saveState, saveError, lastSavedAt, manualSave, autoSave, initAutoSave } from '#lib/stores/saveStatus.ts';
+  import { initVersionHistory, stopVersionHistory, snapshotOnAction } from '#lib/stores/versionHistory.ts';
   import VersionHistoryPanel from './VersionHistoryPanel.svelte';
 
   const openingLifetime = new AbortController();
@@ -51,7 +51,7 @@
   let editingName = $state(false);
   let exportOpen = $state(false);
   let shareOpen = $state(false);
-  import { triggerTip } from '$lib/stores/onboarding.svelte';
+  import { triggerTip } from '#lib/stores/onboarding.svelte.ts';
   let exportRef: HTMLDivElement;
   // Mobile (< md) overflow menu for secondary actions
   let moreOpen = $state(false);
@@ -194,7 +194,7 @@
     if (!project) return;
     const snapshot = structuredClone(project);
     try {
-      const { downloadProjectPackage } = await import('$lib/services/projectPackage');
+      const { downloadProjectPackage } = await import('#lib/services/projectPackage.ts');
       if (!openingLifetime.signal.aborted) downloadProjectPackage(snapshot);
     } catch (error) { packageError = error instanceof Error ? error.message : 'Could not export this project package.'; }
   }

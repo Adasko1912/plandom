@@ -1,11 +1,11 @@
 import { beforeEach, expect, it } from 'vitest';
 import { get } from 'svelte/store';
 import { Vector3 } from 'three';
-import { buildWallSegments, openingOnWall, roomCeilingHeight, wallPathSpans, wallProfileSpans, doorPanelPose } from '$lib/utils/wallProfiles';
-import { createSlopedBoxGeometry } from '$lib/utils/slopedWallGeometry';
-import { addDoor, addWindow, addWall, currentProject, createDefaultProject, reverseWall, splitWall, updateWall, undo } from '$lib/stores/project';
-import { getWallHeightAt, type Door, type Wall, type Window } from '$lib/models/types';
-import { drawDoorOnWall } from '$lib/utils/canvasRenderer';
+import { buildWallSegments, openingOnWall, roomCeilingHeight, wallPathSpans, wallProfileSpans, doorPanelPose } from '#lib/utils/wallProfiles.ts';
+import { createSlopedBoxGeometry } from '#lib/utils/slopedWallGeometry.ts';
+import { addDoor, addWindow, addWall, currentProject, createDefaultProject, reverseWall, splitWall, updateWall, undo } from '#lib/stores/project.ts';
+import { getWallHeightAt, type Door, type Wall, type Window } from '#lib/models/types.ts';
+import { drawDoorOnWall } from '#lib/utils/canvasRenderer.ts';
 
 const wall = (overrides: Partial<Wall> = {}): Wall => ({ id: 'a', start: { x: 0, y: 0 }, end: { x: 400, y: 0 }, height: 300, startHeight: 100, endHeight: 300, thickness: 20, color: '#444444', ...overrides });
 const door = (overrides: Partial<Door> = {}): Door => ({ id: 'd', wallId: 'a', position: 0.25, width: 100, height: 210, type: 'single', swingDirection: 'left', flipSide: false, ...overrides });

@@ -1,5 +1,5 @@
 import Drawing from 'dxf-writer';
-import type { FurnitureItem } from '$lib/models/types';
+import type { FurnitureItem } from '#lib/models/types.ts';
 import { getCatalogItem, getFurnitureSize } from './furnitureCatalog';
 import { drawFurnitureIcon } from './furnitureIcons';
 import { canvasSymbolDxf } from './canvasSymbolDxf';

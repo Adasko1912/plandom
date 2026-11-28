@@ -1,8 +1,8 @@
 import { beforeEach, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import { currentProject, updateRoom, undo, redo, detectedRoomsStore, beginUndoGroup, endUndoGroup } from '$lib/stores/project';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { currentProject, updateRoom, undo, redo, detectedRoomsStore, beginUndoGroup, endUndoGroup } from '#lib/stores/project.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { roomProject } from './fixtures/project';
 
 beforeEach(() => {

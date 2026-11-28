@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { t } from '$lib/i18n';
-  import { checkStoragePersistence, dismissStorageNote, showStorageNote, storageNoteDismissed, storagePersistence } from '$lib/services/storagePersistence';
+  import { t } from '#lib/i18n/index.ts';
+  import { checkStoragePersistence, dismissStorageNote, showStorageNote, storageNoteDismissed, storagePersistence } from '#lib/services/storagePersistence.ts';
 
   /** True while the library lists saved projects without a storage error. */
   let { active }: { active: boolean } = $props();

@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import type { CustomMaterial } from '$lib/models/types';
+import type { CustomMaterial } from '#lib/models/types.ts';
 
 export interface MaterialLibraryRequest {
   /** Surface the dialog was opened for; new materials default to it. */

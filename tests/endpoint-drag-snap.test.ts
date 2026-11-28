@@ -1,8 +1,8 @@
 // Regression for issue #104: dragging a wall endpoint sideways jumped by ~0.17 x the wall length
 // (1 m -> ~17 cm, 5 m -> ~87 cm) because the endpoint angle snap used a 10 degree threshold.
 import { describe, expect, it } from 'vitest';
-import { angleSnap, angleSnapWithin, MAGNETIC_SNAP } from '$lib/utils/canvasInteraction';
-import type { Point } from '$lib/models/types';
+import { angleSnap, angleSnapWithin, MAGNETIC_SNAP } from '#lib/utils/canvasInteraction.ts';
+import type { Point } from '#lib/models/types.ts';
 
 const origin = { x: 0, y: 0 };
 const lengths = [100, 500, 5000];

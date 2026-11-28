@@ -1,9 +1,9 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import type { Door, Wall } from '$lib/models/types';
-import { exportDXF } from '$lib/utils/cadExport';
-import { exportAsSVG } from '$lib/utils/export';
-import { drawDoorOnWall } from '$lib/utils/canvasRenderer';
-import type { CanvasState } from '$lib/utils/canvasInteraction';
+import type { Door, Wall } from '#lib/models/types.ts';
+import { exportDXF } from '#lib/utils/cadExport.ts';
+import { exportAsSVG } from '#lib/utils/export.ts';
+import { drawDoorOnWall } from '#lib/utils/canvasRenderer.ts';
+import type { CanvasState } from '#lib/utils/canvasInteraction.ts';
 import { roomProject } from './fixtures/project';
 
 // Same download harness as tests/exports.test.ts: the Blob handed to URL.createObjectURL is the file.

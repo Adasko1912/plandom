@@ -1,5 +1,5 @@
-import { createDefaultProject } from '$lib/stores/project';
-import type { Wall } from '$lib/models/types';
+import { createDefaultProject } from '#lib/stores/project.ts';
+import type { Wall } from '#lib/models/types.ts';
 
 export function rectangleWalls(prefix = 'a', x = 0): Wall[] {
   const points = [{ x, y: 0 }, { x: x + 400, y: 0 }, { x: x + 400, y: 300 }, { x, y: 300 }];

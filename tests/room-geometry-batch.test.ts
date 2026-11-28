@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
-import { findRoomAt } from '$lib/utils/hitTesting';
+import { findRoomAt } from '#lib/utils/hitTesting.ts';
 import { writeFileSync } from 'node:fs';
-import type { Floor } from '$lib/models/types';
-import { resolveRooms, resolveRoomGeometry, getRoomPolygon } from '$lib/utils/roomDetection';
+import type { Floor } from '#lib/models/types.ts';
+import { resolveRooms, resolveRoomGeometry, getRoomPolygon } from '#lib/utils/roomDetection.ts';
 import { benchmarkProject } from './fixtures/render-benchmark';
 import curved from './fixtures/curved-rooms.openplan.json';
 import crossed from './fixtures/crossing-rooms.openplan.json';

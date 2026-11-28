@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { t, type TranslationKey } from '$lib/i18n';
+  import { t, type TranslationKey } from '#lib/i18n/index.ts';
   import { onMount } from 'svelte';
   import { get } from 'svelte/store';
   import { beforeNavigate, goto } from '$app/navigation';
-  import { dev, version } from '$app/environment';
-  import { assets, base } from '$app/paths';
-  import { currentProject } from '$lib/stores/project';
-  import { saveState } from '$lib/stores/saveStatus';
-  import { loadingFailure, prepareToLeave } from '$lib/services/deployment';
-  import { hasDeploymentUpdate } from '$lib/services/deploymentVersion';
-  import { downloadProjectJSON as exportAsJSON } from '$lib/utils/projectBackup';
+  import { dev, version } from '$app/env';
+  import { base } from '#lib/utils/basePath.ts';
+  import { currentProject } from '#lib/stores/project.ts';
+  import { saveState } from '#lib/stores/saveStatus.ts';
+  import { loadingFailure, prepareToLeave } from '#lib/services/deployment.ts';
+  import { hasDeploymentUpdate } from '#lib/services/deploymentVersion.ts';
+  import { downloadProjectJSON as exportAsJSON } from '#lib/utils/projectBackup.ts';
 
   let busy = $state(false);
   let message = $state<TranslationKey | null>(null);
@@ -17,7 +17,7 @@
   let updateAvailable = $state(false);
 
   beforeNavigate(navigation => {
-    if (navigation.willUnload || !navigation.to?.url) return;
+    if (navigation.willUnload || navigation.shallow || !navigation.to?.url) return;
     const dirtyEditor = navigation.from?.url.pathname === `${base}/editor` && get(saveState) !== 'saved';
     if (!updateAvailable && !dirtyEditor) return;
     navigation.cancel();
@@ -30,7 +30,7 @@
         if (!saved) { message = 'deployment.navigateFailed'; return; }
         if (!updateAvailable && target === destination) {
           target = null;
-          void goto(destination, { replaceState: navigation.type === 'popstate' });
+          void goto(destination, { replace: navigation.type === 'popstate' });
         }
       });
     }
@@ -55,7 +55,7 @@
       if (document.hidden || updateAvailable || checking || Date.now() - lastCheck < 60_000) return;
       lastCheck = Date.now();
       checking = true;
-      void hasDeploymentUpdate(version, `${assets}/_app/version.json`).then(available => {
+      void hasDeploymentUpdate(version, `${base}/_app/version.json`).then(available => {
         if (!disposed && available) updateAvailable = true;
       }).finally(() => { checking = false; });
     };

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { roomProject } from './fixtures/project';
 
 // Paired with native RoomRegionTests.testRectangleAreaConventionBaseline.

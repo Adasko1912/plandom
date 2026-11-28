@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
-  import { currentProject, updateFloorElevation, updateFloorSlabThickness } from '$lib/stores/project';
-  import { floorElevations, DEFAULT_FLOOR_SPACING } from '$lib/utils/floors';
+  import { t } from '#lib/i18n/index.ts';
+  import { currentProject, updateFloorElevation, updateFloorSlabThickness } from '#lib/stores/project.ts';
+  import { floorElevations, DEFAULT_FLOOR_SPACING } from '#lib/utils/floors.ts';
 
   const entries = $derived(floorElevations($currentProject?.floors ?? []));
 

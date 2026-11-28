@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultProject } from '$lib/stores/project';
-import { validCloudConfig } from '$lib/cloud/config';
-import { CloudError, cloudErrorKind } from '$lib/cloud/errors';
-import { safeNext } from '$lib/cloud/navigation';
-import { SHARE_DATA_LIMIT, shareableProject, tokenFromHash, validComment } from '$lib/cloud/shares';
-import { readProject } from '$lib/utils/projectValidation';
+import { createDefaultProject } from '#lib/stores/project.ts';
+import { validCloudConfig } from '#lib/cloud/config.ts';
+import { CloudError, cloudErrorKind } from '#lib/cloud/errors.ts';
+import { safeNext } from '#lib/cloud/navigation.ts';
+import { SHARE_DATA_LIMIT, shareableProject, tokenFromHash, validComment } from '#lib/cloud/shares.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 
 const KEY = 'sb_publishable_' + 'x'.repeat(30);
 const jwt = (role: string) => `eyJhbGciOiJIUzI1NiJ9.${btoa(JSON.stringify({ role })).replace(/=+$/, '')}.signature`;

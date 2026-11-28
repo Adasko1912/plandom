@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n/index.ts';
   import { get } from 'svelte/store';
-  import { openAISettings, saveOpenAISettings, removeOpenAISettings } from '$lib/stores/aiKeys';
-  import { normalizeBaseUrl } from '$lib/utils/openaiClient';
+  import { openAISettings, saveOpenAISettings, removeOpenAISettings } from '#lib/stores/aiKeys.ts';
+  import { normalizeBaseUrl } from '#lib/utils/openaiClient.ts';
   import OpenAIModelPicker from './OpenAIModelPicker.svelte';
 
   const initial = get(openAISettings);

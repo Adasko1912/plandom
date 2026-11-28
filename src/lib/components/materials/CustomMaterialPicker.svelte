@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { currentProject } from '$lib/stores/project';
-  import { openMaterialLibrary } from '$lib/stores/materialLibrary';
-  import type { CustomMaterial } from '$lib/models/types';
-  import { customMaterialKey } from '$lib/utils/customMaterialRegistry';
-  import { materialQuantity, supportsUse } from '$lib/utils/customMaterials';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { currentProject } from '#lib/stores/project.ts';
+  import { openMaterialLibrary } from '#lib/stores/materialLibrary.ts';
+  import type { CustomMaterial } from '#lib/models/types.ts';
+  import { customMaterialKey } from '#lib/utils/customMaterialRegistry.ts';
+  import { materialQuantity, supportsUse } from '#lib/utils/customMaterials.ts';
 
   let { surface, selected, area, onPick }: {
     surface: 'wall' | 'floor';

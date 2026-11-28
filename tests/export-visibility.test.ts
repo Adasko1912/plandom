@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { exportAsSVG, exportAsPNG, exportPDF } from '$lib/utils/export';
-import { exportDXF } from '$lib/utils/cadExport';
-import { renderPrintPage } from '$lib/utils/scaledPrint';
-import { planContentHidden, planExportVisibility, visiblePlanFloor } from '$lib/utils/exportVisibility';
-import { layerVisibility } from '$lib/stores/project';
-import { projectSettings, type ProjectSettings } from '$lib/stores/settings';
-import type { Project } from '$lib/models/types';
+import { exportAsSVG, exportAsPNG, exportPDF } from '#lib/utils/export.ts';
+import { exportDXF } from '#lib/utils/cadExport.ts';
+import { renderPrintPage } from '#lib/utils/scaledPrint.ts';
+import { planContentHidden, planExportVisibility, visiblePlanFloor } from '#lib/utils/exportVisibility.ts';
+import { layerVisibility } from '#lib/stores/project.ts';
+import { projectSettings, type ProjectSettings } from '#lib/stores/settings.ts';
+import type { Project } from '#lib/models/types.ts';
 import { roomProject } from './fixtures/project';
 
 // Same harness as tests/exports.test.ts: jsPDF is mocked and every raster export

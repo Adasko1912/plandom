@@ -1,6 +1,6 @@
-import type { TranslationKey } from '$lib/i18n';
-import { formatLength, formatLengthPrecise, type ProjectSettings } from '$lib/stores/settings';
-import { SNAP } from '$lib/utils/canvasInteraction';
+import type { TranslationKey } from '#lib/i18n/index.ts';
+import { formatLength, formatLengthPrecise, type ProjectSettings } from '#lib/stores/settings.ts';
+import { SNAP } from '#lib/utils/canvasInteraction.ts';
 
 /**
  * The status-bar Snap button (S) only chooses the step that snapping rounds to: the grid size, or

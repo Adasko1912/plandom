@@ -1,4 +1,4 @@
-import type { Point, Wall } from '$lib/models/types';
+import type { Point, Wall } from '#lib/models/types.ts';
 
 // Isolate polynomial roots between derivative roots, where each interval is
 // monotonic. The highest degree here is three (quadratic curve distance).

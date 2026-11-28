@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { captureMain3DPNG } from '$lib/utils/captureMain3D';
+import { captureMain3DPNG } from '#lib/utils/captureMain3D.ts';
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
 it('waits for a rendered main canvas and encodes it once', async()=>{
  vi.useFakeTimers();const blob=new Blob(['png']);

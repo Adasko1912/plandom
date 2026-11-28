@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
-import { createRoomSlabGeometry } from '$lib/utils/roomSlabGeometry';
+import { createRoomSlabGeometry } from '#lib/utils/roomSlabGeometry.ts';
 
 const outline = [{ x: 0, y: 0 }, { x: 600, y: 0 }, { x: 600, y: 200 },
   { x: 200, y: 200 }, { x: 200, y: 600 }, { x: 0, y: 600 }];
@@ -45,7 +45,7 @@ it('rejects empty, degenerate and nonfinite outlines and invalid thickness', () 
 
 
 it('preserves custom slab depth on import and extrudes below an unchanged surface', async () => {
-  const { readProject } = await import('$lib/utils/projectValidation');
+  const { readProject } = await import('#lib/utils/projectValidation.ts');
   const { roomProject } = await import('./fixtures/project');
   const project = roomProject();
   project.floors[0].slabThickness = 32.5;

@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { planAlignment, alignElements, type AlignmentOp } from '$lib/utils/alignment';
-import { furniturePlanBounds } from '$lib/utils/furniturePlanBounds';
-import { stairPlanBounds } from '$lib/utils/stairPlanGeometry';
-import { entouragePlanBounds } from '$lib/utils/entouragePlanBounds';
-import { createDefaultProject, loadProject, currentProject, undo, redo } from '$lib/stores/project';
-import type { Floor } from '$lib/models/types';
+import { planAlignment, alignElements, type AlignmentOp } from '#lib/utils/alignment.ts';
+import { furniturePlanBounds } from '#lib/utils/furniturePlanBounds.ts';
+import { stairPlanBounds } from '#lib/utils/stairPlanGeometry.ts';
+import { entouragePlanBounds } from '#lib/utils/entouragePlanBounds.ts';
+import { createDefaultProject, loadProject, currentProject, undo, redo } from '#lib/stores/project.ts';
+import type { Floor } from '#lib/models/types.ts';
 function fixture() {
   const floor = createDefaultProject().floors[0];
   floor.furniture = [{id:'f',catalogId:'sofa',position:{x:100,y:70},width:100,depth:40,rotation:35,scale:{x:-2,y:.5,z:1}}];
@@ -56,7 +56,7 @@ function annotationFixture() {
   return project;
 }
 it.each(['align-left','align-right','align-top','align-bottom','align-center-h','align-center-v','distribute-h','distribute-v'] as AlignmentOp[])('%s moves annotation geometry together and is one undoable action', async op => {
-  const { planContentBounds } = await import('$lib/utils/planContentBounds');
+  const { planContentBounds } = await import('#lib/utils/planContentBounds.ts');
   const project=annotationFixture(), ids=new Set(['note','measure','dimension']);
   loadProject(project); const before=structuredClone(get(currentProject)!.floors[0]);
   alignElements(ids,op,annotationContext);
@@ -80,7 +80,7 @@ it.each(['align-left','align-right','align-top','align-bottom','align-center-h',
 });
 
 it.each(['align-left','align-right','align-top','align-bottom','align-center-h','align-center-v','distribute-h','distribute-v'] as AlignmentOp[])('%s preserves wall curves, heights and hosted openings',async op=>{
-  const {wallPlanBounds}=await import('$lib/utils/wallPlanGeometry');
+  const {wallPlanBounds}=await import('#lib/utils/wallPlanGeometry.ts');
   const project=createDefaultProject(),floor=project.floors[0];
   floor.walls=[
     {id:'a',start:{x:0,y:0},end:{x:200,y:0},height:250,thickness:20,color:'#123456'},
@@ -107,7 +107,7 @@ it.each(['align-left','align-right','align-top','align-bottom','align-center-h',
 });
 
 it.each(['align-left','align-right','align-top','align-bottom','align-center-h','align-center-v','distribute-h','distribute-v'] as AlignmentOp[])('%s aligns independent openings along their hosts with one history step', async op=>{
-  const {openingPlanBounds}=await import('$lib/utils/openingPlanBounds');
+  const {openingPlanBounds}=await import('#lib/utils/openingPlanBounds.ts');
   const project=createDefaultProject(),floor=project.floors[0];
   floor.walls=[{id:'host',start:{x:0,y:0},end:{x:1000,y:1000},thickness:20,height:250,color:'#123456'}];
   floor.windows=[.2,.35,.8].map((position,i)=>({id:`o${i}`,wallId:'host',position,width:60,height:120,sillHeight:90,type:'standard'}));
@@ -122,8 +122,8 @@ it.each(['align-left','align-right','align-top','align-bottom','align-center-h',
   alignElements(ids,op);undo();expect(get(currentProject)!.floors[0]).toEqual(before);redo();expect(get(currentProject)!.floors[0]).toEqual(after);
 });
 it('solves curved opening alignment without rehosting and keeps unreachable perpendicular targets fixed',async()=>{
- const {openingAlignmentPosition}=await import('$lib/utils/openingAlignment');
- const {openingPlanBounds}=await import('$lib/utils/openingPlanBounds');
+ const {openingAlignmentPosition}=await import('#lib/utils/openingAlignment.ts');
+ const {openingPlanBounds}=await import('#lib/utils/openingPlanBounds.ts');
  const wall={id:'w',start:{x:0,y:0},end:{x:1000,y:0},curvePoint:{x:500,y:500},thickness:20,height:250,color:'#123456'};
  const opening={id:'d',wallId:'w',position:.2,width:60,height:200,type:'single' as const,swingDirection:'left' as const,flipSide:false};
  const value=(b:ReturnType<typeof openingPlanBounds>)=>b.minX;
@@ -137,7 +137,7 @@ it('solves curved opening alignment without rehosting and keeps unreachable perp
  expect(openingAlignmentPosition({...wall,curvePoint:undefined},opening,'door',value,5000)).toBeCloseTo(.9,6);
 });
 it('selected hosts carry openings once and orphan openings do not enable alignment',async()=>{
- const {alignmentItems}=await import('$lib/utils/alignment');
+ const {alignmentItems}=await import('#lib/utils/alignment.ts');
  const project=createDefaultProject(),floor=project.floors[0];
  floor.walls=[{id:'w',start:{x:0,y:0},end:{x:1000,y:0},thickness:20,height:250,color:'#123456'}];
  floor.windows=[{id:'o',wallId:'w',position:.2,width:60,height:120,sillHeight:90,type:'standard'},{id:'orphan',wallId:'missing',position:.5,width:60,height:120,sillHeight:90,type:'standard'}];

@@ -8,7 +8,7 @@ import {
   removeElement, resizeEntourage, selectedElementId, selectedElementIds, selectedRoomId, setBackgroundImage,
   transformFurnitureDuringDrag, undo, undoHistoryStore, ungroupElements, updateAnnotation, updateColumn, updateMeasurement,
   updateProjectDescription, updateProjectName, updateStair, updateTextAnnotation,
-} from '$lib/stores/project';
+} from '#lib/stores/project.ts';
 import { roomProject } from './fixtures/project';
 
 const state = () => JSON.stringify(get(currentProject));

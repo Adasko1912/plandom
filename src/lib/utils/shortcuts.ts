@@ -1,6 +1,6 @@
-import { selectedTool, activateMeasurementTool, undo, redo, viewMode, selectedElementId, selectedElementIds, removeElement, panMode, beginUndoGroup, endUndoGroup, canvasZoom, canvasMinimumZoom } from '$lib/stores/project';
+import { selectedTool, activateMeasurementTool, undo, redo, viewMode, selectedElementId, selectedElementIds, removeElement, panMode, beginUndoGroup, endUndoGroup, canvasZoom, canvasMinimumZoom } from '#lib/stores/project.ts';
 import { get } from 'svelte/store';
-import { manualSave } from '$lib/stores/saveStatus';
+import { manualSave } from '#lib/stores/saveStatus.ts';
 import { hasOpenModal } from './modalDialog';
 
 export interface ShortcutContext {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { Project } from '$lib/models/types';
-import { createDefaultFloor, createDefaultProject } from '$lib/stores/project';
-import { floorElevations } from '$lib/utils/floors';
-import { getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { INTERCHANGE_BLOCK_KEYS, interchangeFileName, interchangeProjectName, projectToPreparedRoomPlan, sortedJson } from '$lib/utils/interchange';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { readProject } from '$lib/utils/projectValidation';
-import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '$lib/utils/roomplanImport';
+import type { Project } from '#lib/models/types.ts';
+import { createDefaultFloor, createDefaultProject } from '#lib/stores/project.ts';
+import { floorElevations } from '#lib/utils/floors.ts';
+import { getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { INTERCHANGE_BLOCK_KEYS, interchangeFileName, interchangeProjectName, projectToPreparedRoomPlan, sortedJson } from '#lib/utils/interchange.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { createProjectFromRoomPlan, isRoomPlanJson, validateRoomPlan } from '#lib/utils/roomplanImport.ts';
 import { rectangleWalls } from './fixtures/project';
 
 const near = (actual: number, expected: number, tolerance = 1e-6) => expect(Math.abs(actual - expected)).toBeLessThanOrEqual(tolerance);

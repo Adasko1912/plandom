@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { canvasPNG } from '$lib/utils/canvasPNG';
+import { canvasPNG } from '#lib/utils/canvasPNG.ts';
 afterEach(()=>vi.useRealTimers());
 it.each(['blob','null','throw','timeout'])('handles %s PNG encoding', async mode=>{
  vi.useFakeTimers();const blob=new Blob(['png']);

@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { Floor, Point, Wall } from '$lib/models/types';
+import type { Floor, Point, Wall } from '#lib/models/types.ts';
 import {
   buildPolishProject, polishTemplateSpecs, HABITABLE, STOREY_HEIGHT,
   type FloorSpec, type PolishRoomKind, type PolishTemplateSpec,
-} from '$lib/utils/polishTemplates';
-import { houseTemplates } from '$lib/utils/houseTemplates';
-import { resolveRoomGeometry, resolveRooms } from '$lib/utils/roomDetection';
-import { roomHoles } from '$lib/utils/roomNesting';
-import { interiorRoomArea } from '$lib/utils/interiorArea';
-import { pointInPolygon } from '$lib/utils/hitTesting';
-import { getFurnitureSize, getCatalogItem } from '$lib/utils/furnitureCatalog';
-import { readProject } from '$lib/utils/projectValidation';
+} from '#lib/utils/polishTemplates.ts';
+import { houseTemplates } from '#lib/utils/houseTemplates.ts';
+import { resolveRoomGeometry, resolveRooms } from '#lib/utils/roomDetection.ts';
+import { roomHoles } from '#lib/utils/roomNesting.ts';
+import { interiorRoomArea } from '#lib/utils/interiorArea.ts';
+import { pointInPolygon } from '#lib/utils/hitTesting.ts';
+import { getFurnitureSize, getCatalogItem } from '#lib/utils/furnitureCatalog.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 
 /** Floor-to-floor height the editor stacks storeys at (legacy `level × 300`). */
 const FLOOR_TO_FLOOR = 300;

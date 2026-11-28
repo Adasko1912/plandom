@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import { currentProject, detectedRoomsStore, removeRoom, undo, redo } from '$lib/stores/project';
+import { currentProject, detectedRoomsStore, removeRoom, undo, redo } from '#lib/stores/project.ts';
 import { benchmarkProject } from './fixtures/render-benchmark';
 
 beforeEach(() => detectedRoomsStore.set([]));

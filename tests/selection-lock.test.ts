@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { createDefaultProject, loadProject, currentProject, toggleSelectionLock, undo, redo } from '$lib/stores/project';
+import { createDefaultProject, loadProject, currentProject, toggleSelectionLock, undo, redo } from '#lib/stores/project.ts';
 
 it('locks mixed furniture/entourage together and restores all flags with one undo', () => {
   const project=createDefaultProject(),floor=project.floors[0];

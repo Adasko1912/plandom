@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { interiorRoomArea } from '$lib/utils/interiorArea';
+import { interiorRoomArea } from '#lib/utils/interiorArea.ts';
 import { rectangleWalls } from './fixtures/project';
 const walls = () => rectangleWalls().map(w => ({ ...w, thickness: 20 }));
 const ring = () => walls().map(w => w.start);

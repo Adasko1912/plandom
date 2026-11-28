@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { findWallAt } from '$lib/utils/hitTesting';
+import type { Wall } from '#lib/models/types.ts';
+import { findWallAt } from '#lib/utils/hitTesting.ts';
 import { rectangleWalls } from './fixtures/project';
 
 const wall = (id: string, y: number, thickness = 20, extra: Partial<Wall> = {}): Wall =>

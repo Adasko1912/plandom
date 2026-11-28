@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { webcrypto } from 'node:crypto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { roomProject } from './fixtures/project';
-import { createDefaultFloor } from '$lib/stores/project';
-import { prepareCustomModel, attachCustomModel } from '$lib/services/customModelImport';
-import { placeCustomModel, removeCustomModel } from '$lib/services/customModels';
-import { readCustomModelSource } from '$lib/services/customModelSource';
-import { projectPackageBytes, readProjectPackage } from '$lib/services/projectPackage';
-import { readPackageZip, writePackageZip, jsonBytes, packageJSON } from '$lib/utils/projectPackageZip';
+import { createDefaultFloor } from '#lib/stores/project.ts';
+import { prepareCustomModel, attachCustomModel } from '#lib/services/customModelImport.ts';
+import { placeCustomModel, removeCustomModel } from '#lib/services/customModels.ts';
+import { readCustomModelSource } from '#lib/services/customModelSource.ts';
+import { projectPackageBytes, readProjectPackage } from '#lib/services/projectPackage.ts';
+import { readPackageZip, writePackageZip, jsonBytes, packageJSON } from '#lib/utils/projectPackageZip.ts';
 
 const bytes = readFileSync('tests/fixtures/local-model-textured-box.glb');
 beforeEach(() => {

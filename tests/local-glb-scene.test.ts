@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { validateLocalGLBScene } from '$lib/utils/localGLBScene';
+import { validateLocalGLBScene } from '#lib/utils/localGLBScene.ts';
 function model(): Record<string, any> {
   return { scene: 0, scenes: [{ nodes: [0] }], nodes: [{ children: [1] }, { mesh: 0 }],
     meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }],

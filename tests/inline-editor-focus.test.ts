@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { focusInlineEditor } from '$lib/utils/inlineEditorFocus';
+import { focusInlineEditor } from '#lib/utils/inlineEditorFocus.ts';
 
 let frames: Map<number, FrameRequestCallback>;
 beforeEach(() => {

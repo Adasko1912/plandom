@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { exportPDF } from '$lib/utils/export';
+import { exportPDF } from '#lib/utils/export.ts';
 import { roomProject } from './fixtures/project';
 
 const result = vi.hoisted(() => ({ filename: '', pdf: '' }));

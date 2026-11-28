@@ -2,12 +2,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { roomProject } from './fixtures/project';
-import { readProject } from '$lib/utils/projectValidation';
-import { webToNative } from '$lib/utils/projectPackageBridge';
-import { projectPackageBytes, readProjectPackage } from '$lib/services/projectPackage';
-import { usedPhotoNames, deleteUnusedPhoto } from '$lib/services/itemPhotos';
-import type { CustomModelDef } from '$lib/models/types';
-import { removeCustomModel } from '$lib/services/customModels';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { webToNative } from '#lib/utils/projectPackageBridge.ts';
+import { projectPackageBytes, readProjectPackage } from '#lib/services/projectPackage.ts';
+import { usedPhotoNames, deleteUnusedPhoto } from '#lib/services/itemPhotos.ts';
+import type { CustomModelDef } from '#lib/models/types.ts';
+import { removeCustomModel } from '#lib/services/customModels.ts';
 
 const bytes = readFileSync('tests/fixtures/local-model-textured-box.glb');
 const definition: CustomModelDef = { id: 'fixture-model', name: 'Fixture box', assetName: 'fixture-box.glb',

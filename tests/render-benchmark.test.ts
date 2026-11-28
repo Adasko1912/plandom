@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { benchmarkProject, benchmarkSizes, type BenchmarkSize } from './fixtures/render-benchmark';
-import { readProject } from '$lib/utils/projectValidation';
-import { detectRooms } from '$lib/utils/roomDetection';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { detectRooms } from '#lib/utils/roomDetection.ts';
 
 for (const size of Object.keys(benchmarkSizes) as BenchmarkSize[]) it(`${size} benchmark has stable connected geometry and valid local imports`, () => {
   const project = benchmarkProject(size), { side, floors } = benchmarkSizes[size];

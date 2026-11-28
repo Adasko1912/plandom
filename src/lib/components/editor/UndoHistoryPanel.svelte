@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onDestroy, tick } from 'svelte';
-  import { intlLocale, t, locale, type Locale } from '$lib/i18n';
-  import { undoMessage } from '$lib/i18n/undoMessages';
-  import { undoHistoryStore, jumpToUndoStep } from '$lib/stores/project';
+  import { intlLocale, t, locale, type Locale } from '#lib/i18n/index.ts';
+  import { undoMessage } from '#lib/i18n/undoMessages.ts';
+  import { undoHistoryStore, jumpToUndoStep } from '#lib/stores/project.ts';
 
   let { visible = $bindable(false), returnFocusTo } : { visible?: boolean; returnFocusTo?: HTMLElement } = $props();
   let panel: HTMLDivElement | undefined = $state();

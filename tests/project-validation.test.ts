@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { readProject } from '$lib/utils/projectValidation';
-import { houseTemplates } from '$lib/utils/houseTemplates';
-import { createProjectFromRoomPlan } from '$lib/utils/roomplanImport';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { houseTemplates } from '#lib/utils/houseTemplates.ts';
+import { createProjectFromRoomPlan } from '#lib/utils/roomplanImport.ts';
 import { roomProject } from './fixtures/project';
 
 function completeProject(): any {

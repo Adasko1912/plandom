@@ -1,10 +1,10 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { base } from '$app/paths';
-  import { t } from '$lib/i18n';
-  import { prepareToLeave } from '$lib/services/deployment';
-  import { currentProject } from '$lib/stores/project';
-  import { downloadProjectJSON as exportAsJSON } from '$lib/utils/projectBackup';
+  import { base } from '#lib/utils/basePath.ts';
+  import { t } from '#lib/i18n/index.ts';
+  import { prepareToLeave } from '#lib/services/deployment.ts';
+  import { currentProject } from '#lib/stores/project.ts';
+  import { downloadProjectJSON as exportAsJSON } from '#lib/utils/projectBackup.ts';
   let saveFailed = $state(false);
   async function retry() {
     if (await prepareToLeave()) window.location.reload();

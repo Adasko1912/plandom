@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { planContentBounds, hasPlanContent } from '$lib/utils/planContentBounds';
-import type { Floor } from '$lib/models/types';
+import { planContentBounds, hasPlanContent } from '#lib/utils/planContentBounds.ts';
+import type { Floor } from '#lib/models/types.ts';
 
 const context = { save() {}, restore() {}, measureText(text: string) { return { width: text.length * 10 }; } } as unknown as CanvasRenderingContext2D;
 const options = { context, entourageAspect: () => 2 };

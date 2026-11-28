@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
-import {translatedOpeningPosition} from '$lib/utils/openingTranslation';
-import type {Wall} from '$lib/models/types';
+import {translatedOpeningPosition} from '#lib/utils/openingTranslation.ts';
+import type {Wall} from '#lib/models/types.ts';
 const wall:Wall={id:'wall',start:{x:0,y:0},end:{x:1000,y:0},height:250,thickness:20,color:'#123456'};
 it('preserves common spacing along a straight host and ignores perpendicular motion',()=>{
  const before=structuredClone(wall);

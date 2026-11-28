@@ -2,8 +2,8 @@ import { expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 // The per-renderer cache WebGLRenderer keeps for equirectangular backgrounds; it needs no WebGL.
 import { WebGLCubeMaps } from 'three/src/renderers/webgl/WebGLCubeMaps.js';
-import { ownColorCanvasTexture, refreshBackgroundTexture } from '$lib/utils/viewerTextures';
-import { disposeModel } from '$lib/utils/furnitureModelResources';
+import { ownColorCanvasTexture, refreshBackgroundTexture } from '#lib/utils/viewerTextures.ts';
+import { disposeModel } from '#lib/utils/furnitureModelResources.ts';
 
 // Any canvas image source will do; three.js reads it only when uploading.
 const canvas = () => ({ width: 256, height: 64 }) as unknown as HTMLCanvasElement;

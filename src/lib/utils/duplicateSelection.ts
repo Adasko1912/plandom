@@ -1,4 +1,4 @@
-import type { Floor, Point, Wall } from '$lib/models/types';
+import type { Floor, Point, Wall } from '#lib/models/types.ts';
 import { wallPathProfile } from './wallProfiles';
 
 /** Where a copy kept on the same wall lands: a tenth of the wall further along

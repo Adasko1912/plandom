@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import type { Floor } from '$lib/models/types';
-import { floorContentBounds, mergeInterchangeState, mergeRoomPlanFloors, offsetFloor, placeFloorBeside, selectableContentIds, uniqueFloorIds } from '$lib/utils/roomplanMerge';
-import { importRoomPlanFloors, interchangeStateFromRoomPlan } from '$lib/utils/roomplanImport';
-import { resolveRoomGeometry } from '$lib/utils/roomDetection';
-import { addRoomPlanFloorsToProject, createDefaultFloor, currentProject, importFloorIntoCurrentProject, loadProject, placingStair, redo, selectImportedElements, selectedElementId, selectedElementIds, selectedRoomId, selectedTool, undo, undoHistoryStore } from '$lib/stores/project';
+import type { Floor } from '#lib/models/types.ts';
+import { floorContentBounds, mergeInterchangeState, mergeRoomPlanFloors, offsetFloor, placeFloorBeside, selectableContentIds, uniqueFloorIds } from '#lib/utils/roomplanMerge.ts';
+import { importRoomPlanFloors, interchangeStateFromRoomPlan } from '#lib/utils/roomplanImport.ts';
+import { resolveRoomGeometry } from '#lib/utils/roomDetection.ts';
+import { addRoomPlanFloorsToProject, createDefaultFloor, currentProject, importFloorIntoCurrentProject, loadProject, placingStair, redo, selectImportedElements, selectedElementId, selectedElementIds, selectedRoomId, selectedTool, undo, undoHistoryStore } from '#lib/stores/project.ts';
 import { rectangleWalls, roomProject } from './fixtures/project';
 
 // Issue #103: rooms scanned one at a time are joined in one plan afterwards.

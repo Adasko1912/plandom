@@ -1,8 +1,8 @@
 import {expect,it,vi} from 'vitest';
 import Drawing from 'dxf-writer';
-import {drawEntourageDxf} from '$lib/utils/entourageDxf';
-import {entourageCatalog} from '$lib/utils/entourageCatalog';
-import type {SplineDrawing} from '$lib/utils/canvasSymbolDxf';
+import {drawEntourageDxf} from '#lib/utils/entourageDxf.ts';
+import {entourageCatalog} from '#lib/utils/entourageCatalog.ts';
+import type {SplineDrawing} from '#lib/utils/canvasSymbolDxf.ts';
 it.each(entourageCatalog)('exports $id catalog curves as finite native CAD geometry',def=>{
  const d=new Drawing();const item={id:'e',defId:def.id,position:{x:-500,y:800},width:def.width,rotation:35,opacity:.6};const before=structuredClone(item);
  drawEntourageDxf(d,item);const result=d.toDxfString();expect(result).toMatch(/\n(?:LINE|SPLINE)\n/);expect(result).not.toMatch(/NaN|Infinity|undefined/);expect(item).toEqual(before);

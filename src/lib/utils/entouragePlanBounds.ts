@@ -1,4 +1,4 @@
-import type { EntourageItem } from '$lib/models/types';
+import type { EntourageItem } from '#lib/models/types.ts';
 
 /** Bounds of the rotated symbol rectangle, with its resolved height/width ratio. */
 export function entouragePlanBounds(item: EntourageItem, aspect: number) {

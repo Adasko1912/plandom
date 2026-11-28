@@ -7,17 +7,17 @@ import { dimensionPlanGeometry } from './dimensionPlanGeometry';
  * All functions are pure — they take canvas context + data and render.
  * Extracted from FloorPlanCanvas.svelte.
  */
-import type { Point, Wall, Door, Window as Win, FurnitureItem, Stair, Column, Floor, Annotation } from '$lib/models/types';
-import type { Room } from '$lib/models/types';
-import type { CanvasState } from '$lib/utils/canvasInteraction';
-import type { ProjectSettings } from '$lib/stores/settings';
-import { formatLength, formatArea } from '$lib/stores/settings';
-import { getCatalogItem, getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { drawFurnitureIcon } from '$lib/utils/furnitureIcons';
-import { getRoomPolygon, roomCentroid, roomLabelPosition } from '$lib/utils/roomDetection';
-import { getWallTextureCanvas, getFloorTextureCanvas } from '$lib/utils/textureGenerator';
-import { getEntourageDef } from '$lib/utils/entourageCatalog';
-import type { EntourageItem, CustomEntourageDef } from '$lib/models/types';
+import type { Point, Wall, Door, Window as Win, FurnitureItem, Stair, Column, Floor, Annotation } from '#lib/models/types.ts';
+import type { Room } from '#lib/models/types.ts';
+import type { CanvasState } from '#lib/utils/canvasInteraction.ts';
+import type { ProjectSettings } from '#lib/stores/settings.ts';
+import { formatLength, formatArea } from '#lib/stores/settings.ts';
+import { getCatalogItem, getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { drawFurnitureIcon } from '#lib/utils/furnitureIcons.ts';
+import { getRoomPolygon, roomCentroid, roomLabelPosition } from '#lib/utils/roomDetection.ts';
+import { getWallTextureCanvas, getFloorTextureCanvas } from '#lib/utils/textureGenerator.ts';
+import { getEntourageDef } from '#lib/utils/entourageCatalog.ts';
+import type { EntourageItem, CustomEntourageDef } from '#lib/models/types.ts';
 
 // ── Wall geometry helpers ────────────────────────────────────────────
 

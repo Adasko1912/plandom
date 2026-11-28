@@ -1,6 +1,6 @@
-import { readProject } from '$lib/utils/projectValidation';
-import { isRoomPlanJson } from '$lib/utils/roomplanValidation';
-import { readSnapshotStorage, writeSnapshotStorage } from '$lib/utils/snapshotStorage';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { isRoomPlanJson } from '#lib/utils/roomplanValidation.ts';
+import { readSnapshotStorage, writeSnapshotStorage } from '#lib/utils/snapshotStorage.ts';
 import { migrateLegacy, notifyLibraryChange, request, transaction, withDatabase } from './localDatabase';
 import { requestPersistentStorage } from './storagePersistence';
 

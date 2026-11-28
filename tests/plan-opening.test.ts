@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { planOpening, planWallSpans } from '$lib/utils/planOpening';
+import type { Wall } from '#lib/models/types.ts';
+import { planOpening, planWallSpans } from '#lib/utils/planOpening.ts';
 const wall: Wall = { id:'curve',start:{x:0,y:0},end:{x:600,y:0},curvePoint:{x:300,y:-300},thickness:20,height:280,color:'#fff' };
 it('places jambs and exact subcurve on the wall without changing saved opening dimensions', () => {
  const before=JSON.stringify(wall), frame=planOpening(wall,.5,200)!;

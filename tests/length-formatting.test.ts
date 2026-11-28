@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { formatLength, formatLengthPrecise } from '$lib/stores/settings';
+import { formatLength, formatLengthPrecise } from '#lib/stores/settings.ts';
 it.each([[11.49,'11"'],[11.51,"1'"],[23.8,"2'"],[119.9,"10'"],[-23.8,"-2'"],[-.1,'0"']] as const)('carries rounded whole inches for %s inches', (inches,label)=>{
  expect(formatLength(inches*2.54,'imperial')).toBe(label);
 });

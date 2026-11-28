@@ -1,18 +1,18 @@
 <script lang="ts">
   import { get } from 'svelte/store';
-  import { locale, t } from '$lib/i18n';
-  import { itemDetailLabels } from '$lib/i18n/itemDetailLabels';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { canvasCamX, canvasCamY, commitItemDetails, currentProject, activeFloor, selectedRoomId } from '$lib/stores/project';
-  import { projectSettings, WALL_PRESETS, WALL_PRESET_THICKNESS, newWallSize, type WallPreset } from '$lib/stores/settings';
-  import { openAISettings } from '$lib/stores/aiKeys';
-  import { getSnapshots } from '$lib/stores/versionHistory';
-  import { attachItemPhoto, checkPhotoStorage, prepareItemPhoto, type PreparedPhoto } from '$lib/services/itemPhotos';
-  import { ROOM_TYPES } from '$lib/utils/itemDetails';
-  import { validateOpenAIConfig } from '$lib/utils/openaiClient';
-  import { addRoomFromDimensions, validRoomDimensions, ROOM_MAX_HEIGHT, ROOM_MAX_SIDE, ROOM_MIN_HEIGHT, ROOM_MIN_SIDE } from '$lib/utils/roomFromDimensions';
-  import { estimateRoomFromPhotos, MAX_ANALYSIS_PHOTOS, type RoomEstimate } from '$lib/utils/roomPhotoAnalysis';
-  import type { TranslationKey } from '$lib/i18n';
+  import { locale, t } from '#lib/i18n/index.ts';
+  import { itemDetailLabels } from '#lib/i18n/itemDetailLabels.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { canvasCamX, canvasCamY, commitItemDetails, currentProject, activeFloor, selectedRoomId } from '#lib/stores/project.ts';
+  import { projectSettings, WALL_PRESETS, WALL_PRESET_THICKNESS, newWallSize, type WallPreset } from '#lib/stores/settings.ts';
+  import { openAISettings } from '#lib/stores/aiKeys.ts';
+  import { getSnapshots } from '#lib/stores/versionHistory.ts';
+  import { attachItemPhoto, checkPhotoStorage, prepareItemPhoto, type PreparedPhoto } from '#lib/services/itemPhotos.ts';
+  import { ROOM_TYPES } from '#lib/utils/itemDetails.ts';
+  import { validateOpenAIConfig } from '#lib/utils/openaiClient.ts';
+  import { addRoomFromDimensions, validRoomDimensions, ROOM_MAX_HEIGHT, ROOM_MAX_SIDE, ROOM_MIN_HEIGHT, ROOM_MIN_SIDE } from '#lib/utils/roomFromDimensions.ts';
+  import { estimateRoomFromPhotos, MAX_ANALYSIS_PHOTOS, type RoomEstimate } from '#lib/utils/roomPhotoAnalysis.ts';
+  import type { TranslationKey } from '#lib/i18n/index.ts';
 
   let { open = $bindable(false), onOpenSettings }: { open: boolean; onOpenSettings?: () => void } = $props();
 

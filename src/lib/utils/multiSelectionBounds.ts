@@ -1,7 +1,7 @@
 import { planContentBounds } from './planContentBounds';
 import { openingPlanBounds } from './openingPlanBounds';
 import { entouragePlanBounds } from './entouragePlanBounds';
-import type { Floor, CustomEntourageDef } from '$lib/models/types';
+import type { Floor, CustomEntourageDef } from '#lib/models/types.ts';
 import { wallPlanBounds } from './wallPlanGeometry';
 import { furniturePlanBounds } from './furniturePlanBounds';
 import { stairPlanBounds } from './stairPlanGeometry';

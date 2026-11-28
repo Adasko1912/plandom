@@ -1,4 +1,4 @@
-import type { Door, Point, Wall } from '$lib/models/types';
+import type { Door, Point, Wall } from '#lib/models/types.ts';
 
 /** Plan-view door glyph parts in plan coordinates (y down, like the editor canvas).
  * A swing arc runs from `from` to `to` (screen radians); the DXF exporter flips both.

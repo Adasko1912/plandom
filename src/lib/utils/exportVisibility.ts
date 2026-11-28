@@ -1,5 +1,5 @@
-import type { Floor, Project } from '$lib/models/types';
-import type { ProjectSettings } from '$lib/stores/settings';
+import type { Floor, Project } from '#lib/models/types.ts';
+import type { ProjectSettings } from '#lib/stores/settings.ts';
 import { hasPlanExportContent } from './planExportContent';
 
 /** The 2D view's layer switches (`layerVisibility` in stores/project.ts): the Layers panel, the status bar's Layers popover and the Furniture buttons. */

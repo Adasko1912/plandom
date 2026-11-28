@@ -1,4 +1,4 @@
-import type { TextAnnotation } from '$lib/models/types';
+import type { TextAnnotation } from '#lib/models/types.ts';
 export function textAnnotationLines(note: TextAnnotation) {
   const fontSize = Math.max(8, note.fontSize), lines = note.text.split('\n');
   const lineHeight = fontSize * 1.2;

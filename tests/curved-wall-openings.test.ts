@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { DoubleSide, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
-import type { Door, Wall, Window } from '$lib/models/types';
-import { buildWallSegments, pathOpening, wallPathProfile, wallPathSpans, wallProfileSpans } from '$lib/utils/wallProfiles';
-import { createSlopedBoxGeometry } from '$lib/utils/slopedWallGeometry';
+import type { Door, Wall, Window } from '#lib/models/types.ts';
+import { buildWallSegments, pathOpening, wallPathProfile, wallPathSpans, wallProfileSpans } from '#lib/utils/wallProfiles.ts';
+import { createSlopedBoxGeometry } from '#lib/utils/slopedWallGeometry.ts';
 
 const wall: Wall = { id: 'curve', start: { x: 0, y: 0 }, end: { x: 800, y: 0 },
   curvePoint: { x: 100, y: 600 }, height: 300, thickness: 20, color: '#fff' };

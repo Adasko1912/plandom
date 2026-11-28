@@ -1,9 +1,9 @@
-import type { CustomModelDef, Project } from '$lib/models/types';
-import { LOCAL_GLB_FILE_LIMIT } from '$lib/utils/localGLB';
-import { validateCustomModelDefinitions } from '$lib/utils/customModelDefinitions';
-import { readProject } from '$lib/utils/projectValidation';
-import { webToNative } from '$lib/utils/projectPackageBridge';
-import type { StoredSnapshot } from '$lib/utils/snapshotStorage';
+import type { CustomModelDef, Project } from '#lib/models/types.ts';
+import { LOCAL_GLB_FILE_LIMIT } from '#lib/utils/localGLB.ts';
+import { validateCustomModelDefinitions } from '#lib/utils/customModelDefinitions.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { webToNative } from '#lib/utils/projectPackageBridge.ts';
+import type { StoredSnapshot } from '#lib/utils/snapshotStorage.ts';
 import { loadLocalGLBModel } from './customModelLoader';
 import { photoStorageBytes, PHOTO_PROJECT_BUDGET } from './itemPhotos';
 

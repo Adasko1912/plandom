@@ -1,7 +1,7 @@
 import {expect,it,vi} from 'vitest';
 import Drawing from 'dxf-writer';
-import {drawFurnitureDxf,type SplineDrawing} from '$lib/utils/furnitureDxf';
-import {furnitureCatalog} from '$lib/utils/furnitureCatalog';
+import {drawFurnitureDxf,type SplineDrawing} from '#lib/utils/furnitureDxf.ts';
+import {furnitureCatalog} from '#lib/utils/furnitureCatalog.ts';
 it('exports every catalog symbol as finite native CAD linework',()=>{
  for(const cat of furnitureCatalog){const d=new Drawing() as SplineDrawing;drawFurnitureDxf(d,{id:cat.id,catalogId:cat.id,position:{x:100,y:200},rotation:30,scale:{x:-1,y:1,z:1}});const text=d.toDxfString();expect(text).not.toMatch(/NaN|Infinity|undefined/);expect(text).toMatch(/\n(?:LINE|SPLINE|TEXT)\n/);}
 });

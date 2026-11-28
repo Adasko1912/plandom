@@ -1,6 +1,6 @@
 import { mockStorage, rawRecords, failWrites } from './fixtures/indexeddb';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { createLocalStore, ProjectConflictError, PROJECTS_STORAGE_KEY as key } from '$lib/services/datastore';
+import { createLocalStore, ProjectConflictError, PROJECTS_STORAGE_KEY as key } from '#lib/services/datastore.ts';
 import { roomProject } from './fixtures/project';
 
 let data: Map<string, string>;

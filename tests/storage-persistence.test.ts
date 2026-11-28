@@ -2,16 +2,16 @@ import { mockStorage, failWrites } from './fixtures/indexeddb';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { get } from 'svelte/store';
-import { translate } from '$lib/i18n';
-import { createDefaultProject } from '$lib/stores/project';
+import { translate } from '#lib/i18n/index.ts';
+import { createDefaultProject } from '#lib/stores/project.ts';
 
 // Every test gets fresh modules: "asked once" is per page, the localStorage flag per browser.
 let data: Map<string, string>;
 beforeEach(() => { vi.resetModules(); data = mockStorage(); });
 
 async function modules() {
-  const persistence = await import('$lib/services/storagePersistence');
-  const { localStore, storageErrorMessage } = await import('$lib/services/datastore');
+  const persistence = await import('#lib/services/storagePersistence.ts');
+  const { localStore, storageErrorMessage } = await import('#lib/services/datastore.ts');
   return { ...persistence, localStore, storageErrorMessage };
 }
 
@@ -165,7 +165,7 @@ describe('persistent storage request', () => {
     await vi.waitFor(() => expect(persist).toHaveBeenCalledTimes(1));
 
     vi.resetModules(); data.clear();
-    const { prepareLibraryRestore } = await import('$lib/services/libraryRestore');
+    const { prepareLibraryRestore } = await import('#lib/services/libraryRestore.ts');
     const backedUp = createDefaultProject('Backed up');
     const backup = JSON.stringify({ format: 'openplan3d-library', version: 1, projects: { [backedUp.id]: JSON.stringify(backedUp) }, thumbnails: {}, history: {} });
     await expect(prepareLibraryRestore(backup).restore()).resolves.toMatchObject({ projects: [{ name: 'Backed up (Restored copy)' }] });

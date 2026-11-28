@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import type { Point } from '$lib/models/types';
+import type { Point } from '#lib/models/types.ts';
 
 /** A reviewer's note pinned to a point of the plan (world centimetres). */
 export interface ReviewPin { id: string; floorId: string | null; x: number; y: number; label: string; resolved?: boolean; active?: boolean }

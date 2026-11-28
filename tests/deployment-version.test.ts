@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { hasDeploymentUpdate } from '$lib/services/deploymentVersion';
+import { hasDeploymentUpdate } from '#lib/services/deploymentVersion.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 

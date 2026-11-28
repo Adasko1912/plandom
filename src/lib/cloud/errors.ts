@@ -1,4 +1,4 @@
-import type { TranslationKey } from '$lib/i18n';
+import type { TranslationKey } from '#lib/i18n/index.ts';
 
 export type CloudErrorKind =
   | 'not-configured' | 'network' | 'invalid-credentials' | 'email-not-confirmed' | 'user-exists'

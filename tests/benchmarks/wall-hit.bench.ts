@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
-import type { Wall } from '$lib/models/types';
-import { findWallAt } from '$lib/utils/hitTesting';
+import type { Wall } from '#lib/models/types.ts';
+import { findWallAt } from '#lib/utils/hitTesting.ts';
 
 // Synthetic curve-heavy plans isolate pointer hit-testing cost, excluding drawing,
 // browser dispatch and scene updates. Compare on the same host/runtime.

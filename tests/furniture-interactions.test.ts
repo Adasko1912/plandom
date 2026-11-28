@@ -1,13 +1,13 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import type { FurnitureItem, Point, Wall } from '$lib/models/types';
-import { getFurnitureSize } from '$lib/utils/furnitureCatalog';
-import { resizeFurnitureFromHandle, type HandleType } from '$lib/utils/canvasInteraction';
-import { snapFurnitureToWalls } from '$lib/utils/furnitureGeometry';
-import { findFurnitureAt, findHandleAt } from '$lib/utils/hitTesting';
-import { beginUndoGroup, endUndoGroup, loadProject, currentProject, transformFurnitureDuringDrag, updateFurniture, undo, redo } from '$lib/stores/project';
+import type { FurnitureItem, Point, Wall } from '#lib/models/types.ts';
+import { getFurnitureSize } from '#lib/utils/furnitureCatalog.ts';
+import { resizeFurnitureFromHandle, type HandleType } from '#lib/utils/canvasInteraction.ts';
+import { snapFurnitureToWalls } from '#lib/utils/furnitureGeometry.ts';
+import { findFurnitureAt, findHandleAt } from '#lib/utils/hitTesting.ts';
+import { beginUndoGroup, endUndoGroup, loadProject, currentProject, transformFurnitureDuringDrag, updateFurniture, undo, redo } from '#lib/stores/project.ts';
 import { roomProject } from './fixtures/project';
-import { reorderFurniture, scaleFurniture } from '$lib/stores/project';
+import { reorderFurniture, scaleFurniture } from '#lib/stores/project.ts';
 
 const item = (updates: Partial<FurnitureItem> = {}): FurnitureItem => ({
   id: 'qa-chair', catalogId: 'sofa', position: { x: 0, y: 0 }, rotation: 0,

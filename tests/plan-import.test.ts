@@ -2,14 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
 import {
   PLAN_PIXEL_LIMIT, PLAN_SIDE_LIMIT, cmPerPixelForDrawing, isPdfBytes, isPdfFile, parseDrawingScale, pdfRenderScale,
-} from '$lib/utils/planImport';
-import { activeFloor, createDefaultProject, currentProject, detectedRoomsStore } from '$lib/stores/project';
-import { addRoomFromDimensions, rectangleRoomWalls, roomCategoryFor, validRoomDimensions } from '$lib/utils/roomFromDimensions';
-import { interiorRoomArea } from '$lib/utils/interiorArea';
-import { resolveRoomGeometry } from '$lib/utils/roomDetection';
-import { itemDetails } from '$lib/utils/itemDetails';
-import { estimateRoomFromPhotos, parseRoomEstimate, roomAnalysisPrompt } from '$lib/utils/roomPhotoAnalysis';
-import { chatWithImages } from '$lib/utils/openaiClient';
+} from '#lib/utils/planImport.ts';
+import { activeFloor, createDefaultProject, currentProject, detectedRoomsStore } from '#lib/stores/project.ts';
+import { addRoomFromDimensions, rectangleRoomWalls, roomCategoryFor, validRoomDimensions } from '#lib/utils/roomFromDimensions.ts';
+import { interiorRoomArea } from '#lib/utils/interiorArea.ts';
+import { resolveRoomGeometry } from '#lib/utils/roomDetection.ts';
+import { itemDetails } from '#lib/utils/itemDetails.ts';
+import { estimateRoomFromPhotos, parseRoomEstimate, roomAnalysisPrompt } from '#lib/utils/roomPhotoAnalysis.ts';
+import { chatWithImages } from '#lib/utils/openaiClient.ts';
 
 // A4 portrait is 595.28 × 841.89 pt; A1 landscape 2383.94 × 1683.78 pt.
 describe('PDF drawing scale', () => {

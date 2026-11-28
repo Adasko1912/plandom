@@ -1,10 +1,10 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { exportAsSVG, exportAsPNG, exportPDF } from '$lib/utils/export';
-import { exportDXF, exportDWG } from '$lib/utils/cadExport';
-import { exportNotice, exportDXFWithFeedback, exportDWGWithFeedback } from '$lib/stores/exportNotice';
-import { placeCustomModel } from '$lib/services/customModels';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { exportAsSVG, exportAsPNG, exportPDF } from '#lib/utils/export.ts';
+import { exportDXF, exportDWG } from '#lib/utils/cadExport.ts';
+import { exportNotice, exportDXFWithFeedback, exportDWGWithFeedback } from '#lib/stores/exportNotice.ts';
+import { placeCustomModel } from '#lib/services/customModels.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { benchmarkProject } from './fixtures/render-benchmark';
 import { rectangleWalls, roomProject } from './fixtures/project';
 
@@ -303,7 +303,7 @@ it('exports standalone measurement labels in all formats and frames outside endp
  exportDXF(project);const dxf=await downloaded.at(-1)!.text();expect(dxf).toContain('MEASUREMENTS');expect(dxf).toContain('4 m');
 });
 it.each([[304.8, "10'"], [23.8*2.54, "2'"]])('uses imperial units for a %s cm measurement',async(length,label)=>{
- const {get}=await import('svelte/store');const {projectSettings}=await import('$lib/stores/settings');const previous=get(projectSettings);
+ const {get}=await import('svelte/store');const {projectSettings}=await import('#lib/stores/settings.ts');const previous=get(projectSettings);
  try {
   projectSettings.set({...previous,units:'imperial'});
   const project=namedProject();project.floors[0].measurements=[{id:'feet',x1:0,y1:0,x2:length as number,y2:0}];

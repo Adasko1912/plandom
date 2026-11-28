@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import type { Wall } from '$lib/models/types';
-import { planWallOutlines } from '$lib/utils/planWallOutline';
-import { wallPathProfile } from '$lib/utils/wallProfiles';
+import type { Wall } from '#lib/models/types.ts';
+import { planWallOutlines } from '#lib/utils/planWallOutline.ts';
+import { wallPathProfile } from '#lib/utils/wallProfiles.ts';
 const wall: Wall = {id:'curve',start:{x:0,y:0},end:{x:600,y:0},curvePoint:{x:300,y:-300},thickness:40,height:280,color:'#333'};
 it('joins curve facets into a single outline at constant perpendicular thickness', () => {
  const before=JSON.stringify(wall), [outline]=planWallOutlines(wall,[]);

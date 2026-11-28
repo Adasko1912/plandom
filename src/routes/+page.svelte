@@ -1,23 +1,23 @@
 <script lang="ts">
-  import { intlLocale, t, locale, translate, type Locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
-  import { templateLabels } from '$lib/i18n/templateLabels';
-  import { modalDialog, reconcileNativeClose } from '$lib/utils/modalDialog';
+  import { intlLocale, t, locale, translate, type Locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
+  import { templateLabels } from '#lib/i18n/templateLabels.ts';
+  import { modalDialog, reconcileNativeClose } from '#lib/utils/modalDialog.ts';
   import { onMount, onDestroy, tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { base } from '$app/paths';
-  import { localStore, storageErrorMessage, downloadLibraryBackup } from '$lib/services/datastore';
-  import { openProject } from '$lib/services/projectOpening';
-  import { createDefaultProject } from '$lib/stores/project';
-  import WelcomeScreen from '$lib/components/WelcomeScreen.svelte';
-  import { cloudConfigured, hasStoredSession } from '$lib/cloud/config';
+  import { base } from '#lib/utils/basePath.ts';
+  import { localStore, storageErrorMessage, downloadLibraryBackup } from '#lib/services/datastore.ts';
+  import { openProject } from '#lib/services/projectOpening.ts';
+  import { createDefaultProject } from '#lib/stores/project.ts';
+  import WelcomeScreen from '#lib/components/WelcomeScreen.svelte';
+  import { cloudConfigured, hasStoredSession } from '#lib/cloud/config.ts';
   const cloud = cloudConfigured();
   const signedIn = cloud && hasStoredSession();
-  import LibraryRestoreDialog from '$lib/components/LibraryRestoreDialog.svelte';
-  import ProjectPackageDialog from '$lib/components/ProjectPackageDialog.svelte';
-  import LibraryStorageNote from '$lib/components/LibraryStorageNote.svelte';
-  import ProjectActionsMenu from '$lib/components/ProjectActionsMenu.svelte';
-  import { houseTemplates } from '$lib/utils/houseTemplates';
+  import LibraryRestoreDialog from '#lib/components/LibraryRestoreDialog.svelte';
+  import ProjectPackageDialog from '#lib/components/ProjectPackageDialog.svelte';
+  import LibraryStorageNote from '#lib/components/LibraryStorageNote.svelte';
+  import ProjectActionsMenu from '#lib/components/ProjectActionsMenu.svelte';
+  import { houseTemplates } from '#lib/utils/houseTemplates.ts';
 
   const openingLifetime = new AbortController();
   onDestroy(() => openingLifetime.abort());

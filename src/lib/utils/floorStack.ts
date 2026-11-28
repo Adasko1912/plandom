@@ -1,5 +1,5 @@
 import { Group } from 'three';
-import type { Floor } from '$lib/models/types';
+import type { Floor } from '#lib/models/types.ts';
 import { floorElevations } from './floors';
 
 /** The active floor is already built at zero; move it before adding any other floors. */

@@ -6,10 +6,10 @@
  * Our coordinate system: 2D XY in centimeters (roomplan X→our X, roomplan Z→our Y)
  */
 
-import type { Floor, Wall, Door, Window, FurnitureItem, Room, Point, Project, InterchangeState } from '$lib/models/types';
-import { INTERCHANGE_BLOCK_KEYS } from '$lib/models/types';
-import { createDefaultProject, createDefaultFloor } from '$lib/stores/project';
-import { detectRooms, getRoomPolygon } from '$lib/utils/roomDetection';
+import type { Floor, Wall, Door, Window, FurnitureItem, Room, Point, Project, InterchangeState } from '#lib/models/types.ts';
+import { INTERCHANGE_BLOCK_KEYS } from '#lib/models/types.ts';
+import { createDefaultProject, createDefaultFloor } from '#lib/stores/project.ts';
+import { detectRooms, getRoomPolygon } from '#lib/utils/roomDetection.ts';
 import { COLLAPSED_WALL_LENGTH, validateRoomPlan } from './roomplanValidation';
 import { importedFurnitureCategory } from './furnitureCategories';
 import { openingDropTarget } from './openingDrop';

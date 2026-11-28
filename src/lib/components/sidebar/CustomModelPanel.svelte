@@ -1,13 +1,13 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import { get } from 'svelte/store';
-  import { t, locale } from '$lib/i18n';
-  import { customModelError } from '$lib/i18n/customModelMessages';
-  import { currentProject, commitItemDetails, canvasCamX, canvasCamY, selectedElementId, selectedElementIds, selectedTool } from '$lib/stores/project';
-  import { getSnapshots } from '$lib/stores/versionHistory';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import type { PreparedCustomModel } from '$lib/services/customModelImport';
-  import { placeCustomModel, removeCustomModel } from '$lib/services/customModels';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { customModelError } from '#lib/i18n/customModelMessages.ts';
+  import { currentProject, commitItemDetails, canvasCamX, canvasCamY, selectedElementId, selectedElementIds, selectedTool } from '#lib/stores/project.ts';
+  import { getSnapshots } from '#lib/stores/versionHistory.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import type { PreparedCustomModel } from '#lib/services/customModelImport.ts';
+  import { placeCustomModel, removeCustomModel } from '#lib/services/customModels.ts';
   import type CustomModelPreview from './CustomModelPreview.svelte';
 
   let input: HTMLInputElement;
@@ -34,7 +34,7 @@
     const request = generation, lifetime = new AbortController(); controller = lifetime;
     try {
       const [{ prepareCustomModel }, preview] = await Promise.all([
-        import('$lib/services/customModelImport'), import('./CustomModelPreview.svelte'),
+        import('#lib/services/customModelImport.ts'), import('./CustomModelPreview.svelte'),
       ]);
       if (request !== generation) return;
       Preview = preview.default;
@@ -51,7 +51,7 @@
     if (!project) return;
     saving = true; error = '';
     try {
-      const { attachCustomModel } = await import('$lib/services/customModelImport');
+      const { attachCustomModel } = await import('#lib/services/customModelImport.ts');
       const history = await getSnapshots(project.id);
       const estimate = await navigator.storage?.estimate?.().catch(() => undefined);
       if (request !== generation) return;

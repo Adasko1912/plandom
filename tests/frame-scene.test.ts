@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
-import { frameScene } from '$lib/utils/frameScene';
+import { frameScene } from '#lib/utils/frameScene.ts';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 it.each([390 / 852, 640 / 630, 1440 / 852])('fits a tall mixed-floor scene at aspect %s', aspect => {

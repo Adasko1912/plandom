@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import type { Room, Wall } from '$lib/models/types';
-import { detectRooms, getRoomPolygon, resolveRoomGeometry, resolveRooms } from '$lib/utils/roomDetection';
+import type { Room, Wall } from '#lib/models/types.ts';
+import { detectRooms, getRoomPolygon, resolveRoomGeometry, resolveRooms } from '#lib/utils/roomDetection.ts';
 import { rectangleWalls } from './fixtures/project';
 
 // Dead-end partitions inside the 400x300 fixture room: each starts on a boundary

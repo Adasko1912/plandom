@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { Mesh, MeshStandardMaterial, SRGBColorSpace } from 'three';
-import { loadLocalGLBModel } from '$lib/services/customModelLoader';
-import { readLocalGLB } from '$lib/utils/localGLB';
-import { repackLocalGLBGeometry } from '$lib/utils/localGLBRepack';
+import { loadLocalGLBModel } from '#lib/services/customModelLoader.ts';
+import { readLocalGLB } from '#lib/utils/localGLB.ts';
+import { repackLocalGLBGeometry } from '#lib/utils/localGLBRepack.ts';
 
 const original = new Uint8Array(readFileSync('tests/fixtures/local-model-textured-box.glb'));
 function variant(change: (document: Record<string, any>) => void) {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { readLocalGLB, LOCAL_GLB_FILE_LIMIT, LOCAL_GLB_JSON_LIMIT } from '$lib/utils/localGLB';
+import { readLocalGLB, LOCAL_GLB_FILE_LIMIT, LOCAL_GLB_JSON_LIMIT } from '#lib/utils/localGLB.ts';
 
 function glb(json: string = '{"asset":{"version":"2.0"}}', chunks: [number, Uint8Array][] = []) {
   const encoded = new TextEncoder().encode(json);

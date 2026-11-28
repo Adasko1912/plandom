@@ -1,22 +1,22 @@
-import { selectionRotation } from '$lib/utils/selectionRotation';
-import { locale, translate } from '$lib/i18n';
-import { newWallSize, projectSettings } from '$lib/stores/settings';
-import { splitWallRoomReferences } from '$lib/utils/splitWallRooms';
-import { splitWallGeometry } from '$lib/utils/splitWallGeometry';
-import { wallPathProfile } from '$lib/utils/wallProfiles';
-import { duplicatePlanSelection, pastePlanSelection, shiftedOpeningPosition } from '$lib/utils/duplicateSelection';
+import { selectionRotation } from '#lib/utils/selectionRotation.ts';
+import { locale, translate } from '#lib/i18n/index.ts';
+import { newWallSize, projectSettings } from '#lib/stores/settings.ts';
+import { splitWallRoomReferences } from '#lib/utils/splitWallRooms.ts';
+import { splitWallGeometry } from '#lib/utils/splitWallGeometry.ts';
+import { wallPathProfile } from '#lib/utils/wallProfiles.ts';
+import { duplicatePlanSelection, pastePlanSelection, shiftedOpeningPosition } from '#lib/utils/duplicateSelection.ts';
 import { writable, derived, get, type Writable } from 'svelte/store';
-import type { Project, Floor, Wall, Door, Window as Win, FurnitureItem, Point, Stair, Column, BackgroundImage, GuideLine, ElementGroup, EntourageItem, InterchangeState } from '$lib/models/types';
-import { planWallResize, finitePoint, validPositiveDimension, validOpeningPosition, type WallEndpoint } from '$lib/utils/wallEditing';
-import { getOuterWalls } from '$lib/utils/outerWalls';
-import { nextFloorLevel, floorElevations, validFloorElevation, orderedFloors, DEFAULT_FLOOR_SPACING } from '$lib/utils/floors';
-import { getWallStartHeight, getWallEndHeight, getWallHeightAt, validWallHeight } from '$lib/models/types';
-import type { DetailTarget, ItemDetails } from '$lib/models/types';
-import { detailItem, itemDetails, validateItemDetails } from '$lib/utils/itemDetails';
-import { readProject } from '$lib/utils/projectValidation';
-import { mergeRoomPlanFloors, selectableContentIds, type AddedContent } from '$lib/utils/roomplanMerge';
-import { doorJoin } from '$lib/utils/scanAlignment';
-import { syncCustomMaterials } from '$lib/utils/customMaterials';
+import type { Project, Floor, Wall, Door, Window as Win, FurnitureItem, Point, Stair, Column, BackgroundImage, GuideLine, ElementGroup, EntourageItem, InterchangeState } from '#lib/models/types.ts';
+import { planWallResize, finitePoint, validPositiveDimension, validOpeningPosition, type WallEndpoint } from '#lib/utils/wallEditing.ts';
+import { getOuterWalls } from '#lib/utils/outerWalls.ts';
+import { nextFloorLevel, floorElevations, validFloorElevation, orderedFloors, DEFAULT_FLOOR_SPACING } from '#lib/utils/floors.ts';
+import { getWallStartHeight, getWallEndHeight, getWallHeightAt, validWallHeight } from '#lib/models/types.ts';
+import type { DetailTarget, ItemDetails } from '#lib/models/types.ts';
+import { detailItem, itemDetails, validateItemDetails } from '#lib/utils/itemDetails.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
+import { mergeRoomPlanFloors, selectableContentIds, type AddedContent } from '#lib/utils/roomplanMerge.ts';
+import { doorJoin } from '#lib/utils/scanAlignment.ts';
+import { syncCustomMaterials } from '#lib/utils/customMaterials.ts';
 
 
 function uid(): string {
@@ -318,7 +318,7 @@ export function addWall(start: Point, end: Point, size: { thickness?: number; he
     f.walls.push({ id, start: { x: start.x, y: start.y }, end: { x: end.x, y: end.y }, thickness, height, startHeight: height, endHeight: height, color: '#444444' });
   }, 'Added wall');
   if (typeof window !== 'undefined') {
-    import('$lib/stores/onboarding.svelte').then(m => m.triggerTip('first-wall', end.x > 400 ? 300 : end.x + 20, 120)).catch(() => {});
+    import('#lib/stores/onboarding.svelte.ts').then(m => m.triggerTip('first-wall', end.x > 400 ? 300 : end.x + 20, 120)).catch(() => {});
   }
   return id;
 }
@@ -348,14 +348,14 @@ export function addDoor(wallId: string, position: number, doorType: Door['type']
     f.doors.push({ id, wallId, position, width, height, type: doorType, swingDirection: 'left', flipSide: false });
   }, `Added ${doorType} door`);
   if (typeof window !== 'undefined') {
-    import('$lib/stores/onboarding.svelte').then(m => m.triggerTip('first-door', 300, 120)).catch(() => {});
+    import('#lib/stores/onboarding.svelte.ts').then(m => m.triggerTip('first-door', 300, 120)).catch(() => {});
   }
   return id;
 }
 
-export function addWindow(wallId: string, position: number, windowType: import('$lib/models/types').Window['type'] = 'standard'): string {
+export function addWindow(wallId: string, position: number, windowType: import('#lib/models/types.ts').Window['type'] = 'standard'): string {
   const id = uid();
-  const defaults: Record<import('$lib/models/types').Window['type'], { width: number; height: number }> = {
+  const defaults: Record<import('#lib/models/types.ts').Window['type'], { width: number; height: number }> = {
     standard: { width: 120, height: 120 },
     fixed: { width: 100, height: 100 },
     casement: { width: 80, height: 130 },
@@ -375,7 +375,7 @@ export function addFurniture(catalogId: string, position: Point): string {
     f.furniture.push({ id, catalogId, position, rotation: 0, scale: { x: 1, y: 1, z: 1 } });
   }, `Added ${catalogId}`);
   if (typeof window !== 'undefined') {
-    import('$lib/stores/onboarding.svelte').then(m => m.triggerTip('first-furniture', position.x + 20, position.y + 20)).catch(() => {});
+    import('#lib/stores/onboarding.svelte.ts').then(m => m.triggerTip('first-furniture', position.x + 20, position.y + 20)).catch(() => {});
   }
   return id;
 }
@@ -662,7 +662,7 @@ export function addCustomEntourage(name: string, dataUrl: string, aspect: number
 }
 
 /** Adds a custom material, or replaces the one with the same id (PlanDom, rozdz. 6.5). */
-export function saveCustomMaterial(material: import('$lib/models/types').CustomMaterial): void {
+export function saveCustomMaterial(material: import('#lib/models/types.ts').CustomMaterial): void {
   const p = get(currentProject);
   if (!p) return;
   const list = p.customMaterials ?? [];
@@ -931,7 +931,7 @@ export function updateItemDetails(target: DetailTarget, patch: ItemDetails) {
   commitItemDetails(project, next, 'Changed item details', coalesceKeyFor(`details:${target.floorId}:${target.kind}`, target.id, { ...patch }));
 }
 
-export function updateRoom(id: string, updates: Partial<{ name: string; floorTexture: string; floorOpening: boolean; color: string; roomType: import('$lib/models/types').RoomCategory; labelOffset: import('$lib/models/types').Point | undefined }>) {
+export function updateRoom(id: string, updates: Partial<{ name: string; floorTexture: string; floorOpening: boolean; color: string; roomType: import('#lib/models/types.ts').RoomCategory; labelOffset: import('#lib/models/types.ts').Point | undefined }>) {
   const floor = get(activeFloor);
   if (!floor || Object.keys(updates).length === 0) return;
   const saved = floor.rooms.find(room => room.id === id);
@@ -1141,7 +1141,7 @@ export function joinScanDoors(movingDoorId: string, targetDoorId: string, gapCm?
 
 export const selectedRoomId = writable<string | null>(null);
 /** Detected rooms (synced from canvas room detection) */
-export const detectedRoomsStore = writable<import('$lib/models/types').Room[]>([]);
+export const detectedRoomsStore = writable<import('#lib/models/types.ts').Room[]>([]);
 /** catalogId currently being placed (null = not placing) */
 export const placingFurnitureId = writable<string | null>(null);
 /** Rotation angle for furniture being placed */
@@ -1149,7 +1149,7 @@ export const placingRotation = writable<number>(0);
 /** Door subtype currently selected for placement */
 export const placingDoorType = writable<Door['type']>('single');
 /** Window subtype currently selected for placement */
-export const placingWindowType = writable<import('$lib/models/types').Window['type']>('standard');
+export const placingWindowType = writable<import('#lib/models/types.ts').Window['type']>('standard');
 
 /** Duplicate a door onto the same wall */
 export function duplicateDoor(id: string): string | null {

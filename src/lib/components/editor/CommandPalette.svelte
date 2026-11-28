@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { furnitureName } from '$lib/i18n/furnitureNames';
-  import { catalogCategoryLabels, normalizeCatalogSearch } from '$lib/i18n/catalogCategories';
-  import { exportPNGWithFeedback, exportPDFWithFeedback as exportPDF, exportSVGWithFeedback, exportDXFWithFeedback } from '$lib/stores/exportNotice';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { furnitureName } from '#lib/i18n/furnitureNames.ts';
+  import { catalogCategoryLabels, normalizeCatalogSearch } from '#lib/i18n/catalogCategories.ts';
+  import { exportPNGWithFeedback, exportPDFWithFeedback as exportPDF, exportSVGWithFeedback, exportDXFWithFeedback } from '#lib/stores/exportNotice.ts';
   import { tick } from 'svelte';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { furnitureCatalog } from '$lib/utils/furnitureCatalog';
-  import { selectedTool, snapEnabled, placingFurnitureId, undo, redo, currentProject, viewMode } from '$lib/stores/project';
-  import { exportAsJSON } from '$lib/utils/export';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { furnitureCatalog } from '#lib/utils/furnitureCatalog.ts';
+  import { selectedTool, snapEnabled, placingFurnitureId, undo, redo, currentProject, viewMode } from '#lib/stores/project.ts';
+  import { exportAsJSON } from '#lib/utils/export.ts';
   import { get } from 'svelte/store';
   import { goto } from '$app/navigation';
-  import { base } from '$app/paths';
+  import { base } from '#lib/utils/basePath.ts';
 
   interface Props {
     open: boolean;

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { t, locale } from '$lib/i18n';
-  import { projectServiceMessage } from '$lib/i18n/projectServiceMessages';
+  import { t, locale } from '#lib/i18n/index.ts';
+  import { projectServiceMessage } from '#lib/i18n/projectServiceMessages.ts';
   let { message, onDismiss, title }: { message: string; onDismiss: () => void; title?: string } = $props();
 </script>
 

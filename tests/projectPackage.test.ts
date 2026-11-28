@@ -1,13 +1,13 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { get } from 'svelte/store';
-import { projectPackageBytes, readProjectPackage, prepareProjectPackage } from '$lib/services/projectPackage';
-import { readPackageZip, writePackageZip, jsonBytes, packageJSON, crc32 } from '$lib/utils/projectPackageZip';
-import { validatePackagePlan } from '$lib/utils/projectPackageBridge';
+import { projectPackageBytes, readProjectPackage, prepareProjectPackage } from '#lib/services/projectPackage.ts';
+import { readPackageZip, writePackageZip, jsonBytes, packageJSON, crc32 } from '#lib/utils/projectPackageZip.ts';
+import { validatePackagePlan } from '#lib/utils/projectPackageBridge.ts';
 import { roomProject } from './fixtures/project';
 import { mockStorage, rawRecords, failWrites } from './fixtures/indexeddb';
-import { createLocalStore } from '$lib/services/datastore';
-import { currentProject, loadProject, updateProjectName, createDefaultFloor } from '$lib/stores/project';
+import { createLocalStore } from '#lib/services/datastore.ts';
+import { currentProject, loadProject, updateProjectName, createDefaultFloor } from '#lib/stores/project.ts';
 
 const pixel = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a6WQAAAAASUVORK5CYII=', 'base64'));
 const native = () => JSON.parse(readFileSync('tests/fixtures/handoff-plan.json', 'utf8'));

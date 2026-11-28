@@ -1,4 +1,4 @@
-import type { FurnitureItem } from '$lib/models/types';
+import type { FurnitureItem } from '#lib/models/types.ts';
 import { getCatalogItem, getFurnitureSize } from './furnitureCatalog';
 
 /**

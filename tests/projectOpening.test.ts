@@ -1,13 +1,13 @@
 import { rawRecords, putRaw } from './fixtures/indexeddb';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { get } from 'svelte/store';
-import { openProject } from '$lib/services/projectOpening';
-import { createLocalStore, localStore } from '$lib/services/datastore';
-import { currentProject, loadProject, updateProjectName } from '$lib/stores/project';
-import { initAutoSave, markClean, saveConflict, saveError, saveState } from '$lib/stores/saveStatus';
+import { openProject } from '#lib/services/projectOpening.ts';
+import { createLocalStore, localStore } from '#lib/services/datastore.ts';
+import { currentProject, loadProject, updateProjectName } from '#lib/stores/project.ts';
+import { initAutoSave, markClean, saveConflict, saveError, saveState } from '#lib/stores/saveStatus.ts';
 import { roomProject } from './fixtures/project';
 
-vi.mock('$lib/stores/versionHistory', () => ({ saveSnapshot: vi.fn() }));
+vi.mock('#lib/stores/versionHistory.ts', () => ({ saveSnapshot: vi.fn() }));
 let stop: () => void;
 let storage: Map<string, string>;
 function deferred<T>() {

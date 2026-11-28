@@ -1,4 +1,4 @@
-import type { FurnitureItem } from '$lib/models/types';
+import type { FurnitureItem } from '#lib/models/types.ts';
 import { getCatalogItem } from './furnitureCatalog';
 
 /** Display aliases only. Package export keeps the retained native category. */

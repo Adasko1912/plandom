@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { currentProject, splitWall, undo, redo, findGroupForElement, duplicateSelection, addDoor, addWindow } from '$lib/stores/project';
-import type { Wall } from '$lib/models/types';
-import { resolveRooms } from '$lib/utils/roomDetection';
+import { currentProject, splitWall, undo, redo, findGroupForElement, duplicateSelection, addDoor, addWindow } from '#lib/stores/project.ts';
+import type { Wall } from '#lib/models/types.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
 import { roomProject } from './fixtures/project';
 
 for (const joined of [false, true]) it(`wall splitting preserves saved ${joined ? 'partial-boundary rooms' : 'room metadata'}`, () => {

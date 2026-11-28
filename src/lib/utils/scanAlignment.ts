@@ -7,7 +7,7 @@
  * of the target wall so the two rooms face each other across it. Everything
  * here is pure; the project store commits a join as one undo step.
  */
-import type { Floor, Point, Wall, Door } from '$lib/models/types';
+import type { Floor, Point, Wall, Door } from '#lib/models/types.ts';
 import { connectedWallEndpoints } from './wallEditing';
 import { resolveRoomGeometry } from './roomDetection';
 import { roomInteriorPoint } from './roomNesting';

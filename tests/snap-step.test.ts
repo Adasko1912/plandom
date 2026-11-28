@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { translate, type Locale, type TranslationKey } from '$lib/i18n';
-import { SNAP, snap } from '$lib/utils/canvasInteraction';
-import { snapStatus, snapStepLabel } from '$lib/utils/snapStep';
+import { translate, type Locale, type TranslationKey } from '#lib/i18n/index.ts';
+import { SNAP, snap } from '#lib/utils/canvasInteraction.ts';
+import { snapStatus, snapStepLabel } from '#lib/utils/snapStep.ts';
 
 describe('the status-bar snap step', () => {
   it('names the grid and the finer step in centimetres', () => {
@@ -23,7 +23,7 @@ describe('the status-bar snap step', () => {
 
   it('is the rounding the plan canvas ships: the canvas calls this snap() and keeps no copy of it or of SNAP', () => {
     const canvas = readFileSync(new URL('../src/lib/components/editor/FloorPlanCanvas.svelte', import.meta.url), 'utf8');
-    expect(canvas).toMatch(/import \{[^}]*\bsnap as _snap\b[^}]*\} from '\$lib\/utils\/canvasInteraction'/);
+    expect(canvas).toMatch(/import \{[^}]*\bsnap as _snap\b[^}]*\} from '#lib\/utils\/canvasInteraction\.ts'/);
     expect(canvas).toContain('return _snap(v, currentSnapEnabled, currentSnapToGrid, currentGridSize);');
     expect(canvas).not.toMatch(/\bconst SNAP\b/);
   });

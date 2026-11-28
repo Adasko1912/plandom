@@ -1,8 +1,8 @@
 import { mockStorage } from './fixtures/indexeddb';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createLocalStore } from '$lib/services/datastore';
-import { createDefaultProject } from '$lib/stores/project';
-import { readProject } from '$lib/utils/projectValidation';
+import { createLocalStore } from '#lib/services/datastore.ts';
+import { createDefaultProject } from '#lib/stores/project.ts';
+import { readProject } from '#lib/utils/projectValidation.ts';
 
 beforeEach(() => { mockStorage(); });
 

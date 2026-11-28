@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { t, locale, type TranslationKey } from '$lib/i18n';
-  import { furnitureName } from '$lib/i18n/furnitureNames';
-  import { modalDialog } from '$lib/utils/modalDialog';
-  import { activeFloor, addProductFurniture, currentProject, saveCustomMaterial, selectedElementId, selectedElementIds } from '$lib/stores/project';
-  import type { CustomMaterial, CustomMaterialCategory, CustomMaterialUse } from '$lib/models/types';
-  import { CATEGORY_DEFAULT_SIZE, MAX_CUSTOM_MATERIALS, productHost, safeProductUrl, validateCustomMaterial } from '$lib/utils/customMaterials';
+  import { t, locale, type TranslationKey } from '#lib/i18n/index.ts';
+  import { furnitureName } from '#lib/i18n/furnitureNames.ts';
+  import { modalDialog } from '#lib/utils/modalDialog.ts';
+  import { activeFloor, addProductFurniture, currentProject, saveCustomMaterial, selectedElementId, selectedElementIds } from '#lib/stores/project.ts';
+  import type { CustomMaterial, CustomMaterialCategory, CustomMaterialUse } from '#lib/models/types.ts';
+  import { CATEGORY_DEFAULT_SIZE, MAX_CUSTOM_MATERIALS, productHost, safeProductUrl, validateCustomMaterial } from '#lib/utils/customMaterials.ts';
   import {
     PRODUCT_KINDS, ProductFileError, loadStoredProductFile, productCatalog, productPosition, readProductFile,
     removeStoredProductFile, storeProductFile, type ProductHit, type ProductKind,
-  } from '$lib/utils/productCatalog';
+  } from '#lib/utils/productCatalog.ts';
 
   let { open = $bindable(false) }: { open?: boolean } = $props();
 

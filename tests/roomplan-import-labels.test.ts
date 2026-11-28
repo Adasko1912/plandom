@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import type { Floor, Wall } from '$lib/models/types';
-import { projectPackageBytes } from '$lib/services/projectPackage';
-import { resolveRooms } from '$lib/utils/roomDetection';
-import { createProjectFromRoomPlan, importRoomPlan, roomPlanImportOptions, DEFAULT_ROOMPLAN_OPTIONS, type RoomPlanImportOptions } from '$lib/utils/roomplanImport';
+import type { Floor, Wall } from '#lib/models/types.ts';
+import { projectPackageBytes } from '#lib/services/projectPackage.ts';
+import { resolveRooms } from '#lib/utils/roomDetection.ts';
+import { createProjectFromRoomPlan, importRoomPlan, roomPlanImportOptions, DEFAULT_ROOMPLAN_OPTIONS, type RoomPlanImportOptions } from '#lib/utils/roomplanImport.ts';
 
 // Raw RoomPlan geometry: metres on the XZ ground plane, a column-major transform
 // whose local X axis runs from (x1,z1) to (x2,z2), centred on the element.

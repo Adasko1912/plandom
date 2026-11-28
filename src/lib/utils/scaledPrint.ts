@@ -1,10 +1,10 @@
 import jsPDF from 'jspdf';
-import { intlLocale, translate, type Locale } from '$lib/i18n';
-import { customModelName } from '$lib/i18n/furnitureNames';
+import { intlLocale, translate, type Locale } from '#lib/i18n/index.ts';
+import { customModelName } from '#lib/i18n/furnitureNames.ts';
 import { get } from 'svelte/store';
-import type { Project } from '$lib/models/types';
-import { projectSettings, formatArea } from '$lib/stores/settings';
-import { currentPlanExportVisibility } from '$lib/stores/planVisibility';
+import type { Project } from '#lib/models/types.ts';
+import { projectSettings, formatArea } from '#lib/stores/settings.ts';
+import { currentPlanExportVisibility } from '#lib/stores/planVisibility.ts';
 import { visiblePlanFloor, type PlanExportVisibility } from './exportVisibility';
 import { resolveRooms } from './roomDetection';
 import { drawRooms, drawDoorOnWall, drawWindowOnWall, drawFurnitureItem, drawStair, drawColumn, drawAnnotations, drawPersistedMeasurements, drawTextAnnotations, drawEntourageItems } from './canvasRenderer';

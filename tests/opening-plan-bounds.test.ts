@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { openingPlanBounds } from '$lib/utils/openingPlanBounds';
-import { drawDoorOnWall, drawWindowOnWall } from '$lib/utils/canvasRenderer';
-import type { Wall, Door, Window as PlanWindow } from '$lib/models/types';
+import { openingPlanBounds } from '#lib/utils/openingPlanBounds.ts';
+import { drawDoorOnWall, drawWindowOnWall } from '#lib/utils/canvasRenderer.ts';
+import type { Wall, Door, Window as PlanWindow } from '#lib/models/types.ts';
 for (const [kind,types] of [['door',['single','double','french','sliding','pocket','bifold','opening','garage']],['window',['standard','fixed','bay','sliding','casement']]] as const) {
   it.each(types)(`${kind} %s bounds enclose renderer paths at small zoom and on curved walls`, type => {
     for (const zoom of [.03,1,3]) for (const width of [2,180]) for (const curved of [false,true]) for (const flip of [false,true]) {

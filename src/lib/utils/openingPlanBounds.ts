@@ -1,4 +1,4 @@
-import type { Wall, Door, Window as PlanWindow } from '$lib/models/types';
+import type { Wall, Door, Window as PlanWindow } from '#lib/models/types.ts';
 import { wallPointAt, wallTangentAt } from './canvasRenderer';
 
 /** Conservative symbol envelope, including screen-sized strokes and decorations. */

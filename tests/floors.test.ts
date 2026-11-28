@@ -1,10 +1,10 @@
 import { beforeEach, expect, it } from 'vitest';
 import { get } from 'svelte/store';
-import { addFloor, createDefaultFloor, currentProject, loadProject, removeFloor, setActiveFloor, undo, redo, selectedElementId, selectedElementIds, elevationWallId, selectedTool } from '$lib/stores/project';
+import { addFloor, createDefaultFloor, currentProject, loadProject, removeFloor, setActiveFloor, undo, redo, selectedElementId, selectedElementIds, elevationWallId, selectedTool } from '#lib/stores/project.ts';
 import { roomProject } from './fixtures/project';
-import { updateFloorElevation, updateFloorSlabThickness } from '$lib/stores/project';
-import { calibrationMode, calibrationPoints } from '$lib/stores/project';
-import { floorElevations } from '$lib/utils/floors';
+import { updateFloorElevation, updateFloorSlabThickness } from '#lib/stores/project.ts';
+import { calibrationMode, calibrationPoints } from '#lib/stores/project.ts';
+import { floorElevations } from '#lib/utils/floors.ts';
 
 beforeEach(() => loadProject(roomProject()));
 

@@ -1,4 +1,4 @@
-import type { Floor, Wall } from '$lib/models/types';
+import type { Floor, Wall } from '#lib/models/types.ts';
 import { getRoomPolygon } from './roomDetection';
 import { wallPathSpans } from './wallProfiles';
 

@@ -1,7 +1,7 @@
-import type { PackageMapping, Project } from '$lib/models/types';
-import { resolveRoomGeometry } from '$lib/utils/roomDetection';
-import { roomHoles } from '$lib/utils/roomNesting';
-import { interiorRoomArea } from '$lib/utils/interiorArea';
+import type { PackageMapping, Project } from '#lib/models/types.ts';
+import { resolveRoomGeometry } from '#lib/utils/roomDetection.ts';
+import { roomHoles } from '#lib/utils/roomNesting.ts';
+import { interiorRoomArea } from '#lib/utils/interiorArea.ts';
 
 type ObjectMap = Record<string, any>;
 

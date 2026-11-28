@@ -1,6 +1,6 @@
 import { get, writable } from 'svelte/store';
 import type { Session } from '@supabase/supabase-js';
-import { base } from '$app/paths';
+import { base } from '#lib/utils/basePath.ts';
 import { getClient } from './client';
 import { CloudError } from './errors';
 

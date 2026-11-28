@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import * as THREE from 'three';
-import { createWallHighlight } from '$lib/utils/wallHighlight';
-import { disposeModel, ownTexture } from '$lib/utils/furnitureModelResources';
+import { createWallHighlight } from '#lib/utils/wallHighlight.ts';
+import { disposeModel, ownTexture } from '#lib/utils/furnitureModelResources.ts';
 
 it('repeated wall selections dispose every clone without changing shared originals or textures', () => {
   const texture = ownTexture(new THREE.Texture());
